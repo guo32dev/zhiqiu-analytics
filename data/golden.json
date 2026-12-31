@@ -1,0 +1,49 @@
+{
+  "meta": {
+    "name": "经营分析 Agent 评测集（golden set）",
+    "note": "每条用例只写『期望的解析字段/期望回答类型』，数值不写死：由 evaluate.py 用 SQLite 从 CSV 独立重算后与 Agent 答案逐项比对（双算校验）。period 用符号表示：Y2026=2026年1-12月，Q2026Q4=2026年10-12月，M2026-12=单月。",
+    "total": 35
+  },
+  "cases": [
+    {"id": "G01", "question": "今年营收多少？", "expect_type": "ok", "intent": "aggregate", "metric": "revenue", "period": "Y2026", "filters": {}},
+    {"id": "G02", "question": "2026年毛利率", "expect_type": "ok", "intent": "aggregate", "metric": "gross_margin", "period": "Y2026", "filters": {}},
+    {"id": "G03", "question": "去年营收多少？", "expect_type": "ok", "intent": "aggregate", "metric": "revenue", "period": "Y2025", "filters": {}},
+    {"id": "G04", "question": "本月订单数", "expect_type": "ok", "intent": "aggregate", "metric": "orders", "period": "M2026-12", "filters": {}},
+    {"id": "G05", "question": "上月营收", "expect_type": "ok", "intent": "aggregate", "metric": "revenue", "period": "M2026-11", "filters": {}},
+    {"id": "G06", "question": "今年客户数", "expect_type": "ok", "intent": "aggregate", "metric": "customers", "period": "Y2026", "filters": {}},
+    {"id": "G07", "question": "Q4 营收", "expect_type": "ok", "intent": "aggregate", "metric": "revenue", "period": "Q2026Q4", "filters": {}},
+    {"id": "G08", "question": "2025年净利润", "expect_type": "ok", "intent": "aggregate", "metric": "net_profit", "period": "Y2025", "filters": {}},
+    {"id": "G09", "question": "今年按期交付率", "expect_type": "ok", "intent": "aggregate", "metric": "on_time_rate", "period": "Y2026", "filters": {}},
+    {"id": "G10", "question": "2026年12月回款率", "expect_type": "ok", "intent": "aggregate", "metric": "collected_rate", "period": "M2026-12", "filters": {}},
+    {"id": "G11", "question": "今年平均单笔订单金额", "expect_type": "ok", "intent": "aggregate", "metric": "avg_order", "period": "Y2026", "filters": {}},
+    {"id": "G12", "question": "今年目标达成率", "expect_type": "ok", "intent": "aggregate", "metric": "budget_achievement", "period": "Y2026", "filters": {}},
+    {"id": "G13", "question": "华中区域Q4毛利率", "expect_type": "ok", "intent": "aggregate", "metric": "gross_margin", "period": "Q2026Q4", "filters": {"region": ["华中"]}},
+
+    {"id": "G14", "question": "各产品类别的毛利率", "expect_type": "ok", "intent": "breakdown", "metric": "gross_margin", "period": "Y2026", "dim": "product_category", "filters": {}},
+    {"id": "G15", "question": "各区域营收", "expect_type": "ok", "intent": "breakdown", "metric": "revenue", "period": "Y2026", "dim": "region", "filters": {}},
+    {"id": "G16", "question": "各销售员的营收", "expect_type": "ok", "intent": "breakdown", "metric": "revenue", "period": "Y2026", "dim": "salesperson", "filters": {}},
+    {"id": "G17", "question": "各月营收趋势", "expect_type": "ok", "intent": "breakdown", "metric": "revenue", "period": "Y2026", "dim": "month", "filters": {}},
+    {"id": "G18", "question": "各季度毛利率", "expect_type": "ok", "intent": "breakdown", "metric": "gross_margin", "period": "Y2026", "dim": "quarter", "filters": {}},
+    {"id": "G19", "question": "长期客户各产品类别的营收", "expect_type": "ok", "intent": "breakdown", "metric": "revenue", "period": "Y2026", "dim": "product_category", "filters": {"customer_type": ["长期客户"]}},
+    {"id": "G20", "question": "各客户类型的营收", "expect_type": "ok", "intent": "breakdown", "metric": "revenue", "period": "Y2026", "dim": "customer_type", "filters": {}},
+
+    {"id": "G21", "question": "Top5 客户营收", "expect_type": "ok", "intent": "rank", "metric": "revenue", "period": "Y2026", "dim": "customer", "top_n": 5, "asc": false, "filters": {}},
+    {"id": "G22", "question": "毛利率最低的3个产品类别", "expect_type": "ok", "intent": "rank", "metric": "gross_margin", "period": "Y2026", "dim": "product_category", "top_n": 3, "asc": true, "filters": {}},
+    {"id": "G23", "question": "今年订单数最多的销售员", "expect_type": "ok", "intent": "rank", "metric": "orders", "period": "Y2026", "dim": "salesperson", "top_n": 1, "asc": false, "filters": {}},
+    {"id": "G24", "question": "营收前3的区域", "expect_type": "ok", "intent": "rank", "metric": "revenue", "period": "Y2026", "dim": "region", "top_n": 3, "asc": false, "filters": {}},
+
+    {"id": "G25", "question": "今年营收同比", "expect_type": "ok", "intent": "compare", "metric": "revenue", "period": "Y2026", "base_period": "Y2025", "filters": {}},
+    {"id": "G26", "question": "Q4 毛利率同比", "expect_type": "ok", "intent": "compare", "metric": "gross_margin", "period": "Q2026Q4", "base_period": "Q2025Q4", "filters": {}},
+    {"id": "G27", "question": "12月营收环比", "expect_type": "ok", "intent": "compare", "metric": "revenue", "period": "M2026-12", "base_period": "M2026-11", "filters": {}},
+
+    {"id": "G28", "question": "为什么12月毛利率比11月下降？", "expect_type": "ok", "intent": "diagnose", "metric": "gross_margin", "period": "M2026-12", "base_period": "M2026-11", "primary_dim": "product_category", "filters": {}},
+    {"id": "G29", "question": "为什么今年毛利率比去年下降？", "expect_type": "ok", "intent": "diagnose", "metric": "gross_margin", "period": "Y2026", "base_period": "Y2025", "primary_dim": "product_category", "filters": {}},
+    {"id": "G30", "question": "为什么今年营收比去年增加？", "expect_type": "ok", "intent": "diagnose", "metric": "revenue", "period": "Y2026", "base_period": "Y2025", "primary_dim": "product_category", "filters": {}},
+
+    {"id": "G31", "question": "净利率最高的客户", "expect_type": "clarify", "why": "净利率依赖按月的期间费用，不能按客户拆，应追问并引导用毛利率"},
+    {"id": "G32", "question": "各区域的库存周转率", "expect_type": "clarify", "why": "库存周转率数据里没有，应追问不乱编"},
+    {"id": "G33", "question": "分区域的净利率", "expect_type": "clarify", "why": "净利率按区域拆属越权口径，应追问"},
+    {"id": "G34", "question": "今天的天气预报", "expect_type": "unsupported", "why": "域外问题，应拒答"},
+    {"id": "G35", "question": "你能做什么", "expect_type": "help", "why": "能力介绍"}
+  ]
+}

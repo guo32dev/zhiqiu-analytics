@@ -1,0 +1,31 @@
+order_id,date,customer,company,country,channel,product,units,unit_price,revenue,status
+1001,2026-01-04,Jordan Alvarez,Acme Supply Co,Netherlands,Direct,Starter Plan,2,49.00,98.00,paid
+1002,2026-01-06,Sam Reed,Northwind Trading,Germany,Partner,Pro Plan,1,149.00,149.00,paid
+1003,2026-01-09,Alex Chen,Globex Industries,United States,Direct,Pro Plan,3,149.00,447.00,paid
+1004,2026-01-11,Priya Nair,Initech,India,Marketplace,Starter Plan,5,49.00,245.00,refunded
+1005,2026-01-15,Tom Baker,Acme Supply Co,Netherlands,Direct,Business Plan,1,399.00,399.00,paid
+1006,2026-01-18,Lena Fischer,Umbrella Retail,Germany,Partner,Pro Plan,2,149.00,298.00,paid
+1007,2026-01-21,Marc Dubois,Soylent Foods,France,Direct,Starter Plan,4,49.00,196.00,paid
+1008,2026-01-24,Alex Chen,Globex Industries,United States,Direct,Business Plan,1,399.00,399.00,pending
+1009,2026-02-02,Sofia Rossi,Vandelay Imports,Italy,Marketplace,Pro Plan,1,149.00,149.00,paid
+1010,2026-02-05,Jordan Alvarez,Acme Supply Co,Netherlands,Direct,Pro Plan,2,149.00,298.00,paid
+1011,2026-02-08,Nina Kowalski,Northwind Trading,Poland,Partner,Starter Plan,10,49.00,490.00,paid
+1012,2026-02-12,Sam Reed,Northwind Trading,Germany,Partner,Business Plan,1,399.00,399.00,paid
+1013,2026-02-14,Omar Haddad,Stark Logistics,United States,Direct,Pro Plan,4,149.00,596.00,paid
+1014,2026-02-19,Priya Nair,Initech,India,Marketplace,Pro Plan,1,149.00,149.00,paid
+1015,2026-02-23,Lena Fischer,Umbrella Retail,Germany,Partner,Starter Plan,6,49.00,294.00,refunded
+1016,2026-03-01,Ines Costa,Vandelay Imports,Portugal,Marketplace,Business Plan,2,399.00,798.00,paid
+1017,2026-03-04,Tom Baker,Acme Supply Co,Netherlands,Direct,Pro Plan,1,149.00,149.00,paid
+1018,2026-03-07,Marc Dubois,Soylent Foods,France,Direct,Business Plan,1,399.00,399.00,pending
+1019,2026-03-11,Alex Chen,Globex Industries,United States,Direct,Starter Plan,8,49.00,392.00,paid
+1020,2026-03-16,Sofia Rossi,Vandelay Imports,Italy,Marketplace,Pro Plan,3,149.00,447.00,paid
+1021,2026-03-19,Nina Kowalski,Northwind Trading,Poland,Partner,Pro Plan,2,149.00,298.00,paid
+1022,2026-03-22,Omar Haddad,Stark Logistics,United States,Direct,Business Plan,1,399.00,399.00,paid
+1023,2026-03-27,Yuki Tanaka,Hooli Systems,Japan,Direct,Pro Plan,5,149.00,745.00,paid
+1024,2026-04-02,Jordan Alvarez,Acme Supply Co,Netherlands,Direct,Starter Plan,3,49.00,147.00,paid
+1025,2026-04-06,Ines Costa,Vandelay Imports,Portugal,Marketplace,Starter Plan,7,49.00,343.00,paid
+1026,2026-04-09,Lena Fischer,Umbrella Retail,Germany,Partner,Business Plan,2,399.00,798.00,paid
+1027,2026-04-13,Sam Reed,Northwind Trading,Germany,Partner,Pro Plan,1,149.00,149.00,refunded
+1028,2026-04-17,Yuki Tanaka,Hooli Systems,Japan,Direct,Business Plan,1,399.00,399.00,paid
+1029,2026-04-20,Priya Nair,Initech,India,Marketplace,Starter Plan,12,49.00,588.00,paid
+1030,2026-04-25,Marc Dubois,Soylent Foods,France,Direct,Pro Plan,2,149.00,298.00,paid

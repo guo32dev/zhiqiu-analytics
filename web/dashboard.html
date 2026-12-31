@@ -1,0 +1,1273 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>知秋 · 经营分析驾驶舱</title>
+<script src="/vendor/echarts.min.js"></script>
+<style>
+  :root{
+    --bg:#f3f5fa; --card:#ffffff; --line:#e8edf5; --text:#0f172a; --muted:#64748b; --faint:#94a3b8;
+    --brand:#4f46e5; --brand2:#2563eb; --ok:#059669; --warn:#d97706; --bad:#dc2626;
+    --radius:16px; --shadow:0 1px 2px rgba(15,23,42,.04), 0 8px 24px -12px rgba(15,23,42,.12);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    background:var(--bg); color:var(--text); font-size:14px; line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  button,select,input{font-family:inherit;font-size:13px;color:inherit}
+  button{cursor:pointer}
+
+  /* ---------- 顶栏 ---------- */
+  header.top{
+    position:sticky; top:0; z-index:40; display:flex; align-items:center; gap:14px;
+    padding:12px 22px; background:rgba(255,255,255,.92); backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .brand{display:flex; align-items:center; gap:10px; min-width:0}
+  .logo{width:34px;height:34px;border-radius:10px;flex:none;display:grid;place-items:center;color:#fff;
+    background:linear-gradient(135deg,#6366f1,#2563eb); box-shadow:0 6px 14px -6px rgba(79,70,229,.6)}
+  .logo svg{width:18px;height:18px}
+  .bt{min-width:0}
+  .bt h1{margin:0;font-size:15px;font-weight:700;letter-spacing:.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:340px}
+  .bt p{margin:0;font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:340px}
+  .tabs{display:flex;gap:6px;margin-left:8px;overflow-x:auto;flex:1;min-width:0;scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 13px;white-space:nowrap;font-size:12.5px;color:#334155;transition:.15s}
+  .tab:hover{border-color:#c7d2fe}
+  .tab.on{background:linear-gradient(135deg,#eef2ff,#e0e7ff);border-color:#a5b4fc;color:#3730a3;font-weight:600}
+  .tab i{font-style:normal;color:var(--faint);font-size:11px;margin-left:3px}
+  .acts{display:flex;gap:8px;align-items:center;flex:none}
+  .btn{border:1px solid var(--line);background:#fff;border-radius:10px;padding:7px 12px;font-size:12.5px;color:#334155;transition:.15s;white-space:nowrap;text-decoration:none;display:inline-flex;align-items:center;gap:5px}
+  .btn:hover{border-color:#c7d2fe;background:#f8faff}
+  .btn.primary{background:linear-gradient(135deg,#4f46e5,#2563eb);color:#fff;border-color:transparent;box-shadow:0 8px 16px -8px rgba(79,70,229,.55)}
+  .btn.primary:hover{filter:brightness(1.06)}
+  .btn.ghost{background:transparent;border-color:transparent;color:var(--muted)}
+  .btn.ghost:hover{background:#f1f5f9;color:var(--text)}
+  .btn:disabled{opacity:.45;cursor:not-allowed}
+
+  main{max-width:1440px;margin:0 auto;padding:18px 22px 48px}
+
+  /* ---------- 筛选条 ---------- */
+  .filterbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+  .fb-time{display:flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--line);border-radius:11px;padding:5px 10px;font-size:12.5px;color:var(--muted)}
+  .fb-time select{border:none;background:transparent;outline:none;font-size:12.5px;color:var(--text);font-weight:600;cursor:pointer}
+  .fdrop{position:relative}
+  .fbtn{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--line);border-radius:11px;padding:7px 11px;font-size:12.5px;color:#334155;transition:.15s}
+  .fbtn:hover{border-color:#c7d2fe}
+  .fbtn.on{border-color:#818cf8;background:#eef2ff;color:#3730a3;font-weight:600}
+  .fbtn i{font-style:normal;font-size:11px;background:#4f46e5;color:#fff;border-radius:999px;padding:0 6px;line-height:16px;display:none}
+  .fbtn.on i{display:inline-block}
+  .fbtn .arr{font-size:10px;color:var(--faint)}
+  .fmenu{display:none;position:absolute;top:calc(100% + 6px);left:0;z-index:50;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 40px -12px rgba(15,23,42,.25);width:260px;padding:10px}
+  .fdrop.open .fmenu{display:block}
+  .fmenu input.fsearch{width:100%;border:1px solid var(--line);border-radius:9px;padding:6px 9px;font-size:12.5px;outline:none;margin-bottom:6px}
+  .fmenu input.fsearch:focus{border-color:#a5b4fc}
+  .fvals{max-height:240px;overflow:auto;display:flex;flex-direction:column;gap:1px}
+  .fvals label{display:flex;align-items:center;gap:7px;padding:5px 6px;border-radius:7px;font-size:12.5px;cursor:pointer}
+  .fvals label:hover{background:#f8fafc}
+  .fvals label span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .fvals label em{font-style:normal;color:var(--faint);font-size:11px}
+  .fvals input{accent-color:#4f46e5}
+  .fb-right{margin-left:auto;display:flex;align-items:center;gap:10px}
+  .hit{font-size:12.5px;color:var(--muted);background:#fff;border:1px solid var(--line);border-radius:11px;padding:7px 11px}
+  .hit b{color:var(--text)}
+
+  /* ---------- 面包屑 ---------- */
+  .crumb{display:none;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px;font-size:12.5px;color:var(--muted)}
+  .crumb.on{display:flex}
+  .crumb .croot{font-weight:700;color:var(--text)}
+  .crumb .citem{display:inline-flex;align-items:center;gap:6px;background:#eef2ff;color:#3730a3;border:1px solid #c7d2fe;border-radius:999px;padding:3px 9px;font-weight:600}
+  .crumb .citem button{border:none;background:transparent;color:#4f46e5;padding:0 0 0 2px;font-size:13px;line-height:1}
+  .crumb .csep{color:var(--faint)}
+  .crumb .cclear{border:none;background:transparent;color:var(--bad);font-size:12px;padding:2px 4px}
+
+  /* ---------- KPI ---------- */
+  .kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:12px}
+  .kpi{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;box-shadow:var(--shadow);position:relative;overflow:hidden;min-width:0}
+  .kpi::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(180deg,#6366f1,#3b82f6);opacity:.85}
+  .kpi .l{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:6px}
+  .kpi .v{font-size:24px;font-weight:800;letter-spacing:-.3px;margin:4px 0 2px;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .kpi .s{font-size:11.5px;color:var(--faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .kpi .s b{color:var(--ok);font-weight:600}
+  .kpi .s b.down{color:var(--bad)}
+
+  /* ---------- 图表区 ---------- */
+  .chart-grid{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:12px;margin-bottom:12px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:14px 16px;min-width:0}
+  .ch{display:flex;align-items:center;gap:10px;margin-bottom:6px;min-height:30px}
+  .ch b{font-size:13.5px;font-weight:700}
+  .ch .sub{font-size:11.5px;color:var(--faint);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .ch .tools{margin-left:auto;display:flex;gap:6px;align-items:center}
+  .ch select{border:1px solid var(--line);border-radius:9px;padding:5px 8px;font-size:12px;background:#fff;outline:none;max-width:140px}
+  .ch select:focus{border-color:#a5b4fc}
+  .cbox{height:290px;position:relative}
+  .cbox .ph{height:100%;display:flex;align-items:center;justify-content:center;color:var(--faint);font-size:12.5px;text-align:center;padding:0 16px}
+
+  .grid2{display:grid;grid-template-columns:1fr 1.35fr;gap:12px}
+  /* 排行 */
+  .rank{display:flex;flex-direction:column}
+  .rk{display:grid;grid-template-columns:26px 1fr 108px 88px;gap:8px;align-items:center;padding:8px 4px;border-bottom:1px solid #f1f5f9;font-size:12.5px;cursor:pointer;border-radius:8px}
+  .rk:hover{background:#f8faff}
+  .rk:last-child{border-bottom:none}
+  .rk .no{width:22px;height:22px;border-radius:7px;background:#f1f5f9;color:#64748b;font-size:11.5px;font-weight:700;display:grid;place-items:center}
+  .rk:nth-child(1) .no{background:#eef2ff;color:#4338ca}
+  .rk:nth-child(2) .no{background:#eff6ff;color:#1d4ed8}
+  .rk:nth-child(3) .no{background:#ecfeff;color:#0e7490}
+  .rk .nm{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+  .rk .nm small{font-weight:400;color:var(--faint);margin-left:6px;font-size:11px}
+  .rk .bar{height:5px;border-radius:99px;background:#eef2f7;overflow:hidden;margin-top:4px}
+  .rk .bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#6366f1,#3b82f6)}
+  .rk .val{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+  .rk .val small{display:block;font-weight:400;color:var(--faint);font-size:11px}
+  .rk .val small.mom.up{color:var(--ok)}
+  .rk .val small.mom.down{color:var(--bad)}
+  .rk .go{justify-self:end;font-size:11.5px;color:#4f46e5;border:1px solid #e0e7ff;background:#f5f7ff;border-radius:8px;padding:3px 8px}
+  .rk .go:hover{background:#eef2ff}
+
+  /* 明细表 */
+  .dtools{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+  .dtools input{flex:1;border:1px solid var(--line);border-radius:10px;padding:7px 10px;font-size:12.5px;outline:none;min-width:0}
+  .dtools input:focus{border-color:#a5b4fc}
+  .dtools .pg{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--muted);white-space:nowrap}
+  .dtools .pg button{border:1px solid var(--line);background:#fff;border-radius:8px;width:26px;height:26px;line-height:1;font-size:13px}
+  .dtools .pg button:disabled{opacity:.35}
+  .dtwrap{overflow:auto;max-height:430px;border:1px solid #f1f5f9;border-radius:12px}
+  table.dt{width:100%;border-collapse:separate;border-spacing:0;font-size:12.5px}
+  table.dt th{position:sticky;top:0;z-index:2;background:#f8faff;color:#475569;font-weight:600;text-align:left;padding:9px 10px;white-space:nowrap;border-bottom:1px solid var(--line);cursor:pointer;user-select:none}
+  table.dt th:hover{color:#1e293b}
+  table.dt th .ar{color:#a5b4fc;margin-left:3px;font-size:10px}
+  table.dt td{padding:8px 10px;border-bottom:1px solid #f1f5f9;white-space:nowrap;max-width:240px;overflow:hidden;text-overflow:ellipsis}
+  table.dt td.num{text-align:right;font-variant-numeric:tabular-nums}
+  table.dt tr:hover td{background:#fafbff}
+  table.dt tr:last-child td{border-bottom:none}
+  .dempty{padding:28px;text-align:center;color:var(--faint);font-size:12.5px}
+
+  /* ---------- 弹窗 ---------- */
+  .modal{display:none;position:fixed;inset:0;z-index:100;background:rgba(15,23,42,.42);backdrop-filter:blur(2px);align-items:center;justify-content:center;padding:20px}
+  .modal.on{display:flex}
+  .mbox{background:#fff;border-radius:18px;width:min(560px,100%);max-height:86vh;display:flex;flex-direction:column;box-shadow:0 30px 60px -18px rgba(15,23,42,.45);overflow:hidden}
+  .mh{display:flex;align-items:center;gap:8px;padding:16px 18px;border-bottom:1px solid var(--line)}
+  .mh b{font-size:14.5px}
+  .mh span{font-size:11.5px;color:var(--faint);flex:1}
+  .mh button{border:none;background:transparent;font-size:15px;color:var(--muted);padding:2px 6px}
+  .mlist{overflow:auto;padding:6px 18px}
+  .mrow{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid #f1f5f9;font-size:12.5px}
+  .mrow:last-child{border-bottom:none}
+  .mrow .mn{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+  .mrow .mt{font-size:10.5px;color:var(--faint);border:1px solid var(--line);border-radius:6px;padding:0 5px;margin-left:6px;font-weight:400}
+  .seg{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden}
+  .seg label{padding:4px 9px;font-size:11.5px;color:var(--muted);cursor:pointer;border-right:1px solid var(--line)}
+  .seg label:last-child{border-right:none}
+  .seg input{display:none}
+  .seg label.on{background:#eef2ff;color:#3730a3;font-weight:600}
+  .mf{display:flex;align-items:center;gap:8px;padding:12px 18px;border-top:1px solid var(--line);background:#fafbff}
+  .mf .spacer{flex:1}
+  .mnote{font-size:11.5px;color:var(--faint);padding:8px 18px 0}
+
+  /* 数据设置 */
+  .cfg-sec{padding:10px 0;border-bottom:1px solid #f1f5f9}
+  .cfg-sec:last-child{border-bottom:none}
+  .cfg-t{font-size:12.5px;font-weight:700;margin-bottom:6px}
+  .cfg-t small{font-weight:400;color:var(--faint);margin-left:6px;font-size:11px}
+  .cfg-sel{border:1px solid var(--line);border-radius:9px;padding:6px 9px;font-size:12.5px;background:#fff;outline:none;max-width:100%}
+  .cfg-sel:focus{border-color:#a5b4fc}
+  .cfg-types{max-height:170px;overflow:auto;border:1px solid #f1f5f9;border-radius:10px;padding:4px 10px}
+  .cfg-row{display:flex;align-items:center;gap:8px;padding:5px 0;font-size:12.5px}
+  .cfg-row .cn{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+  .cfg-row .cn em{font-style:normal;font-weight:400;color:var(--muted);margin-left:6px;font-size:12px}
+  .cfg-row.calc{border-bottom:1px dashed #eef2f7}
+  .cfg-empty{font-size:12px;color:var(--faint);padding:4px 0}
+  .cfg-add{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+  .cfg-add input{flex:1;min-width:110px;border:1px solid var(--line);border-radius:9px;padding:6px 9px;font-size:12.5px;outline:none}
+  .cfg-add input:focus{border-color:#a5b4fc}
+  .cfg-hint{font-size:11px;color:var(--faint);margin-top:6px}
+  .mini-x{border:1px solid #fee2e2;color:#dc2626;background:#fff5f5;border-radius:8px;padding:3px 8px;font-size:11.5px}
+
+  /* 右下角问一句 */
+  .fab{position:fixed;right:22px;bottom:22px;z-index:60;border:none;border-radius:999px;padding:12px 18px;background:linear-gradient(135deg,#4f46e5,#2563eb);color:#fff;font-weight:700;font-size:13px;box-shadow:0 14px 28px -10px rgba(79,70,229,.6)}
+  .fab:hover{filter:brightness(1.07)}
+  .askp{display:none;position:fixed;right:22px;bottom:80px;z-index:65;width:min(400px,calc(100vw - 28px));max-height:min(580px,72vh);background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 24px 48px -16px rgba(15,23,42,.35);flex-direction:column;overflow:hidden}
+  .askp.on{display:flex}
+  .ah{display:flex;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid var(--line);background:#fafbff}
+  .ah b{font-size:13px}
+  .ah span{font-size:11px;color:var(--faint);flex:1}
+  .ah button{border:none;background:transparent;color:var(--muted);font-size:14px}
+  .ab{padding:12px 14px;overflow:auto;min-height:120px;font-size:12.5px;line-height:1.65}
+  .ab .ph2{color:var(--faint);font-size:12px;padding:10px 0}
+  .qa-type{display:inline-block;font-size:10.5px;color:#4338ca;background:#eef2ff;border-radius:6px;padding:1px 7px;margin-bottom:6px}
+  .qa-h{font-weight:700;font-size:13.5px;margin-bottom:8px}
+  .qa-kpis{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+  .qa-kpis span{border:1px solid var(--line);border-radius:9px;padding:4px 8px;background:#fafbff}
+  .qa-kpis i{font-style:normal;color:var(--faint);font-size:11px;display:block}
+  .qa-kpis b{font-size:12.5px}
+  .qa-ul{margin:0 0 8px;padding-left:16px}
+  .qa-ul li{margin-bottom:3px}
+  .qa-b{font-size:11px;color:var(--faint);border-top:1px dashed var(--line);padding-top:6px}
+  .af{display:flex;gap:6px;padding:10px 12px;border-top:1px solid var(--line);background:#fafbff}
+  .af input{flex:1;min-width:0;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:12.5px;outline:none}
+  .af input:focus{border-color:#a5b4fc}
+
+  /* ---------- 空状态 / 加载 ---------- */
+  .empty{max-width:460px;margin:80px auto;background:#fff;border:1px solid var(--line);border-radius:20px;padding:36px 32px;text-align:center;box-shadow:var(--shadow)}
+  .empty h2{margin:0 0 8px;font-size:18px}
+  .empty p{margin:0 0 18px;color:var(--muted);font-size:13px}
+  .loading{text-align:center;color:var(--faint);padding:80px 0;font-size:13px}
+  .warnbar{display:none;align-items:center;gap:8px;background:#fffbeb;border:1px solid #fde68a;color:#92400e;border-radius:12px;padding:8px 12px;font-size:12.5px;margin-bottom:12px}
+  .warnbar.on{display:flex}
+
+  @media (max-width:1100px){
+    .kpis{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .chart-grid{grid-template-columns:1fr 1fr}
+    .chart-grid .card.trend{grid-column:1/-1}
+    .grid2{grid-template-columns:1fr}
+  }
+  @media (max-width:720px){
+    html,body{overflow-x:hidden}
+    header.top{flex-wrap:wrap;padding:10px 14px;gap:8px}
+    .bt h1,.bt p{max-width:200px}
+    .acts{margin-left:auto}
+    .btn .tx{display:none}
+    .tabs{order:3;flex-basis:100%;margin-left:0}
+    main{padding:12px 12px 36px}
+    .kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+    .kpi{padding:12px 12px}
+    .kpi .v{font-size:19px}
+    .chart-grid{grid-template-columns:1fr;gap:10px}
+    .card{overflow:hidden;padding:12px 12px}
+    .ch{flex-wrap:wrap}
+    .ch .tools{margin-left:0}
+    .cbox{height:240px;width:100%;overflow:hidden}
+    .rk{grid-template-columns:24px 1fr 86px 42px;gap:6px}
+    .rk .go{font-size:0;padding:3px 6px}
+    .rk .go::after{content:"›";font-size:14px}
+    .fb-right{margin-left:0}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="brand">
+    <div class="logo">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 19V5"/><path d="M4 19h16"/><path d="M8 15v-4"/><path d="M12 15V8"/><path d="M16 15v-6"/><path d="M20 15V6"/></svg>
+    </div>
+    <div class="bt">
+      <h1 id="brandTitle">知秋 · 经营分析驾驶舱</h1>
+      <p id="subtitle">任意表格 · 动态筛选 · 点击下钻</p>
+    </div>
+  </div>
+  <div class="tabs" id="tabs"></div>
+  <div class="acts">
+    <button class="btn" id="prefBtn" title="控制每列数据在驾驶舱里可见 / 脱敏 / 隐藏">🔐 <span class="tx">字段权限</span></button>
+    <button class="btn" id="cfgBtn" title="主指标 / 时间列 / 列类型 / 计算列">⚙ <span class="tx">数据设置</span></button>
+    <button class="btn" id="helpBtn" title="使用说明">❓</button>
+    <button class="btn" id="expBtn" title="把当前筛选后的明细导出成 CSV">⬇ <span class="tx">导出 CSV</span></button>
+    <a class="btn" href="/?import=1" title="拖入新的表格">📥 <span class="tx">导入表格</span></a>
+    <a class="btn primary" href="/" title="在问答页继续提问">💬 <span class="tx">问答</span></a>
+  </div>
+</header>
+
+<main id="main">
+  <div id="content" style="display:none">
+    <div class="warnbar" id="warnbar"></div>
+    <div class="filterbar" id="filterbar"></div>
+    <div class="crumb" id="crumb"></div>
+    <section class="kpis" id="kpis"></section>
+    <section class="chart-grid">
+      <div class="card trend">
+        <div class="ch"><b id="trendTitle">趋势</b><span class="sub" id="trendSub"></span></div>
+        <div class="cbox" id="trendBox"><div id="trendChart" style="width:100%;height:100%"></div></div>
+      </div>
+      <div class="card bar">
+        <div class="ch"><b id="barTitle">按维度拆分</b>
+          <div class="tools">
+            <select id="metricSel" title="分析指标"></select>
+            <select id="dimSel" title="拆分维度"></select>
+          </div>
+        </div>
+        <div class="cbox" id="barBox"><div id="barChart" style="width:100%;height:100%"></div></div>
+      </div>
+      <div class="card donut">
+        <div class="ch"><b id="donutTitle">构成占比</b><span class="sub">点击扇区筛选</span></div>
+        <div class="cbox" id="donutBox"><div id="donutChart" style="width:100%;height:100%"></div></div>
+      </div>
+    </section>
+    <section class="grid2">
+      <div class="card">
+        <div class="ch"><b id="rankTitle">排行 &amp; 下钻</b><span class="sub">点任意一行下钻</span></div>
+        <div class="rank" id="rank"></div>
+      </div>
+      <div class="card">
+        <div class="ch"><b>明细数据</b><span class="sub" id="dtSub"></span></div>
+        <div class="dtools">
+          <input id="search" placeholder="搜索当前筛选结果…">
+          <div class="pg">
+            <button id="pgPrev" title="上一页">‹</button>
+            <span id="pgInfo"></span>
+            <button id="pgNext" title="下一页">›</button>
+          </div>
+        </div>
+        <div class="dtwrap" id="dtwrap"></div>
+      </div>
+    </section>
+  </div>
+
+  <div class="loading" id="loading">正在加载数据画像…</div>
+  <div class="empty" id="empty" style="display:none">
+    <h2>还没有拖入表格</h2>
+    <p>回到问答页，把任意 Excel / CSV 拖进页面（1 张、2 张、多张都行），就能在这里生成驾驶舱。</p>
+    <a class="btn primary" href="/?import=1">去导入表格 →</a>
+  </div>
+</main>
+
+<!-- 字段权限弹窗 -->
+<div class="modal" id="prefMask" aria-hidden="true">
+  <div class="mbox">
+    <div class="mh"><b>🔐 字段权限</b><span>按列控制数据可见性，保存在本机，立即生效</span><button id="prefClose">✕</button></div>
+    <div class="mnote">「脱敏」= 值替换成 ＊＊＊，计算时不计入；「隐藏」= 该列数据不下发给页面，前端拿不到原值。</div>
+    <div class="mlist" id="prefList"></div>
+    <div class="mf">
+      <button class="btn ghost" id="prefAuto">一键脱敏敏感列</button>
+      <span class="spacer"></span>
+      <button class="btn ghost" id="prefCancel">取消</button>
+      <button class="btn primary" id="prefSave">保存并应用</button>
+    </div>
+  </div>
+</div>
+
+<!-- 数据设置弹窗 -->
+<div class="modal" id="cfgMask" aria-hidden="true">
+  <div class="mbox" style="width:min(620px,100%)">
+    <div class="mh"><b>⚙ 数据设置</b><span>自动认错了可以在这里改，按表记住</span><button id="cfgClose">✕</button></div>
+    <div class="mlist" id="cfgBody"></div>
+    <div class="mf">
+      <span class="spacer"></span>
+      <button class="btn ghost" id="cfgCancel">取消</button>
+      <button class="btn primary" id="cfgSave">保存并应用</button>
+    </div>
+  </div>
+</div>
+
+<!-- 使用说明 -->
+<div class="modal" id="helpMask" aria-hidden="true">
+  <div class="mbox" style="width:min(540px,100%)">
+    <div class="mh"><b>怎么用这个驾驶舱</b><span></span><button id="helpClose">✕</button></div>
+    <div class="mlist" style="padding:14px 20px 8px;line-height:1.95;font-size:13px">
+      <p><b>1. 选表</b>：顶栏有多个标签时点一下切换表，每张表各有自己的筛选和图表。</p>
+      <p><b>2. 筛选</b>：上方按月选取止时间；点维度下拉勾选取值（可多选、可搜）。右上角「命中 X / Y 行」显示筛完剩多少。</p>
+      <p><b>3. 下钻</b>：点柱子 / 环图扇区 / 排行任意一行 → 只看这一项；顶部面包屑点 × 逐级回退。</p>
+      <p><b>4. 换指标维度</b>：柱状图右上角两个下拉切换「指标」和「维度」，KPI、趋势、排行跟着变。</p>
+      <p><b>5. 数据设置</b>：⚙ 里可改主指标、时间列、列类型，还能加计算列（如 销售额 - 成本 算毛利）。</p>
+      <p><b>6. 权限 &amp; 导出</b>：🔐 按列设 可见 / 脱敏 / 隐藏；⬇ 导出当前筛选后的明细 CSV。</p>
+      <p><b>7. 问一句</b>：右下角 💬 直接用大白话问整张表（合计、拆分、TopN、趋势）。</p>
+    </div>
+    <div class="mf"><span class="spacer"></span><button class="btn primary" id="helpOk">知道了</button></div>
+  </div>
+</div>
+
+<!-- 问一句 -->
+<button class="fab" id="askFab">💬 问一句</button>
+<div class="askp" id="askPanel">
+  <div class="ah"><b>💬 问整张表</b><span id="askTbl">不套用当前筛选</span><button id="askClose">✕</button></div>
+  <div class="ab" id="askAns"><div class="ph2">试试：销售额合计多少 / 按区域看销售额 / Top5 客户 / 各月趋势</div></div>
+  <div class="af"><input id="askQ" placeholder="用大白话问，例如：按区域看销售额"><button class="btn primary" id="askGo">问</button></div>
+</div>
+
+<script>
+/* =====================================================================
+ * 经营分析驾驶舱：任意表格 → 动态筛选 / 点击下钻 / 图表联动 / 明细表 / 字段权限
+ * 数据全部来自 /api/table/data（服务端已在隐藏 / 脱敏列上做过处理）
+ * ===================================================================== */
+const MASK = '＊＊＊';
+const COLORS = ['#4f46e5', '#0ea5e9', '#10b981', '#f59e0b', '#ef4444', '#8b5cf6', '#14b8a6', '#f97316'];
+let META = null;      // /api/table 画像（用来取表清单/名称）
+let DATA = null;      // 当前表的数据（列 + 行）
+let ST = null;        // 状态
+let charts = {};
+let chartEls = {};
+
+function $(s){ return document.querySelector(s); }
+function esc(s){ return String(s === null || s === undefined ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function fmt(n){
+  if(n === null || n === undefined || (typeof n === 'number' && isNaN(n))) return '—';
+  const x = Math.round(n * 100) / 100;
+  return x.toLocaleString('zh-CN', {maximumFractionDigits: 2});
+}
+function fmtAxis(v){
+  const a = Math.abs(v);
+  if(a >= 1e8) return (v / 1e8).toFixed(1) + '亿';
+  if(a >= 1e4) return (v / 1e4).toFixed(a >= 1e5 ? 0 : 1) + '万';
+  return String(+v.toFixed(2));
+}
+function trunc(s, n){ s = String(s); return s.length > n ? s.slice(0, n) + '…' : s; }
+
+/* ---------------- 状态 ---------------- */
+function resetState(ds){
+  const months = (ds.months || []).filter(Boolean);
+  ST = {
+    id: ds.id,
+    metric: ds.measure || (ds.measure_cols && ds.measure_cols[0]) || null,
+    dim: (ds.dims && ds.dims[0]) || null,
+    filters: {},
+    from: null, to: null,
+    search: '', sort: null, page: 1, pageSize: 15
+  };
+  if(months.length){
+    const sorted = Array.from(new Set(months)).sort();
+    ST.from = sorted[0]; ST.to = sorted[sorted.length - 1];
+  }
+}
+
+/* ---------------- 计算 ---------------- */
+function compute(){
+  const ds = DATA, cols = ds.cols, rows = ds.rows;
+  const idx = {}; cols.forEach((c, i) => idx[c.name] = i);
+  const mi = ST.metric ? idx[ST.metric] : -1;
+  const fcols = Object.keys(ST.filters).map(k => ({k, i: idx[k], set: ST.filters[k]}))
+    .filter(x => x.i !== undefined && x.set && x.set.size);
+  const months = ds.months || [];
+  const hasTime = !!ds.time_col && (ST.from || ST.to);
+
+  let grand = 0;
+  if(mi >= 0) for(let r = 0; r < rows.length; r++){ const v = rows[r][mi]; if(typeof v === 'number') grand += v; }
+
+  const outIdxs = [];
+  let sum = 0, cntNum = 0, mx = null, mn = null;
+  for(let r = 0; r < rows.length; r++){
+    const row = rows[r];
+    let ok = true;
+    for(const f of fcols){
+      const v = row[f.i];
+      if(!f.set.has(String(v === null || v === undefined ? '' : v))){ ok = false; break; }
+    }
+    if(!ok) continue;
+    if(hasTime){
+      const m = months[r] || '';
+      if(!m || (ST.from && m < ST.from) || (ST.to && m > ST.to)) continue;
+    }
+    outIdxs.push(r);
+    if(mi >= 0){ const v = row[mi]; if(typeof v === 'number'){ sum += v; cntNum++; if(mx === null || v > mx) mx = v; if(mn === null || v < mn) mn = v; } }
+  }
+  // 月度汇总 + 最新月环比
+  let monthAgg = new Map();
+  if(mi >= 0 && ds.time_col){
+    for(const r of outIdxs){
+      const m = months[r]; if(!m) continue;
+      const v = rows[r][mi];
+      monthAgg.set(m, (monthAgg.get(m) || 0) + (typeof v === 'number' ? v : 0));
+    }
+  }
+  const mkeys = Array.from(monthAgg.keys()).sort();
+  let mom = null;
+  if(mkeys.length >= 2){
+    const cur = mkeys[mkeys.length - 1], prev = mkeys[mkeys.length - 2];
+    const cv = monthAgg.get(cur), pv = monthAgg.get(prev);
+    mom = {cur, prev, curVal: cv, prevVal: pv, pct: Math.abs(pv) > 1e-9 ? (cv - pv) / Math.abs(pv) * 100 : null};
+  }
+  return {idx, mi, outIdxs, cnt: outIdxs.length, cntNum, sum, mx, mn, grand, hasTime, monthAgg, mom};
+}
+
+function groupSum(c, keyIdx, valIdx, maxGroups){
+  const m = new Map();
+  for(const r of c.outIdxs){
+    const row = DATA.rows[r];
+    const k = String(row[keyIdx] === null || row[keyIdx] === undefined || row[keyIdx] === '' ? '（空）' : row[keyIdx]);
+    let g = m.get(k);
+    if(!g){ g = {key: k, sum: 0, cnt: 0, num: 0}; m.set(k, g); }
+    g.cnt++;
+    if(valIdx >= 0){ const v = row[valIdx]; if(typeof v === 'number'){ g.sum += v; g.num++; } }
+  }
+  let arr = Array.from(m.values()).sort((a, b) => b.sum - a.sum || b.cnt - a.cnt);
+  if(maxGroups && arr.length > maxGroups){
+    const head = arr.slice(0, maxGroups - 1);
+    const tail = arr.slice(maxGroups - 1);
+    const other = {key: '其他', sum: tail.reduce((s, x) => s + x.sum, 0), cnt: tail.reduce((s, x) => s + x.cnt, 0),
+                   num: tail.reduce((s, x) => s + x.num, 0), isOther: true};
+    arr = head.concat([other]);
+  }
+  return arr;
+}
+
+/* ---------------- 顶栏 / 表标签 ---------------- */
+function renderTabs(){
+  const el = $('#tabs');
+  if(!META || !META.tables || META.tables.length <= 1){ el.innerHTML = ''; return; }
+  el.innerHTML = META.tables.map(t =>
+    `<button class="tab ${t.id === ST.id ? 'on' : ''}" data-id="${esc(t.id)}">${esc(t.stem || t.name)}<i>${(t.rows || 0).toLocaleString()} 行</i></button>`).join('');
+  el.querySelectorAll('.tab').forEach(b => b.onclick = () => { if(b.dataset.id !== ST.id) loadTable(b.dataset.id); });
+}
+
+function renderHeader(){
+  const ds = DATA;
+  $('#brandTitle').textContent = '知秋 · ' + ds.name;
+  const parts = [`${ds.returned.toLocaleString()} 行`, `${ds.cols.length} 列`];
+  if(ST.metric) parts.push(`主指标「${ST.metric}」`);
+  if(ds.time_col) parts.push(`时间列「${ds.time_col}」`);
+  if(ST.dim) parts.push(`维度「${ST.dim}」`);
+  $('#subtitle').textContent = parts.join(' · ');
+  document.title = '知秋 · ' + ds.name + ' · 驾驶舱';
+  const wb = $('#warnbar');
+  if(ds.truncated){ wb.classList.add('on'); wb.textContent = `⚠ 表较大，驾驶舱只载入前 ${ds.returned.toLocaleString()} 行（共 ${ds.total.toLocaleString()} 行）。`; }
+  else wb.classList.remove('on');
+}
+
+/* ---------------- 筛选条 ---------------- */
+function buildFilterbar(){
+  const ds = DATA, fb = $('#filterbar');
+  let h = '';
+  const months = Array.from(new Set((ds.months || []).filter(Boolean))).sort();
+  if(ds.time_col && months.length >= 2){
+    const opts = months.map(m => `<option value="${esc(m)}">${esc(m)}</option>`).join('');
+    h += `<div class="fb-time"><span>📅 ${esc(ds.time_col)}</span>
+      <select id="fromSel" title="起始月">${opts}</select><span>至</span>
+      <select id="toSel" title="结束月">${opts}</select></div>`;
+  }
+  for(const dim of (ds.dims || [])){
+    const di = ds.cols.findIndex(c => c.name === dim);
+    if(di < 0) continue;
+    const cnt = new Map();
+    for(const row of ds.rows){ const v = String(row[di] === null || row[di] === undefined || row[di] === '' ? '（空）' : row[di]); cnt.set(v, (cnt.get(v) || 0) + 1); }
+    const vals = Array.from(cnt.entries()).sort((a, b) => b[1] - a[1]).slice(0, 300);
+    h += `<div class="fdrop" data-col="${esc(dim)}">
+      <button class="fbtn" type="button">${esc(dim)} <i>0</i> <span class="arr">▾</span></button>
+      <div class="fmenu">
+        <input class="fsearch" placeholder="搜索取值…">
+        <div class="fvals">
+          ${vals.map(([v, n]) => `<label><input type="checkbox" value="${esc(v)}"><span title="${esc(v)}">${esc(v)}</span><em>${n}</em></label>`).join('') || '<div class="dempty">没有可选值</div>'}
+        </div>
+      </div>
+    </div>`;
+  }
+  h += `<div class="fb-right">
+      <span class="hit" id="hitInfo"></span>
+      <button class="btn ghost" id="resetBtn" type="button">↺ 重置筛选</button>
+    </div>`;
+  fb.innerHTML = h;
+
+  if(ds.time_col && months.length >= 2){
+    const fs = $('#fromSel'), ts = $('#toSel');
+    fs.value = ST.from; ts.value = ST.to;
+    fs.onchange = () => { ST.from = fs.value; if(ST.from > ST.to){ ST.to = ST.from; ts.value = ST.to; } ST.page = 1; renderAll(); };
+    ts.onchange = () => { ST.to = ts.value; if(ST.to < ST.from){ ST.from = ST.to; fs.value = ST.from; } ST.page = 1; renderAll(); };
+  }
+
+  fb.querySelectorAll('.fdrop').forEach(drop => {
+    const col = drop.dataset.col;
+    drop.querySelector('.fbtn').onclick = (e) => {
+      e.stopPropagation();
+      const isOpen = drop.classList.contains('open');
+      fb.querySelectorAll('.fdrop.open').forEach(d => d.classList.remove('open'));
+      if(!isOpen) drop.classList.add('open');
+    };
+    const menu = drop.querySelector('.fmenu');
+    menu.addEventListener('click', e => e.stopPropagation());
+    drop.querySelector('.fsearch').oninput = (e) => {
+      const kw = e.target.value.trim().toLowerCase();
+      drop.querySelectorAll('.fvals label').forEach(lb => {
+        const txt = lb.querySelector('span').textContent.toLowerCase();
+        lb.style.display = (!kw || txt.indexOf(kw) >= 0) ? '' : 'none';
+      });
+    };
+    drop.querySelectorAll('.fvals input').forEach(cb => {
+      cb.onchange = () => {
+        if(cb.checked){
+          if(!ST.filters[col]) ST.filters[col] = new Set();
+          ST.filters[col].add(cb.value);
+        } else if(ST.filters[col]){
+          ST.filters[col].delete(cb.value);
+          if(!ST.filters[col].size) delete ST.filters[col];
+        }
+        ST.page = 1; renderAll();
+      };
+    });
+  });
+
+  $('#resetBtn').onclick = () => {
+    ST.filters = {}; ST.search = ''; ST.page = 1;
+    const months2 = Array.from(new Set((ds.months || []).filter(Boolean))).sort();
+    if(months2.length){ ST.from = months2[0]; ST.to = months2[months2.length - 1]; }
+    if($('#search')) $('#search').value = '';
+    buildFilterbar(); renderAll();
+  };
+}
+
+function syncFilterUI(){
+  document.querySelectorAll('#filterbar .fdrop').forEach(drop => {
+    const col = drop.dataset.col;
+    const set = ST.filters[col];
+    const n = set ? set.size : 0;
+    const btn = drop.querySelector('.fbtn');
+    btn.classList.toggle('on', n > 0);
+    btn.querySelector('i').textContent = n;
+    drop.querySelectorAll('.fvals input').forEach(cb => { cb.checked = !!(set && set.has(cb.value)); });
+  });
+  const hasTime = ST.from || ST.to;
+  const rb = $('#resetBtn'); if(rb) rb.disabled = !(Object.keys(ST.filters).length || ST.search || (hasTime && DATA && DATA.time_col));
+}
+
+/* ---------------- 面包屑 ---------------- */
+function renderCrumb(){
+  const el = $('#crumb');
+  const keys = Object.keys(ST.filters).filter(k => ST.filters[k] && ST.filters[k].size);
+  const timeOn = DATA.time_col && ST.from && ST.to &&
+    !(ST.from === (DATA.months || []).filter(Boolean).sort()[0] && ST.to === (DATA.months || []).filter(Boolean).sort().slice(-1)[0]);
+  if(!keys.length && !timeOn){ el.classList.remove('on'); el.innerHTML = ''; return; }
+  el.classList.add('on');
+  let h = `<span class="croot">${esc(trunc(DATA.name, 22))}</span>`;
+  keys.forEach(k => {
+    const vals = Array.from(ST.filters[k]);
+    const show = vals.length === 1 ? vals[0] : vals.slice(0, 2).join(' / ') + (vals.length > 2 ? ` 等 ${vals.length} 项` : '');
+    h += `<span class="csep">›</span><span class="citem">${esc(k)}：${esc(show)}<button data-col="${esc(k)}" title="移除这个筛选">×</button></span>`;
+  });
+  if(timeOn) h += `<span class="csep">›</span><span class="citem">${esc(DATA.time_col)}：${esc(ST.from)} ~ ${esc(ST.to)}</span>`;
+  h += `<button class="cclear" id="crumbClear">清空全部筛选</button>`;
+  el.innerHTML = h;
+  el.querySelectorAll('.citem button').forEach(b => b.onclick = () => {
+    delete ST.filters[b.dataset.col]; ST.page = 1; renderAll();
+  });
+  const cc = $('#crumbClear');
+  if(cc) cc.onclick = () => $('#resetBtn').click();
+}
+
+/* ---------------- KPI ---------------- */
+function renderKpis(c){
+  const ds = DATA;
+  const cards = [];
+  const filtered = Object.keys(ST.filters).some(k => ST.filters[k] && ST.filters[k].size) || (c.hasTime && !(ST.from === (ds.months || []).filter(Boolean).sort()[0] && ST.to === (ds.months || []).filter(Boolean).sort().slice(-1)[0]));
+  cards.push({l: '命中行数', v: c.cnt.toLocaleString(), s: filtered ? `占全表 ${ds.total ? (c.cnt / ds.total * 100).toFixed(1) : 0}%（共 ${ds.total.toLocaleString()} 行）` : `共 ${ds.total.toLocaleString()} 行`});
+  if(ST.metric){
+    const share = (filtered && c.grand) ? `占全表 ${(c.sum / c.grand * 100).toFixed(1)}%` : `${c.cntNum.toLocaleString()} 个数值`;
+    let subSum = share;
+    if(c.mom && c.mom.pct !== null){
+      subSum += ` · ${c.mom.cur} 环比 ${c.mom.pct >= 0 ? '▲ +' : '▼ '}${c.mom.pct.toFixed(1)}%`;
+    }
+    cards.push({l: ST.metric + ' 合计', v: fmt(c.sum), s: subSum});
+    cards.push({l: ST.metric + ' 平均', v: c.cntNum ? fmt(c.sum / c.cntNum) : '—', s: `按 ${c.cntNum.toLocaleString()} 个非空值`});
+    cards.push({l: ST.metric + ' 最大', v: fmt(c.mx), s: '当前筛选范围内'});
+    cards.push({l: ST.metric + ' 最小', v: fmt(c.mn), s: '当前筛选范围内'});
+  } else {
+    cards.push({l: '列数', v: String(ds.cols.length), s: '没有可计算的数值列'});
+  }
+  // 补足 5 张卡
+  while(cards.length < 5) cards.push({l: '—', v: '—', s: ''});
+  $('#kpis').innerHTML = cards.slice(0, 5).map(k =>
+    `<div class="kpi"><div class="l">${esc(k.l)}</div><div class="v" title="${esc(k.v)}">${esc(k.v)}</div><div class="s">${esc(k.s)}</div></div>`).join('');
+}
+
+/* ---------------- 图表 ---------------- */
+function ensureChart(key, elId){
+  if(!charts[key]){
+    chartEls[key] = document.getElementById(elId);
+    charts[key] = echarts.init(chartEls[key], null, {renderer: 'canvas'});
+  }
+  return charts[key];
+}
+function showPlaceholder(boxId, elId, text){
+  const box = document.getElementById(boxId);
+  box.innerHTML = `<div class="ph">${esc(text)}</div>`;
+  if(charts[elId.replace('Chart', '')]){ try{ charts[elId.replace('Chart', '')].dispose(); }catch(e){} charts[elId.replace('Chart', '')] = null; }
+  box.innerHTML = `<div id="${elId}" style="width:100%;height:100%"></div><div class="ph" style="position:absolute;inset:0;height:auto">${esc(text)}</div>`;
+}
+function resetBox(boxId, elId){
+  const box = document.getElementById(boxId);
+  if(!document.getElementById(elId)){
+    box.innerHTML = `<div id="${elId}" style="width:100%;height:100%"></div>`;
+    const key = elId.replace('Chart', '');
+    if(charts[key]){ try{ charts[key].dispose(); }catch(e){} charts[key] = null; }
+  }
+}
+
+function renderCharts(c){
+  renderTrend(c);
+  renderBar(c);
+}
+
+function renderTrend(c){
+  const ds = DATA;
+  const titleEl = $('#trendTitle'), subEl = $('#trendSub');
+  if(!ds.time_col || !ST.metric){
+    titleEl.textContent = '趋势';
+    subEl.textContent = ds.time_col ? '表里没有可计算的数值列' : '未识别到时间列，画不了趋势';
+    showPlaceholder('trendBox', 'trendChart', ds.time_col ? '没有数值列，无法画趋势' : '这张表没有日期 / 月份列，画不了月度趋势');
+    return;
+  }
+  const months = ds.months || [];
+  const agg = new Map();
+  for(const r of c.outIdxs){
+    const m = months[r]; if(!m) continue;
+    const v = DATA.rows[r][c.mi];
+    agg.set(m, (agg.get(m) || 0) + (typeof v === 'number' ? v : 0));
+  }
+  const keys = Array.from(agg.keys()).sort();
+  titleEl.textContent = `「${ST.metric}」趋势`;
+  subEl.textContent = `${keys.length} 个月` + (keys.length ? `（${keys[0]} ~ ${keys[keys.length - 1]}）` : '')
+    + (c.mom && c.mom.pct !== null ? ` · 最新月环比 ${c.mom.pct >= 0 ? '+' : ''}${c.mom.pct.toFixed(1)}%` : '');
+  resetBox('trendBox', 'trendChart');
+  if(keys.length < 2){ showPlaceholder('trendBox', 'trendChart', '当前筛选范围内不足 2 个月，画不了趋势（至少需要 2 个月的数据）'); return; }
+  const vals = keys.map(k => Math.round(agg.get(k) * 100) / 100);
+  const ch = ensureChart('trend', 'trendChart');
+  ch.setOption({
+    grid: {left: 52, right: 18, top: 28, bottom: 28},
+    tooltip: {trigger: 'axis', backgroundColor: '#0f172a', borderWidth: 0, textStyle: {color: '#fff', fontSize: 12},
+      formatter: ps => { const p = ps[0]; return `<b>${esc(p.axisValue)}</b><br>${esc(ST.metric)}：<b>${fmt(p.value)}</b>`; }},
+    xAxis: {type: 'category', data: keys, boundaryGap: false, axisTick: {show: false},
+      axisLine: {lineStyle: {color: '#e2e8f0'}}, axisLabel: {color: '#64748b', fontSize: 11, formatter: v => String(v).slice(2)}},
+    yAxis: {type: 'value', splitLine: {lineStyle: {color: '#eef2f7'}}, axisLabel: {color: '#94a3b8', fontSize: 11, formatter: fmtAxis}},
+    series: [{
+      type: 'line', smooth: 0.35, symbol: 'circle', symbolSize: 7, data: vals,
+      lineStyle: {width: 3, color: '#4f46e5'}, itemStyle: {color: '#4f46e5', borderColor: '#fff', borderWidth: 2},
+      areaStyle: {color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+        {offset: 0, color: 'rgba(79,70,229,.22)'}, {offset: 1, color: 'rgba(79,70,229,0)'}])},
+      markPoint: {data: [{type: 'max', name: '最高'}, {type: 'min', name: '最低'}], symbolSize: 42,
+        label: {fontSize: 10, color: '#fff', formatter: p => fmtAxis(p.value)},
+        itemStyle: {color: '#4f46e5'}}
+    }]
+  }, true);
+  ch.resize();
+}
+
+function renderBar(c){
+  const ds = DATA;
+  const metricSel = $('#metricSel'), dimSel = $('#dimSel');
+  // 选项同步
+  if(metricSel.dataset.sig !== JSON.stringify(ds.measure_cols || [])){
+    metricSel.innerHTML = (ds.measure_cols || []).map(m => `<option value="${esc(m)}">${esc(m)}</option>`).join('') || '<option value="">无数值列</option>';
+    metricSel.dataset.sig = JSON.stringify(ds.measure_cols || []);
+  }
+  if(dimSel.dataset.sig !== JSON.stringify(ds.dims || [])){
+    dimSel.innerHTML = (ds.dims || []).map(d => `<option value="${esc(d)}">${esc(d)}</option>`).join('') || '<option value="">无维度</option>';
+    dimSel.dataset.sig = JSON.stringify(ds.dims || []);
+  }
+  if(metricSel.value !== (ST.metric || '')) metricSel.value = ST.metric || '';
+  if(dimSel.value !== (ST.dim || '')) dimSel.value = ST.dim || '';
+
+  $('#barTitle').textContent = (ST.dim && ST.metric) ? `按「${ST.dim}」看「${ST.metric}」` : '按维度拆分';
+  $('#donutTitle').textContent = (ST.dim && ST.metric) ? '构成占比' : '构成占比';
+  if(c.mi < 0 || !ST.dim){
+    showPlaceholder('barBox', 'barChart', c.mi < 0 ? '表里没有可计算的数值列' : '表里没有可分组维度');
+    showPlaceholder('donutBox', 'donutChart', c.mi < 0 ? '表里没有可计算的数值列' : '表里没有可分组维度');
+    return;
+  }
+  const di = c.idx[ST.dim];
+  const all = groupSum(c, di, c.mi);
+  const top = all.slice(0, 10);
+  resetBox('barBox', 'barChart');
+  if(!top.length){ showPlaceholder('barBox', 'barChart', '当前筛选条件下没有数据'); }
+  else {
+    const ch = ensureChart('bar', 'barChart');
+    const total = all.reduce((s, g) => s + g.sum, 0) || 1;
+    ch.setOption({
+      grid: {left: 52, right: 12, top: 18, bottom: top.some(t => String(t.key).length > 5) ? 46 : 28},
+      tooltip: {trigger: 'axis', axisPointer: {type: 'shadow'}, backgroundColor: '#0f172a', borderWidth: 0, textStyle: {color: '#fff', fontSize: 12},
+        formatter: ps => { const p = ps[0]; const g = top[p.dataIndex] || {};
+          return `<b>${esc(p.name)}</b><br>${esc(ST.metric)}：<b>${fmt(p.value)}</b>（${(p.value / total * 100).toFixed(1)}%）<br>行数：${(g.cnt || 0).toLocaleString()}<br><span style="opacity:.7">点击下钻 →</span>`; }},
+      xAxis: {type: 'category', data: top.map(t => t.key), axisTick: {show: false}, axisLine: {lineStyle: {color: '#e2e8f0'}},
+        axisLabel: {color: '#64748b', fontSize: 11, interval: 0, rotate: top.some(t => String(t.key).length > 5) ? 24 : 0,
+          formatter: v => trunc(v, 6)}},
+      yAxis: {type: 'value', splitLine: {lineStyle: {color: '#eef2f7'}}, axisLabel: {color: '#94a3b8', fontSize: 11, formatter: fmtAxis}},
+      series: [{
+        type: 'bar', barMaxWidth: 34, data: top.map(t => Math.round(t.sum * 100) / 100),
+        itemStyle: {borderRadius: [6, 6, 0, 0], color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+          {offset: 0, color: '#6366f1'}, {offset: 1, color: '#93c5fd'}])},
+        emphasis: {itemStyle: {color: '#4338ca'}}
+      }]
+    }, true);
+    ch.off('click');
+    ch.on('click', p => { if(p.name) drillTo(ST.dim, p.name); });
+    ch.resize();
+  }
+
+  // 构成占比（Top6 + 其他）
+  const donut = groupSum(c, di, c.mi, 7);
+  resetBox('donutBox', 'donutChart');
+  if(!donut.length){ showPlaceholder('donutBox', 'donutChart', '当前筛选条件下没有数据'); return; }
+  const dch = ensureChart('donut', 'donutChart');
+  const total = donut.reduce((s, g) => s + g.sum, 0) || 1;
+  dch.setOption({
+    color: COLORS,
+    tooltip: {trigger: 'item', backgroundColor: '#0f172a', borderWidth: 0, textStyle: {color: '#fff', fontSize: 12},
+      formatter: p => { const g = donut[p.dataIndex] || {};
+        return `<b>${esc(p.name)}</b><br>${esc(ST.metric)}：<b>${fmt(p.value)}</b>（${p.percent.toFixed(1)}%）<br>行数：${(g.cnt || 0).toLocaleString()}` + (p.name === '其他' ? '' : '<br><span style="opacity:.7">点击下钻 →</span>'); }},
+    legend: {type: 'scroll', orient: 'horizontal', bottom: 0, itemWidth: 9, itemHeight: 9, textStyle: {fontSize: 11, color: '#475569'}},
+    graphic: {type: 'text', left: 'center', top: '40%', style: {text: '合计\n' + fmtAxis(total), textAlign: 'center', fill: '#0f172a', fontSize: 13, fontWeight: 700, lineHeight: 19}},
+    series: [{
+      type: 'pie', radius: ['48%', '70%'], center: ['50%', '45%'], avoidLabelOverlap: true,
+      itemStyle: {borderColor: '#fff', borderWidth: 2, borderRadius: 4},
+      label: {show: true, formatter: p => `${trunc(p.name, 5)} ${p.percent.toFixed(0)}%`, fontSize: 11, color: '#475569'},
+      labelLayout: {hideOverlap: true},
+      labelLine: {length: 8, length2: 8, lineStyle: {color: '#cbd5e1'}},
+      data: donut.map(g => ({name: g.key, value: Math.round(g.sum * 100) / 100}))
+    }]
+  }, true);
+  dch.off('click');
+  dch.on('click', p => { if(p.name && p.name !== '其他') drillTo(ST.dim, p.name); });
+  dch.resize();
+}
+
+/* ---------------- 排行 ---------------- */
+function renderRank(c){
+  const el = $('#rank');
+  if(c.mi < 0 || !ST.dim){ el.innerHTML = '<div class="dempty">没有维度或数值列，无法排行</div>'; $('#rankTitle').textContent = '排行 & 下钻'; return; }
+  $('#rankTitle').textContent = `按「${ST.dim}」排行 · ${ST.metric}`;
+  const di = c.idx[ST.dim];
+  const all = groupSum(c, di, c.mi);
+  if(!all.length){ el.innerHTML = '<div class="dempty">当前筛选条件下没有数据</div>'; return; }
+  const total = all.reduce((s, g) => s + g.sum, 0) || 1;
+  // 每个维度的最新月环比（有月份列且筛完至少跨 2 个月时才算）
+  let momByKey = null;
+  if(c.mom && c.mi >= 0){
+    momByKey = new Map();
+    for(const r of c.outIdxs){
+      const m = DATA.months[r];
+      if(m !== c.mom.cur && m !== c.mom.prev) continue;
+      const row = DATA.rows[r];
+      const v = row[c.mi]; if(typeof v !== 'number') continue;
+      const k = String(row[di] === null || row[di] === undefined || row[di] === '' ? '（空）' : row[di]);
+      let o = momByKey.get(k); if(!o){ o = {cur: 0, prev: 0}; momByKey.set(k, o); }
+      if(m === c.mom.cur) o.cur += v; else o.prev += v;
+    }
+  }
+  const top = all.slice(0, 12);
+  el.innerHTML = top.map((g, i) => {
+    const pct = g.sum / total * 100;
+    let momHtml = '';
+    if(momByKey){
+      const o = momByKey.get(g.key);
+      if(o && Math.abs(o.prev) > 1e-9){
+        const mp = (o.cur - o.prev) / Math.abs(o.prev) * 100;
+        momHtml = `<small class="mom ${mp >= 0 ? 'up' : 'down'}">环比 ${mp >= 0 ? '+' : ''}${mp.toFixed(1)}%</small>`;
+      } else if(o){
+        momHtml = `<small class="mom">环比 —</small>`;
+      }
+    }
+    return `<div class="rk" data-val="${esc(g.key)}" title="点击下钻到「${esc(g.key)}」">
+      <div class="no">${i + 1}</div>
+      <div class="nm"><span title="${esc(g.key)}">${esc(trunc(g.key, 18))}</span><small>${g.cnt.toLocaleString()} 行</small>
+        <div class="bar"><i style="width:${Math.max(pct, 1.5).toFixed(1)}%"></i></div></div>
+      <div class="val">${fmt(g.sum)}<small>${pct.toFixed(1)}%</small>${momHtml}</div>
+      <button class="go">下钻 ›</button>
+    </div>`;
+  }).join('');
+  el.querySelectorAll('.rk').forEach(r => r.onclick = () => drillTo(ST.dim, r.dataset.val));
+}
+
+/* ---------------- 明细表 ---------------- */
+function detailRows(c){
+  let idxs = c.outIdxs.slice();
+  const cols = DATA.cols, rows = DATA.rows;
+  if(ST.search){
+    const kw = ST.search.toLowerCase();
+    idxs = idxs.filter(r => {
+      const row = rows[r];
+      for(let i = 0; i < row.length; i++){ if(String(row[i]).toLowerCase().indexOf(kw) >= 0) return true; }
+      return false;
+    });
+  }
+  if(ST.sort){
+    const {col, dir} = ST.sort;
+    idxs.sort((a, b) => {
+      const va = rows[a][col], vb = rows[b][col];
+      const na = typeof va === 'number' ? va : null, nb = typeof vb === 'number' ? vb : null;
+      if(na !== null && nb !== null) return (na - nb) * dir;
+      return String(va).localeCompare(String(vb), 'zh-CN', {numeric: true}) * dir;
+    });
+  }
+  return idxs;
+}
+
+function renderDetail(c){
+  const cols = DATA.cols, rows = DATA.rows;
+  const all = detailRows(c);
+  const total = all.length, ps = ST.pageSize;
+  const pages = Math.max(1, Math.ceil(total / ps));
+  if(ST.page > pages) ST.page = pages;
+  const start = (ST.page - 1) * ps;
+  const pageRows = all.slice(start, start + ps);
+  $('#pgInfo').textContent = `${ST.page} / ${pages}（${total.toLocaleString()} 行）`;
+  $('#pgPrev').disabled = ST.page <= 1;
+  $('#pgNext').disabled = ST.page >= pages;
+  $('#dtSub').textContent = `筛选后 ${c.cnt.toLocaleString()} 行` + (ST.search ? `，搜索命中 ${total.toLocaleString()} 行` : '');
+  const wrap = $('#dtwrap');
+  if(!cols.length){ wrap.innerHTML = '<div class="dempty">没有可见列（都被隐藏了？）</div>'; return; }
+  let h = `<table class="dt"><thead><tr>${cols.map((col, i) => {
+    let ar = '';
+    if(ST.sort && ST.sort.col === i) ar = ST.sort.dir > 0 ? '▲' : '▼';
+    return `<th data-col="${i}" title="点击排序">${esc(col.name)}<span class="ar">${ar}</span></th>`;
+  }).join('')}</tr></thead><tbody>`;
+  if(!pageRows.length){
+    h += `<tr><td colspan="${cols.length}"><div class="dempty">${ST.search ? '没有匹配搜索词的行' : '当前筛选条件下没有数据'}</div></td></tr>`;
+  } else {
+    for(const r of pageRows){
+      h += '<tr>' + cols.map((col, i) => {
+        const v = rows[r][i];
+        if(typeof v === 'number') return `<td class="num">${fmt(v)}</td>`;
+        return `<td title="${esc(v)}">${esc(v)}</td>`;
+      }).join('') + '</tr>';
+    }
+  }
+  h += '</tbody></table>';
+  wrap.innerHTML = h;
+  wrap.querySelectorAll('th').forEach(th => th.onclick = () => {
+    const i = +th.dataset.col;
+    if(ST.sort && ST.sort.col === i) ST.sort.dir = -ST.sort.dir;
+    else ST.sort = {col: i, dir: -1};
+    renderDetail(c);
+  });
+}
+
+/* ---------------- 总渲染 ---------------- */
+function renderAll(){
+  if(!DATA) return;
+  const c = compute();
+  ST._c = c;
+  syncFilterUI();
+  renderCrumb();
+  renderKpis(c);
+  renderCharts(c);
+  renderRank(c);
+  renderDetail(c);
+  $('#hitInfo').innerHTML = `命中 <b>${c.cnt.toLocaleString()}</b> / ${DATA.total.toLocaleString()} 行`;
+  saveState();
+}
+
+/* ---------------- 状态记忆（按表名存浏览器本地，刷新/重启后还在） ---------------- */
+function stateKey(){ return 'jfx_dash_state_' + (DATA && DATA.name || ''); }
+function saveState(){
+  try{
+    if(!DATA || !ST) return;
+    const s = {metric: ST.metric, dim: ST.dim, from: ST.from, to: ST.to, filters: {}};
+    Object.keys(ST.filters).forEach(k => { if(ST.filters[k] && ST.filters[k].size) s.filters[k] = Array.from(ST.filters[k]); });
+    localStorage.setItem(stateKey(), JSON.stringify(s));
+  }catch(e){}
+}
+function restoreState(){
+  try{
+    const raw = localStorage.getItem(stateKey()); if(!raw) return;
+    const s = JSON.parse(raw); if(!s) return;
+    if(s.metric && (DATA.measure_cols || []).indexOf(s.metric) >= 0) ST.metric = s.metric;
+    if(s.dim && (DATA.dims || []).indexOf(s.dim) >= 0) ST.dim = s.dim;
+    const mset = new Set((DATA.months || []).filter(Boolean));
+    if(s.from && mset.has(s.from)) ST.from = s.from;
+    if(s.to && mset.has(s.to)) ST.to = s.to;
+    if(s.filters) Object.keys(s.filters).forEach(k => {
+      if((DATA.dims || []).indexOf(k) >= 0 && Array.isArray(s.filters[k]) && s.filters[k].length){
+        ST.filters[k] = new Set(s.filters[k].map(String));
+      }
+    });
+  }catch(e){}
+}
+
+/* ---------------- 交互 ---------------- */
+function drillTo(col, val){
+  if(!col) return;
+  ST.filters[col] = new Set([String(val)]);
+  ST.page = 1;
+  renderAll();
+  try{ window.scrollTo({top: 0, behavior: 'smooth'}); }catch(e){}
+}
+
+/* ---------------- 数据设置弹窗 ---------------- */
+let CFG_DATA = null, CFG_STATE = null;
+function typeCn(t){ return ({number: '数值', month: '日期', text: '文本'})[t] || t; }
+async function openConfig(){
+  if(!ST) return;
+  try{
+    const r = await fetch('/api/table/config?id=' + encodeURIComponent(ST.id));
+    const j = await r.json();
+    if(!j.ok) throw new Error(j.error || '加载失败');
+    CFG_DATA = j.data;
+  }catch(e){ alert('读取数据设置失败：' + e.message); return; }
+  const c = CFG_DATA.config || {};
+  CFG_STATE = {measure: c.measure || '', time_col: c.time_col || '', types: Object.assign({}, c.types || {}),
+               calc: (c.calc || []).map(x => ({name: x.name, expr: x.expr}))};
+  renderCfgBody();
+  $('#cfgMask').classList.add('on');
+  $('#cfgMask').setAttribute('aria-hidden', 'false');
+}
+function closeConfig(){ $('#cfgMask').classList.remove('on'); $('#cfgMask').setAttribute('aria-hidden', 'true'); }
+function captureCfgState(){
+  if(!CFG_STATE) return;
+  const m = $('#cfgMeasure'), t = $('#cfgTime');
+  if(m) CFG_STATE.measure = m.value || '';
+  if(t) CFG_STATE.time_col = t.value || '';
+  CFG_STATE.types = {};
+  document.querySelectorAll('#cfgBody .cfg-type').forEach(s => { if(s.value) CFG_STATE.types[s.dataset.col] = s.value; });
+}
+function renderCfgBody(){
+  const cols = CFG_DATA.columns || [];
+  const calcNames = new Set((CFG_STATE.calc || []).map(c => c.name));
+  const numCols = cols.filter(c => c.type === 'number').map(c => c.name);
+  const timeOrder = cols.slice().sort((a, b) => (b.type === 'month') - (a.type === 'month'));
+  let h = `<div class="cfg-sec"><div class="cfg-t">主指标 <small>KPI、趋势、柱图默认看的指标（只能选数值列）</small></div>
+    <select class="cfg-sel" id="cfgMeasure" style="width:100%">
+      <option value="">自动识别（当前：${esc(DATA.measure || '无')}）</option>
+      ${(numCols.length ? numCols : cols.map(c => c.name)).map(n => `<option value="${esc(n)}" ${CFG_STATE.measure === n ? 'selected' : ''}>${esc(n)}</option>`).join('')}
+    </select></div>`;
+  h += `<div class="cfg-sec"><div class="cfg-t">时间列 <small>有它才能画趋势、算环比</small></div>
+    <select class="cfg-sel" id="cfgTime" style="width:100%">
+      <option value="">自动识别（当前：${esc(DATA.time_col || '未识别')}）</option>
+      ${timeOrder.map(c => `<option value="${esc(c.name)}" ${CFG_STATE.time_col === c.name ? 'selected' : ''}>${esc(c.name)}（${typeCn(c.type)}）</option>`).join('')}
+    </select></div>`;
+  const baseCols = cols.filter(c => !calcNames.has(c.name));
+  h += `<div class="cfg-sec"><div class="cfg-t">列类型 <small>自动判错了可以强制改（如编号被当成数字 → 改成文本）</small></div>
+    <div class="cfg-types">` + baseCols.map(c => {
+      const ov = CFG_STATE.types[c.name] || '';
+      return `<div class="cfg-row"><span class="cn" title="${esc(c.name)}">${esc(c.name)}</span>
+        <select class="cfg-sel cfg-type" data-col="${esc(c.name)}">
+          <option value="">自动（${typeCn(c.type)}）</option>
+          <option value="number" ${ov === 'number' ? 'selected' : ''}>数值</option>
+          <option value="text" ${ov === 'text' ? 'selected' : ''}>文本 / 维度</option>
+          <option value="month" ${ov === 'month' ? 'selected' : ''}>日期 / 月份</option>
+        </select></div>`;
+    }).join('') + `</div></div>`;
+  h += `<div class="cfg-sec"><div class="cfg-t">计算列 <small>用已有数值列做加减乘除，如毛利率</small></div>
+    <div>` + (CFG_STATE.calc.length ? CFG_STATE.calc.map((c, i) =>
+      `<div class="cfg-row calc"><span class="cn">${esc(c.name)}<em>= ${esc(c.expr)}</em></span><button class="mini-x" data-i="${i}">删除</button></div>`).join('')
+      : '<div class="cfg-empty">还没有计算列</div>') + `</div>
+    <div class="cfg-add">
+      <input id="calcName" placeholder="列名，如 毛利" maxlength="20">
+      <input id="calcExpr" placeholder="公式，如 销售额 - 成本">
+      <button class="btn" id="calcAdd" type="button">＋ 添加</button>
+    </div>
+    <div class="cfg-hint">支持 + - * / 和括号；列名要和表里完全一致（带下划线的如「销售额_金额」也要写全）。重复名的计算列会提示。</div>
+  </div>`;
+  $('#cfgBody').innerHTML = h;
+  $('#cfgBody').querySelectorAll('.mini-x').forEach(b => b.onclick = () => {
+    captureCfgState(); CFG_STATE.calc.splice(+b.dataset.i, 1); renderCfgBody();
+  });
+  $('#calcAdd').onclick = () => {
+    captureCfgState();
+    const name = $('#calcName').value.trim(), expr = $('#calcExpr').value.trim();
+    if(!name || !expr){ alert('计算列要填名称和公式'); return; }
+    if(CFG_STATE.calc.some(x => x.name === name) || (CFG_DATA.columns || []).some(c => c.name === name)){
+      alert('已经有叫「' + name + '」的列了，换个名字'); return;
+    }
+    CFG_STATE.calc.push({name, expr});
+    renderCfgBody();
+  };
+}
+async function saveConfig(){
+  captureCfgState();
+  try{
+    const r = await fetch('/api/table/config', {method: 'POST', headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({id: ST.id, measure: CFG_STATE.measure || null, time_col: CFG_STATE.time_col || null,
+                            types: CFG_STATE.types || {}, calc: CFG_STATE.calc || []})});
+    const j = await r.json();
+    if(!j.ok) throw new Error(j.error || '保存失败');
+    closeConfig();
+    await loadTable(ST.id);
+  }catch(e){ alert('保存失败：' + e.message); }
+}
+
+/* ---------------- 问一句（驾驶舱内直接问整张表） ---------------- */
+async function askDash(){
+  const inp = $('#askQ');
+  const q = inp.value.trim();
+  if(!q) return;
+  // 多张表时自动带上当前表名（完整显示名服务端一定认），避免反问「问的是哪张表」
+  const askQ = (META && META.tables && META.tables.length > 1 && q.indexOf(DATA.name) < 0 && (!DATA.stem || q.indexOf(DATA.stem) < 0))
+    ? (DATA.name + '：' + q) : q;
+  const box = $('#askAns');
+  box.innerHTML = '<div class="ph2">正在算…</div>';
+  try{
+    const r = await fetch('/api/ask', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({question: askQ})});
+    const j = await r.json();
+    if(!j.ok){
+      box.innerHTML = `<div class="ph2">${esc(j.error || '问答失败')}</div>`;
+      return;
+    }
+    const a = j.data || {};
+    let h = '';
+    if(a.type) h += `<div class="qa-type">${esc(a.type)}</div>`;
+    h += `<div class="qa-h">${esc(a.headline || '')}</div>`;
+    if((a.kpis || []).length) h += '<div class="qa-kpis">' + a.kpis.map(k => `<span><i>${esc(k.label || '')}</i><b>${esc(k.value || '')}</b></span>`).join('') + '</div>';
+    if((a.bullets || []).length) h += '<ul class="qa-ul">' + a.bullets.slice(0, 6).map(x => `<li>${esc(x)}</li>`).join('') + '</ul>';
+    if(a.basis) h += `<div class="qa-b">口径：${esc(a.basis)}</div>`;
+    box.innerHTML = h;
+  }catch(e){ box.innerHTML = '<div class="ph2">出错：' + esc(e.message) + '</div>'; }
+}
+
+/* ---------------- 字段权限 ---------------- */
+let PREF_TMP = null;
+async function openPrefs(){
+  if(!ST) return;
+  try{
+    const r = await fetch('/api/table/prefs?id=' + encodeURIComponent(ST.id));
+    const j = await r.json();
+    if(!j.ok) throw new Error(j.error || '加载失败');
+    PREF_TMP = j.data;
+  }catch(e){ alert('读取字段权限失败：' + e.message); return; }
+  const state = {};
+  PREF_TMP.columns.forEach(c => {
+    state[c] = PREF_TMP.hidden.indexOf(c) >= 0 ? 'hide' : (PREF_TMP.masked.indexOf(c) >= 0 ? 'mask' : 'show');
+  });
+  const list = $('#prefList');
+  list.innerHTML = PREF_TMP.columns.map(c =>
+    `<div class="mrow" data-col="${esc(c)}"><div class="mn">${esc(c)}</div>
+      <div class="seg">
+        <label data-v="show" class="${state[c] === 'show' ? 'on' : ''}"><input type="radio" name="pm_${esc(c)}" value="show" ${state[c] === 'show' ? 'checked' : ''}>可见</label>
+        <label data-v="mask" class="${state[c] === 'mask' ? 'on' : ''}"><input type="radio" name="pm_${esc(c)}" value="mask" ${state[c] === 'mask' ? 'checked' : ''}>脱敏</label>
+        <label data-v="hide" class="${state[c] === 'hide' ? 'on' : ''}"><input type="radio" name="pm_${esc(c)}" value="hide" ${state[c] === 'hide' ? 'checked' : ''}>隐藏</label>
+      </div></div>`).join('');
+  list.querySelectorAll('.mrow').forEach(row => {
+    row.querySelectorAll('.seg label').forEach(lb => lb.onclick = () => {
+      row.querySelectorAll('.seg label').forEach(x => x.classList.remove('on'));
+      lb.classList.add('on');
+      lb.querySelector('input').checked = true;
+    });
+  });
+  $('#prefMask').classList.add('on');
+  $('#prefMask').setAttribute('aria-hidden', 'false');
+}
+function closePrefs(){ $('#prefMask').classList.remove('on'); $('#prefMask').setAttribute('aria-hidden', 'true'); }
+async function savePrefs(){
+  const hidden = [], masked = [];
+  document.querySelectorAll('#prefList .mrow').forEach(row => {
+    const col = row.dataset.col;
+    const on = row.querySelector('.seg label.on');
+    const v = on ? on.dataset.v : 'show';
+    if(v === 'hide') hidden.push(col);
+    else if(v === 'mask') masked.push(col);
+  });
+  try{
+    const r = await fetch('/api/table/prefs', {method: 'POST', headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({id: ST.id, hidden, masked})});
+    const j = await r.json();
+    if(!j.ok) throw new Error(j.error || '保存失败');
+    closePrefs();
+    await loadTable(ST.id);
+  }catch(e){ alert('保存失败：' + e.message); }
+}
+
+/* ---------------- 导出 ---------------- */
+function exportCsv(){
+  if(!DATA || !ST) return;
+  const c = ST._c || compute();
+  const cols = DATA.cols, rows = DATA.rows;
+  const idxs = detailRows(c);
+  const escCsv = v => { const s = String(v === null || v === undefined ? '' : v); return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+  const lines = [cols.map(c2 => escCsv(c2.name)).join(',')];
+  for(const r of idxs) lines.push(cols.map((_, i) => escCsv(rows[r][i])).join(','));
+  const blob = new Blob(['\ufeff' + lines.join('\r\n')], {type: 'text/csv;charset=utf-8'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  const nm = DATA.name.replace(/[\\/:*?"<>|]/g, '_').replace(/\.[^.]+$/, '');
+  a.download = nm + '_筛选结果.csv';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 3000);
+}
+
+/* ---------------- 加载 ---------------- */
+async function loadTable(id){
+  $('#content').style.display = 'none';
+  $('#empty').style.display = 'none';
+  $('#loading').style.display = '';
+  try{
+    const r = await fetch('/api/table/data?id=' + encodeURIComponent(id));
+    const j = await r.json();
+    if(!j.ok) throw new Error(j.error || '加载失败');
+    DATA = j.data;
+    resetState(DATA);
+    restoreState();
+    try{ localStorage.setItem('jfx_dash_last_table', id); }catch(e){}
+    if($('#askTbl')) $('#askTbl').textContent = '只问「' + (DATA.stem || DATA.name) + '」 · 不套用当前筛选';
+    renderTabs();
+    renderHeader();
+    buildFilterbar();
+    $('#search').value = '';
+    $('#search').oninput = (e) => { ST.search = e.target.value.trim(); ST.page = 1; renderAll(); };
+    $('#pgPrev').onclick = () => { if(ST.page > 1){ ST.page--; renderDetail(ST._c || compute()); } };
+    $('#pgNext').onclick = () => { ST.page++; renderDetail(ST._c || compute()); };
+    $('#metricSel').onchange = (e) => { ST.metric = e.target.value || null; ST.page = 1; renderAll(); };
+    $('#dimSel').onchange = (e) => { ST.dim = e.target.value || null; ST.page = 1; renderAll(); };
+    $('#loading').style.display = 'none';
+    $('#content').style.display = '';
+    renderAll();
+  }catch(e){
+    $('#loading').style.display = 'none';
+    $('#empty').style.display = '';
+    $('#empty').innerHTML = `<h2>加载失败</h2><p>${esc(e.message)}</p><a class="btn primary" href="/">返回问答页</a>`;
+  }
+}
+
+async function init(){
+  $('#prefBtn').onclick = openPrefs;
+  $('#prefClose').onclick = closePrefs;
+  $('#prefCancel').onclick = closePrefs;
+  $('#prefMask').onclick = (e) => { if(e.target.id === 'prefMask') closePrefs(); };
+  $('#prefAuto').onclick = () => {
+    const keys = ['手机', '电话', '联系人', '身份证', '邮箱', 'email', 'phone', 'mobile'];
+    document.querySelectorAll('#prefList .mrow').forEach(row => {
+      const col = row.dataset.col.toLowerCase();
+      if(keys.some(k => col.indexOf(k) >= 0)){
+        const lb = row.querySelector('.seg label[data-v="mask"]');
+        row.querySelectorAll('.seg label').forEach(x => x.classList.remove('on'));
+        lb.classList.add('on'); lb.querySelector('input').checked = true;
+      }
+    });
+  };
+  $('#prefSave').onclick = savePrefs;
+  $('#expBtn').onclick = exportCsv;
+  // 数据设置
+  $('#cfgBtn').onclick = openConfig;
+  $('#cfgClose').onclick = closeConfig;
+  $('#cfgCancel').onclick = closeConfig;
+  $('#cfgMask').onclick = (e) => { if(e.target.id === 'cfgMask') closeConfig(); };
+  $('#cfgSave').onclick = saveConfig;
+  // 使用说明
+  const showHelp = () => { $('#helpMask').classList.add('on'); try{ localStorage.setItem('jfx_help_seen', '1'); }catch(e){} };
+  const hideHelp = () => $('#helpMask').classList.remove('on');
+  $('#helpBtn').onclick = showHelp;
+  $('#helpClose').onclick = hideHelp;
+  $('#helpOk').onclick = hideHelp;
+  $('#helpMask').onclick = (e) => { if(e.target.id === 'helpMask') hideHelp(); };
+  // 问一句
+  $('#askFab').onclick = () => { $('#askPanel').classList.toggle('on'); if($('#askPanel').classList.contains('on')) $('#askQ').focus(); };
+  $('#askClose').onclick = () => $('#askPanel').classList.remove('on');
+  $('#askGo').onclick = askDash;
+  $('#askQ').addEventListener('keydown', e => { if(e.key === 'Enter') askDash(); });
+  document.addEventListener('click', () => document.querySelectorAll('#filterbar .fdrop.open').forEach(d => d.classList.remove('open')));
+  window.addEventListener('resize', () => { Object.keys(charts).forEach(k => { try{ charts[k] && charts[k].resize(); }catch(e){} }); });
+
+  try{
+    const r = await fetch('/api/table'); const j = await r.json();
+    if(!j.ok || !j.data || !j.data.active || !(j.data.tables || []).length){
+      $('#loading').style.display = 'none'; $('#empty').style.display = ''; return;
+    }
+    META = j.data;
+    const qp = new URLSearchParams(location.search);
+    let firstId = META.tables[0].id;
+    const hit = META.tables.find(t => t.id === qp.get('t') || t.name === qp.get('t'));
+    if(hit) firstId = hit.id;
+    else {
+      try{
+        const last = localStorage.getItem('jfx_dash_last_table');
+        const lh = last && META.tables.find(t => t.id === last);
+        if(lh) firstId = lh.id;
+      }catch(e){}
+    }
+    await loadTable(firstId);
+    // URL 深链：?dim=区域&filter=区域:华东
+    let touched = false;
+    if(qp.get('dim') && (DATA.dims || []).indexOf(qp.get('dim')) >= 0){ ST.dim = qp.get('dim'); touched = true; }
+    const fq = qp.get('filter') || '';
+    const fi = fq.indexOf(':');
+    if(fi > 0){
+      const col = fq.slice(0, fi), val = fq.slice(fi + 1);
+      if((DATA.dims || []).indexOf(col) >= 0){ ST.filters[col] = new Set([val]); touched = true; }
+    }
+    if(touched){ ST.page = 1; renderAll(); }
+    try{ if(!localStorage.getItem('jfx_help_seen')) setTimeout(showHelp, 600); }catch(e){}
+  }catch(e){
+    $('#loading').style.display = 'none'; $('#empty').style.display = '';
+    $('#empty').innerHTML = `<h2>加载失败</h2><p>${esc(e.message)}</p><a class="btn primary" href="/">返回问答页</a>`;
+  }
+}
+init();
+</script>
+</body>
+</html>

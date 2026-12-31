@@ -1,0 +1,696 @@
+{
+  "total": 48,
+  "passed": 48,
+  "failed": 0,
+  "date": "2026-12-31",
+  "results": [
+    {
+      "dataset": "manypi_sample_orders.csv",
+      "check": "画像：行数=30/列数=11/主指标=revenue/时间列=date",
+      "expected": {
+        "rows": 30,
+        "cols": 11,
+        "measure": "revenue",
+        "time_col": "date"
+      },
+      "actual": {
+        "rows": 30,
+        "cols": 11,
+        "measure": "revenue",
+        "time_col": "date"
+      },
+      "pass": true,
+      "note": ""
+    },
+    {
+      "dataset": "manypi_sample_orders.csv",
+      "check": "合计：revenue",
+      "expected": 10955.0,
+      "actual": 10955.0,
+      "pass": true,
+      "note": ""
+    },
+    {
+      "dataset": "manypi_sample_orders.csv",
+      "check": "均值：revenue",
+      "expected": 365.17,
+      "actual": 365.17,
+      "pass": true,
+      "note": ""
+    },
+    {
+      "dataset": "manypi_sample_orders.csv",
+      "check": "分组：按product看revenue（全部3组逐项核对）",
+      "expected": {
+        "Starter Plan": 2793.0,
+        "Pro Plan": 4172.0,
+        "Business Plan": 3990.0
+      },
+      "actual": {
+        "Pro Plan": 4172.0,
+        "Business Plan": 3990.0,
+        "Starter Plan": 2793.0
+      },
+      "pass": true,
+      "note": ""
+    },
+    {
+      "dataset": "manypi_sample_orders.csv",
+      "check": "分组：按status看revenue（全部3组逐项核对）",
+      "expected": {
+        "paid": 9469.0,
+        "refunded": 688.0,
+        "pending": 798.0
+      },
+      "actual": {
+        "paid": 9469.0,
+        "pending": 798.0,
+        "refunded": 688.0
+      },
+      "pass": true,
+      "note": ""
+    },
+    {
+      "dataset": "manypi_sample_orders.csv",
+      "check": "分组：按channel看revenue（全部3组逐项核对）",
+      "expected": {
+        "Direct": 5361.0,
+        "Partner": 2875.0,
+        "Marketplace": 2719.0
+      },
+      "actual": {
+        "Direct": 5361.0,
+        "Partner": 2875.0,
+        "Marketplace": 2719.0
+      },
+      "pass": true,
+      "note": ""
+    },
+    {
+      "dataset": "manypi_sample_orders.csv",
+      "check": "分组：按customer看revenue（全部12组逐项核对）",
+      "expected": {
+        "Jordan Alvarez": 543.0,
+        "Sam Reed": 697.0,
+        "Alex Chen": 1238.0,
+        "Priya Nair": 982.0,
+        "Tom Baker": 548.0,
+        "Lena Fischer": 1390.0,
+        "Marc Dubois": 893.0,
+        "Sofia Rossi": 596.0,
+        "Nina Kowalski": 788.0,
+        "Omar Haddad": 995.0,
+        "Ines Costa": 1141.0,
+        "Yuki Tanaka": 1144.0
+      },
+      "actual": {
+        "Lena Fischer": 1390.0,
+        "Alex Chen": 1238.0,
+        "Yuki Tanaka": 1144.0,
+        "Ines Costa": 1141.0,
+        "Omar Haddad": 995.0,
+        "Priya Nair": 982.0,
+        "Marc Dubois": 893.0,
+        "Nina Kowalski": 788.0,
+        "Sam Reed": 697.0,
+        "Sofia Rossi": 596.0,
+        "Tom Baker": 548.0,
+        "Jordan Alvarez": 543.0
+      },
+      "pass": true,
+      "note": ""
+    },
+    {
+      "dataset": "manypi_sample_orders.csv",
+      "check": "官方答案独立复核：paid 分渠道 Direct=4563/Marketplace=2474/Partner=2432",
+      "expected": {
+        "Direct": 4563.0,
+        "Marketplace": 2474.0,
+        "Partner": 2432.0
+      },
+      "actual": {
+        "Direct": 4563.0,
+        "Partner": 2432.0,
+        "Marketplace": 2474.0
+      },
+      "pass": true,
+      "note": ""
+    },
+    {
+      "dataset": "manypi_sample_orders.csv",
+      "check": "趋势：按月 revenue（4 个月逐项核对）",
+      "expected": {
+        "2026-01": 2231.0,
+        "2026-02": 2375.0,
+        "2026-03": 3627.0,
+        "2026-04": 2722.0
+      },
+      "actual": {
+        "2026-01": 2231.0,
+        "2026-02": 2375.0,
+        "2026-03": 3627.0,
+        "2026-04": 2722.0
+      },
+      "pass": true,
+      "note": ""
+    },
+    {
+      "dataset": "gist_sample_sales_global.csv",
+      "check": "画像：行数=1000/主指标=Total Revenue/时间列=Order Date",
+      "expected": {
+        "rows": 1000,
+        "measure": "Total Revenue",
+        "time_col": "Order Date"
+      },
+      "actual": {
+        "rows": 1000,
+        "measure": "Total Revenue",
+        "time_col": "Order Date"
+      },
+      "pass": true,
+      "note": ""
+    },
+    {
+      "dataset": "gist_sample_sales_global.csv",
+      "check": "合计：Total Revenue",
+      "expected": 1327321840.33,
+      "actual": 1327321840.33,
+      "pass": true,
+      "note": ""
+    },
+    {
+      "dataset": "gist_sample_sales_global.csv",
+      "check": "分组：按 Region 看 Total Revenue（7 组逐项核对）",
+      "expected": {
+        "Middle East and North Africa": 175106535.74,
+        "North America": 24961598.94,
+        "Asia": 167674809.49,
+        "Sub-Saharan Africa": 356724250.12,
+        "Europe": 353167462.93,
+        "Central America and the Caribbean": 143997610.51,
+        "Australia and Oceania": 105689572.6
+      },
+      "actual": {
+        "Sub-Saharan Africa": 356724250.12,
+        "Europe": 353167462.93,
+        "Middle East and North Africa": 175106535.74,
+        "Asia": 167674809.49,
+        "Central America and the Caribbean": 143997610.51,
+        "Australia and Oceania": 105689572.6,
+        "North America": 24961598.94
+      },
+      "pass": true,
+      "note": ""
+    },
+    {
+      "dataset": "gist_sample_sales_global.csv",
+      "check": "趋势：按月 Total Revenue（月数/逐月金额与独立重算一致）",
+      "expected": {
+        "months": 91,
+        "total": 1327321840.33,
+        "first": 13598111.97
+      },
+      "actual": {
+        "months": 91,
+        "total": 1327321840.33,
+        "first": 13598111.97
+      },
+      "pass": true,
+      "note": ""
+    },
+    {
+      "dataset": "gist_sample_order_data.csv",
+      "check": "画像：行数=592/主指标=LineItemTotal（不再误选订单号）/时间列=OrderDate",
+      "expected": {
+        "rows": 592,
+        "measure": "LineItemTotal",
+        "time_col": "OrderDate"
+      },
+      "actual": {
+        "rows": 592,
+        "measure": "LineItemTotal",
+        "time_col": "OrderDate"
+      },
+      "pass": true,
+      "note": ""
+    },
+    {
+      "dataset": "gist_sample_order_data.csv",
+      "check": "合计：LineItemTotal",
+      "expected": 757723.89,
+      "actual": 757723.89,
+      "pass": true,
+      "note": ""
+    },
+    {
+      "dataset": "gist_sample_order_data.csv",
+      "check": "趋势：按月 LineItemTotal（8 个月逐项核对）",
+      "expected": {
+        "2022-06": 267421.34,
+        "2022-07": 99561.4,
+        "2022-08": 48032.07,
+        "2022-09": 14967.01,
+        "2022-10": 119296.86,
+        "2022-11": 184651.07,
+        "2022-12": 13942.55,
+        "2023-01": 9851.59
+      },
+      "actual": {
+        "2022-06": 267421.34,
+        "2022-07": 99561.4,
+        "2022-08": 48032.07,
+        "2022-09": 14967.01,
+        "2022-10": 119296.86,
+        "2022-11": 184651.07,
+        "2022-12": 13942.55,
+        "2023-01": 9851.59
+      },
+      "pass": true,
+      "note": ""
+    },
+    {
+      "dataset": "github_emerald_raw_data.xlsx",
+      "check": "多 Sheet 识别：3 张表（Orders/Products/Customers）",
+      "expected": [
+        "Orders",
+        "Products",
+        "Customers"
+      ],
+      "actual": [
+        "Orders",
+        "Products",
+        "Customers"
+      ],
+      "pass": true,
+      "note": ""
+    },
+    {
+      "dataset": "github_emerald_raw_data.xlsx",
+      "check": "画像：Orders 行数=255/主指标=Quantity/时间列=Order_Date",
+      "expected": {
+        "rows": 255,
+        "measure": "Quantity",
+        "time_col": "Order_Date"
+      },
+      "actual": {
+        "rows": 255,
+        "measure": "Quantity",
+        "time_col": "Order_Date"
+      },
+      "pass": true,
+      "note": ""
+    },
+    {
+      "dataset": "github_emerald_raw_data.xlsx",
+      "check": "合计：Orders.Quantity",
+      "expected": 7074.0,
+      "actual": 7074.0,
+      "pass": true,
+      "note": ""
+    },
+    {
+      "dataset": "github_emerald_raw_data.xlsx",
+      "check": "分组：按 Product_ID 看 Quantity（原始脏值口径逐项核对）",
+      "expected": {
+        "PROD017": 361.0,
+        "PROD012": 315.0,
+        "PROD001": 498.0,
+        "PROD  016": 18.0,
+        "PROD005": 384.0,
+        "PROD004": 293.0,
+        "PROD002": 191.0,
+        "PROD008": 241.0,
+        "PROD006": 445.0,
+        "PROD013": 669.0,
+        "PROD019": 426.0,
+        "PROD009": 182.0,
+        "PROD016": 459.0,
+        "PROD007": 581.0,
+        "PROD010": 407.0,
+        "PROD003": 178.0,
+        "PROD011": 325.0,
+        "PROD018": 279.0,
+        "PROD020": 399.0,
+        "PROD014": 231.0,
+        "PROD  007": 5.0,
+        "PROD015": 187.0
+      },
+      "actual": {
+        "PROD013": 669.0,
+        "PROD007": 581.0,
+        "PROD001": 498.0,
+        "PROD016": 459.0,
+        "PROD006": 445.0,
+        "PROD019": 426.0,
+        "PROD010": 407.0,
+        "PROD020": 399.0,
+        "PROD005": 384.0,
+        "PROD017": 361.0,
+        "PROD011": 325.0,
+        "PROD012": 315.0,
+        "PROD004": 293.0,
+        "PROD018": 279.0,
+        "PROD008": 241.0,
+        "PROD014": 231.0,
+        "PROD002": 191.0,
+        "PROD015": 187.0,
+        "PROD009": 182.0,
+        "PROD003": 178.0,
+        "PROD  016": 18.0,
+        "PROD  007": 5.0
+      },
+      "pass": true,
+      "note": "原始数据中 Product_ID 含多余空格（如 PROD  016），应用按原值分组；清洗后应为 20 个产品"
+    },
+    {
+      "dataset": "github_emerald_raw_data.xlsx",
+      "check": "画像：Products 主指标=Unit_Price（不是成本价）",
+      "expected": {
+        "rows": 20,
+        "measure": "Unit_Price"
+      },
+      "actual": {
+        "rows": 20,
+        "measure": "Unit_Price"
+      },
+      "pass": true,
+      "note": ""
+    },
+    {
+      "dataset": "cn_jinxiaocun_lite.xlsx",
+      "check": "多 Sheet 识别：4 张表（进货/销售/库存/月度利润）",
+      "expected": [
+        "进货记录",
+        "销售记录",
+        "库存台账",
+        "月度利润"
+      ],
+      "actual": [
+        "进货记录",
+        "销售记录",
+        "库存台账",
+        "月度利润"
+      ],
+      "pass": true,
+      "note": ""
+    },
+    {
+      "dataset": "cn_jinxiaocun_lite.xlsx",
+      "check": "合计：进货记录.数量",
+      "expected": 860.0,
+      "actual": 860.0,
+      "pass": true,
+      "note": ""
+    },
+    {
+      "dataset": "cn_jinxiaocun_lite.xlsx",
+      "check": "合计：销售记录.数量",
+      "expected": 597.0,
+      "actual": 597.0,
+      "pass": true,
+      "note": ""
+    },
+    {
+      "dataset": "cn_jinxiaocun_lite.xlsx",
+      "check": "分组：销售记录按商品看数量",
+      "expected": {
+        "纸杯": 580.0,
+        "咖啡豆": 5.0,
+        "牛奶": 12.0
+      },
+      "actual": {
+        "纸杯": 580.0,
+        "牛奶": 12.0,
+        "咖啡豆": 5.0
+      },
+      "pass": true,
+      "note": ""
+    },
+    {
+      "dataset": "cn_jinxiaocun_lite.xlsx",
+      "check": "边界记录：公式列（金额）无缓存值时仅读到 4 个有值列（不虚报金额）",
+      "expected": [
+        "日期",
+        "商品",
+        "数量",
+        "进货单价"
+      ],
+      "actual": [
+        "日期",
+        "商品",
+        "数量",
+        "进货单价"
+      ],
+      "pass": true,
+      "note": "源文件 金额 列为未缓存公式；需要用户在有 Excel/WPS 重算后另存或直接粘贴金额列"
+    },
+    {
+      "dataset": "retail_bookkeeping.xlsx",
+      "check": "多 Sheet 识别：4 张表",
+      "expected": [
+        "Daily Sales",
+        "Stock Entry",
+        "Stock Remaining",
+        "Cumulative Performance"
+      ],
+      "actual": [
+        "Daily Sales",
+        "Stock Entry",
+        "Stock Remaining",
+        "Cumulative Performance"
+      ],
+      "pass": true,
+      "note": ""
+    },
+    {
+      "dataset": "retail_bookkeeping.xlsx",
+      "check": "合计：Daily Sales.Total（2 条真实数据，忽略 1200+ 空格式行）",
+      "expected": 2100000.0,
+      "actual": 2100000.0,
+      "pass": true,
+      "note": ""
+    },
+    {
+      "dataset": "retail_bookkeeping.xlsx",
+      "check": "合计：Stock Entry.Total",
+      "expected": 10700000.0,
+      "actual": 10700000.0,
+      "pass": true,
+      "note": ""
+    },
+    {
+      "dataset": "retail_bookkeeping.xlsx",
+      "check": "分组：Daily Sales 按 Product Name 看 Total",
+      "expected": {
+        "NAMANVE": 700000.0,
+        "MUYINDI": 1400000.0
+      },
+      "actual": {
+        "MUYINDI": 1400000.0,
+        "NAMANVE": 700000.0
+      },
+      "pass": true,
+      "note": ""
+    },
+    {
+      "dataset": "github_emerald_project.xlsx",
+      "check": "复杂工作簿（含切片器扩展/透视表/多 Sheet）能正常读入不崩溃",
+      "expected": true,
+      "actual": true,
+      "pass": true,
+      "note": "识别 8 张表：Orders (2), Products (2), Customers (2), Products, Customers, Orders, Analysis, Pivot Table"
+    },
+    {
+      "dataset": "manypi_sample_orders.csv",
+      "check": "条件筛选：status是paid的revenue合计",
+      "expected": 9469.0,
+      "actual": 9469.0,
+      "pass": true,
+      "note": ""
+    },
+    {
+      "dataset": "manypi_sample_orders.csv",
+      "check": "条件筛选 + 分组：按channel看 paid 的revenue",
+      "expected": {
+        "Direct": 4563.0,
+        "Marketplace": 2474.0,
+        "Partner": 2432.0
+      },
+      "actual": {
+        "Direct": 4563.0,
+        "Marketplace": 2474.0,
+        "Partner": 2432.0
+      },
+      "pass": true,
+      "note": ""
+    },
+    {
+      "dataset": "manypi_sample_orders.csv",
+      "check": "条件筛选：排除refunded的revenue合计",
+      "expected": 10267.0,
+      "actual": 10267.0,
+      "pass": true,
+      "note": ""
+    },
+    {
+      "dataset": "manypi_sample_orders.csv",
+      "check": "条件筛选：revenue大于500的revenue合计",
+      "expected": 3525.0,
+      "actual": 3525.0,
+      "pass": true,
+      "note": ""
+    },
+    {
+      "dataset": "manypi_sample_orders.csv",
+      "check": "条件筛选：revenue大于500的行数",
+      "expected": 5,
+      "actual": 5.0,
+      "pass": true,
+      "note": ""
+    },
+    {
+      "dataset": "manypi_sample_orders.csv",
+      "check": "期间范围：最新月份revenue合计",
+      "expected": 2722.0,
+      "actual": 2722.0,
+      "pass": true,
+      "note": ""
+    },
+    {
+      "dataset": "manypi_sample_orders.csv",
+      "check": "期间范围：本季度revenue合计",
+      "expected": 2722.0,
+      "actual": 2722.0,
+      "pass": true,
+      "note": ""
+    },
+    {
+      "dataset": "manypi_sample_orders.csv",
+      "check": "期间范围：1-3月revenue趋势",
+      "expected": {
+        "2026-01": 2231.0,
+        "2026-02": 2375.0,
+        "2026-03": 3627.0
+      },
+      "actual": {
+        "2026-01": 2231.0,
+        "2026-02": 2375.0,
+        "2026-03": 3627.0
+      },
+      "pass": true,
+      "note": ""
+    },
+    {
+      "dataset": "manypi_sample_orders.csv",
+      "check": "期间范围：近3个月revenue趋势",
+      "expected": {
+        "2026-02": 2375.0,
+        "2026-03": 3627.0,
+        "2026-04": 2722.0
+      },
+      "actual": {
+        "2026-02": 2375.0,
+        "2026-03": 3627.0,
+        "2026-04": 2722.0
+      },
+      "pass": true,
+      "note": ""
+    },
+    {
+      "dataset": "manypi_sample_orders.csv",
+      "check": "环比：上月3,627 → 本月2,722，变化 -905（-25.0%）",
+      "expected": [
+        "-905.00",
+        "-25.0%"
+      ],
+      "actual": [
+        "-905.00",
+        "-25.0%"
+      ],
+      "pass": true,
+      "note": ""
+    },
+    {
+      "dataset": "manypi_sample_orders.csv",
+      "check": "下滑归因：Ines Costa 798→343（-455）",
+      "expected": true,
+      "actual": true,
+      "pass": true,
+      "note": ""
+    },
+    {
+      "dataset": "manypi_sample_orders.csv",
+      "check": "老板月报：最新月份合计 + Top客户 + 趋势",
+      "expected": [
+        2722.0,
+        "customer",
+        "Lena Fischer",
+        2722.0
+      ],
+      "actual": [
+        2722.0,
+        "customer",
+        "Lena Fischer",
+        2722.0
+      ],
+      "pass": true,
+      "note": ""
+    },
+    {
+      "dataset": "manypi_sample_orders.csv",
+      "check": "老板周报：最新一周 04-19~04-25（2 行，886）",
+      "expected": [
+        886.0,
+        true
+      ],
+      "actual": [
+        886.0,
+        true
+      ],
+      "pass": true,
+      "note": ""
+    },
+    {
+      "dataset": "github_emerald_raw_data.xlsx",
+      "check": "导入体检：识别 24 个多余空格单元格并给出提示",
+      "expected": true,
+      "actual": true,
+      "pass": true,
+      "note": ""
+    },
+    {
+      "dataset": "github_emerald_raw_data.xlsx",
+      "check": "清洗预览：space_fixed=27（去首尾/连续空格/编号列去空格）",
+      "expected": 27,
+      "actual": 27,
+      "pass": true,
+      "note": ""
+    },
+    {
+      "dataset": "github_emerald_raw_data.xlsx",
+      "check": "一键清洗后：Orders 255 行、Product_ID 由 22 项合并为 20 项、第一 PROD013=669",
+      "expected": [
+        255,
+        20,
+        "PROD013",
+        669.0
+      ],
+      "actual": [
+        255,
+        20,
+        "PROD013",
+        669.0
+      ],
+      "pass": true,
+      "note": ""
+    },
+    {
+      "dataset": "cn_jinxiaocun_lite.xlsx",
+      "check": "导入体检：发现公式列无缓存结果（金额等）并提示重算/粘贴为数值",
+      "expected": true,
+      "actual": true,
+      "pass": true,
+      "note": ""
+    }
+  ]
+}

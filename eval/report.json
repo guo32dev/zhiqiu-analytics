@@ -1,0 +1,3190 @@
+{
+  "summary": {
+    "total_cases": 35,
+    "passed_cases": 35,
+    "overall_pass_rate": 100.0,
+    "parse_field_accuracy": 100.0,
+    "parse_fields": {
+      "total": 167,
+      "ok": 167
+    },
+    "numeric_consistency": 100.0,
+    "numeric_checks": {
+      "total": 98,
+      "ok": 98
+    },
+    "guardrail_accuracy": 100.0,
+    "guardrail": {
+      "total": 5,
+      "ok": 5
+    },
+    "diagnose_accuracy": 100.0,
+    "diagnose": {
+      "total": 3,
+      "ok": 3
+    },
+    "heldout": {
+      "total": 12,
+      "ok": 12,
+      "rate": 100.0
+    },
+    "elapsed_sec": 0.14,
+    "date": "2026-12-31 15:50"
+  },
+  "results": [
+    {
+      "id": "G01",
+      "question": "今年营收多少？",
+      "expect_type": "ok",
+      "got_type": "aggregate",
+      "ready": true,
+      "headline": "2026年营收（不含税） 1,114.57 万元，同比 +134.18 万元",
+      "checks": [
+        {
+          "name": "intent",
+          "expect": "aggregate",
+          "got": "aggregate",
+          "ok": true
+        },
+        {
+          "name": "metric",
+          "expect": "revenue",
+          "got": "revenue",
+          "ok": true
+        },
+        {
+          "name": "months",
+          "expect": [
+            "2026-01",
+            "2026-02",
+            "2026-03",
+            "2026-04",
+            "2026-05",
+            "2026-06",
+            "2026-07",
+            "2026-08",
+            "2026-09",
+            "2026-10",
+            "2026-11",
+            "2026-12"
+          ],
+          "got": [
+            "2026-01",
+            "2026-02",
+            "2026-03",
+            "2026-04",
+            "2026-05",
+            "2026-06",
+            "2026-07",
+            "2026-08",
+            "2026-09",
+            "2026-10",
+            "2026-11",
+            "2026-12"
+          ],
+          "ok": true
+        },
+        {
+          "name": "dim",
+          "expect": null,
+          "got": null,
+          "ok": true
+        },
+        {
+          "name": "filters",
+          "expect": {},
+          "got": {},
+          "ok": true
+        },
+        {
+          "name": "type",
+          "expect": "aggregate",
+          "got": "aggregate",
+          "ok": true
+        }
+      ],
+      "num_checks": [
+        {
+          "name": "营收",
+          "expect": 11145738.79,
+          "got": 11145738.79,
+          "ok": true
+        }
+      ],
+      "passed": true,
+      "notes": []
+    },
+    {
+      "id": "G02",
+      "question": "2026年毛利率",
+      "expect_type": "ok",
+      "got_type": "aggregate",
+      "ready": true,
+      "headline": "2026年毛利率 24.57%，同比 -3.17 pp",
+      "checks": [
+        {
+          "name": "intent",
+          "expect": "aggregate",
+          "got": "aggregate",
+          "ok": true
+        },
+        {
+          "name": "metric",
+          "expect": "gross_margin",
+          "got": "gross_margin",
+          "ok": true
+        },
+        {
+          "name": "months",
+          "expect": [
+            "2026-01",
+            "2026-02",
+            "2026-03",
+            "2026-04",
+            "2026-05",
+            "2026-06",
+            "2026-07",
+            "2026-08",
+            "2026-09",
+            "2026-10",
+            "2026-11",
+            "2026-12"
+          ],
+          "got": [
+            "2026-01",
+            "2026-02",
+            "2026-03",
+            "2026-04",
+            "2026-05",
+            "2026-06",
+            "2026-07",
+            "2026-08",
+            "2026-09",
+            "2026-10",
+            "2026-11",
+            "2026-12"
+          ],
+          "ok": true
+        },
+        {
+          "name": "dim",
+          "expect": null,
+          "got": null,
+          "ok": true
+        },
+        {
+          "name": "filters",
+          "expect": {},
+          "got": {},
+          "ok": true
+        },
+        {
+          "name": "type",
+          "expect": "aggregate",
+          "got": "aggregate",
+          "ok": true
+        }
+      ],
+      "num_checks": [
+        {
+          "name": "毛利率",
+          "expect": 0.24566263229285673,
+          "got": 0.24566263229285673,
+          "ok": true
+        }
+      ],
+      "passed": true,
+      "notes": []
+    },
+    {
+      "id": "G03",
+      "question": "去年营收多少？",
+      "expect_type": "ok",
+      "got_type": "aggregate",
+      "ready": true,
+      "headline": "2025年营收（不含税） 980.39 万元（2024年 及更早无数据，不做同比）",
+      "checks": [
+        {
+          "name": "intent",
+          "expect": "aggregate",
+          "got": "aggregate",
+          "ok": true
+        },
+        {
+          "name": "metric",
+          "expect": "revenue",
+          "got": "revenue",
+          "ok": true
+        },
+        {
+          "name": "months",
+          "expect": [
+            "2025-01",
+            "2025-02",
+            "2025-03",
+            "2025-04",
+            "2025-05",
+            "2025-06",
+            "2025-07",
+            "2025-08",
+            "2025-09",
+            "2025-10",
+            "2025-11",
+            "2025-12"
+          ],
+          "got": [
+            "2025-01",
+            "2025-02",
+            "2025-03",
+            "2025-04",
+            "2025-05",
+            "2025-06",
+            "2025-07",
+            "2025-08",
+            "2025-09",
+            "2025-10",
+            "2025-11",
+            "2025-12"
+          ],
+          "ok": true
+        },
+        {
+          "name": "dim",
+          "expect": null,
+          "got": null,
+          "ok": true
+        },
+        {
+          "name": "filters",
+          "expect": {},
+          "got": {},
+          "ok": true
+        },
+        {
+          "name": "type",
+          "expect": "aggregate",
+          "got": "aggregate",
+          "ok": true
+        }
+      ],
+      "num_checks": [
+        {
+          "name": "营收",
+          "expect": 9803947.62,
+          "got": 9803947.62,
+          "ok": true
+        }
+      ],
+      "passed": true,
+      "notes": []
+    },
+    {
+      "id": "G04",
+      "question": "本月订单数",
+      "expect_type": "ok",
+      "got_type": "aggregate",
+      "ready": true,
+      "headline": "2026年12月订单数 66，同比 +10.00",
+      "checks": [
+        {
+          "name": "intent",
+          "expect": "aggregate",
+          "got": "aggregate",
+          "ok": true
+        },
+        {
+          "name": "metric",
+          "expect": "orders",
+          "got": "orders",
+          "ok": true
+        },
+        {
+          "name": "months",
+          "expect": [
+            "2026-12"
+          ],
+          "got": [
+            "2026-12"
+          ],
+          "ok": true
+        },
+        {
+          "name": "dim",
+          "expect": null,
+          "got": null,
+          "ok": true
+        },
+        {
+          "name": "filters",
+          "expect": {},
+          "got": {},
+          "ok": true
+        },
+        {
+          "name": "type",
+          "expect": "aggregate",
+          "got": "aggregate",
+          "ok": true
+        }
+      ],
+      "num_checks": [
+        {
+          "name": "订单数",
+          "expect": 66,
+          "got": 66,
+          "ok": true
+        }
+      ],
+      "passed": true,
+      "notes": []
+    },
+    {
+      "id": "G05",
+      "question": "上月营收",
+      "expect_type": "ok",
+      "got_type": "aggregate",
+      "ready": true,
+      "headline": "2026年11月营收（不含税） 106.57 万元，同比 +10.39 万元",
+      "checks": [
+        {
+          "name": "intent",
+          "expect": "aggregate",
+          "got": "aggregate",
+          "ok": true
+        },
+        {
+          "name": "metric",
+          "expect": "revenue",
+          "got": "revenue",
+          "ok": true
+        },
+        {
+          "name": "months",
+          "expect": [
+            "2026-11"
+          ],
+          "got": [
+            "2026-11"
+          ],
+          "ok": true
+        },
+        {
+          "name": "dim",
+          "expect": null,
+          "got": null,
+          "ok": true
+        },
+        {
+          "name": "filters",
+          "expect": {},
+          "got": {},
+          "ok": true
+        },
+        {
+          "name": "type",
+          "expect": "aggregate",
+          "got": "aggregate",
+          "ok": true
+        }
+      ],
+      "num_checks": [
+        {
+          "name": "营收",
+          "expect": 1065727.02,
+          "got": 1065727.02,
+          "ok": true
+        }
+      ],
+      "passed": true,
+      "notes": []
+    },
+    {
+      "id": "G06",
+      "question": "今年客户数",
+      "expect_type": "ok",
+      "got_type": "aggregate",
+      "ready": true,
+      "headline": "2026年客户数 36，同比 +0.00",
+      "checks": [
+        {
+          "name": "intent",
+          "expect": "aggregate",
+          "got": "aggregate",
+          "ok": true
+        },
+        {
+          "name": "metric",
+          "expect": "customers",
+          "got": "customers",
+          "ok": true
+        },
+        {
+          "name": "months",
+          "expect": [
+            "2026-01",
+            "2026-02",
+            "2026-03",
+            "2026-04",
+            "2026-05",
+            "2026-06",
+            "2026-07",
+            "2026-08",
+            "2026-09",
+            "2026-10",
+            "2026-11",
+            "2026-12"
+          ],
+          "got": [
+            "2026-01",
+            "2026-02",
+            "2026-03",
+            "2026-04",
+            "2026-05",
+            "2026-06",
+            "2026-07",
+            "2026-08",
+            "2026-09",
+            "2026-10",
+            "2026-11",
+            "2026-12"
+          ],
+          "ok": true
+        },
+        {
+          "name": "dim",
+          "expect": null,
+          "got": null,
+          "ok": true
+        },
+        {
+          "name": "filters",
+          "expect": {},
+          "got": {},
+          "ok": true
+        },
+        {
+          "name": "type",
+          "expect": "aggregate",
+          "got": "aggregate",
+          "ok": true
+        }
+      ],
+      "num_checks": [
+        {
+          "name": "客户数",
+          "expect": 36,
+          "got": 36,
+          "ok": true
+        }
+      ],
+      "passed": true,
+      "notes": []
+    },
+    {
+      "id": "G07",
+      "question": "Q4 营收",
+      "expect_type": "ok",
+      "got_type": "aggregate",
+      "ready": true,
+      "headline": "2026Q4营收（不含税） 322.25 万元，同比 +37.99 万元",
+      "checks": [
+        {
+          "name": "intent",
+          "expect": "aggregate",
+          "got": "aggregate",
+          "ok": true
+        },
+        {
+          "name": "metric",
+          "expect": "revenue",
+          "got": "revenue",
+          "ok": true
+        },
+        {
+          "name": "months",
+          "expect": [
+            "2026-10",
+            "2026-11",
+            "2026-12"
+          ],
+          "got": [
+            "2026-10",
+            "2026-11",
+            "2026-12"
+          ],
+          "ok": true
+        },
+        {
+          "name": "dim",
+          "expect": null,
+          "got": null,
+          "ok": true
+        },
+        {
+          "name": "filters",
+          "expect": {},
+          "got": {},
+          "ok": true
+        },
+        {
+          "name": "type",
+          "expect": "aggregate",
+          "got": "aggregate",
+          "ok": true
+        }
+      ],
+      "num_checks": [
+        {
+          "name": "营收",
+          "expect": 3222508.38,
+          "got": 3222508.38,
+          "ok": true
+        }
+      ],
+      "passed": true,
+      "notes": []
+    },
+    {
+      "id": "G08",
+      "question": "2025年净利润",
+      "expect_type": "ok",
+      "got_type": "aggregate",
+      "ready": true,
+      "headline": "2025年净利润 115.83 万元（2024年 及更早无数据，不做同比）",
+      "checks": [
+        {
+          "name": "intent",
+          "expect": "aggregate",
+          "got": "aggregate",
+          "ok": true
+        },
+        {
+          "name": "metric",
+          "expect": "net_profit",
+          "got": "net_profit",
+          "ok": true
+        },
+        {
+          "name": "months",
+          "expect": [
+            "2025-01",
+            "2025-02",
+            "2025-03",
+            "2025-04",
+            "2025-05",
+            "2025-06",
+            "2025-07",
+            "2025-08",
+            "2025-09",
+            "2025-10",
+            "2025-11",
+            "2025-12"
+          ],
+          "got": [
+            "2025-01",
+            "2025-02",
+            "2025-03",
+            "2025-04",
+            "2025-05",
+            "2025-06",
+            "2025-07",
+            "2025-08",
+            "2025-09",
+            "2025-10",
+            "2025-11",
+            "2025-12"
+          ],
+          "ok": true
+        },
+        {
+          "name": "dim",
+          "expect": null,
+          "got": null,
+          "ok": true
+        },
+        {
+          "name": "filters",
+          "expect": {},
+          "got": {},
+          "ok": true
+        },
+        {
+          "name": "type",
+          "expect": "aggregate",
+          "got": "aggregate",
+          "ok": true
+        }
+      ],
+      "num_checks": [
+        {
+          "name": "净利润",
+          "expect": 1158320.3199999998,
+          "got": 1158320.32,
+          "ok": true
+        }
+      ],
+      "passed": true,
+      "notes": []
+    },
+    {
+      "id": "G09",
+      "question": "今年按期交付率",
+      "expect_type": "ok",
+      "got_type": "aggregate",
+      "ready": true,
+      "headline": "2026年按期交付率 88.22%，同比 +0.34 pp",
+      "checks": [
+        {
+          "name": "intent",
+          "expect": "aggregate",
+          "got": "aggregate",
+          "ok": true
+        },
+        {
+          "name": "metric",
+          "expect": "on_time_rate",
+          "got": "on_time_rate",
+          "ok": true
+        },
+        {
+          "name": "months",
+          "expect": [
+            "2026-01",
+            "2026-02",
+            "2026-03",
+            "2026-04",
+            "2026-05",
+            "2026-06",
+            "2026-07",
+            "2026-08",
+            "2026-09",
+            "2026-10",
+            "2026-11",
+            "2026-12"
+          ],
+          "got": [
+            "2026-01",
+            "2026-02",
+            "2026-03",
+            "2026-04",
+            "2026-05",
+            "2026-06",
+            "2026-07",
+            "2026-08",
+            "2026-09",
+            "2026-10",
+            "2026-11",
+            "2026-12"
+          ],
+          "ok": true
+        },
+        {
+          "name": "dim",
+          "expect": null,
+          "got": null,
+          "ok": true
+        },
+        {
+          "name": "filters",
+          "expect": {},
+          "got": {},
+          "ok": true
+        },
+        {
+          "name": "type",
+          "expect": "aggregate",
+          "got": "aggregate",
+          "ok": true
+        }
+      ],
+      "num_checks": [
+        {
+          "name": "按期交付率",
+          "expect": 0.8821603927986906,
+          "got": 0.8821603927986906,
+          "ok": true
+        }
+      ],
+      "passed": true,
+      "notes": []
+    },
+    {
+      "id": "G10",
+      "question": "2026年12月回款率",
+      "expect_type": "ok",
+      "got_type": "aggregate",
+      "ready": true,
+      "headline": "2026年12月回款率 80.52%，同比 +8.00 pp",
+      "checks": [
+        {
+          "name": "intent",
+          "expect": "aggregate",
+          "got": "aggregate",
+          "ok": true
+        },
+        {
+          "name": "metric",
+          "expect": "collected_rate",
+          "got": "collected_rate",
+          "ok": true
+        },
+        {
+          "name": "months",
+          "expect": [
+            "2026-12"
+          ],
+          "got": [
+            "2026-12"
+          ],
+          "ok": true
+        },
+        {
+          "name": "dim",
+          "expect": null,
+          "got": null,
+          "ok": true
+        },
+        {
+          "name": "filters",
+          "expect": {},
+          "got": {},
+          "ok": true
+        },
+        {
+          "name": "type",
+          "expect": "aggregate",
+          "got": "aggregate",
+          "ok": true
+        }
+      ],
+      "num_checks": [
+        {
+          "name": "回款率",
+          "expect": 0.8051509544615463,
+          "got": 0.8051509544615463,
+          "ok": true
+        }
+      ],
+      "passed": true,
+      "notes": []
+    },
+    {
+      "id": "G11",
+      "question": "今年平均单笔订单金额",
+      "expect_type": "ok",
+      "got_type": "aggregate",
+      "ready": true,
+      "headline": "2026年单均金额 1.82 万元，同比 +765.96 元",
+      "checks": [
+        {
+          "name": "intent",
+          "expect": "aggregate",
+          "got": "aggregate",
+          "ok": true
+        },
+        {
+          "name": "metric",
+          "expect": "avg_order",
+          "got": "avg_order",
+          "ok": true
+        },
+        {
+          "name": "months",
+          "expect": [
+            "2026-01",
+            "2026-02",
+            "2026-03",
+            "2026-04",
+            "2026-05",
+            "2026-06",
+            "2026-07",
+            "2026-08",
+            "2026-09",
+            "2026-10",
+            "2026-11",
+            "2026-12"
+          ],
+          "got": [
+            "2026-01",
+            "2026-02",
+            "2026-03",
+            "2026-04",
+            "2026-05",
+            "2026-06",
+            "2026-07",
+            "2026-08",
+            "2026-09",
+            "2026-10",
+            "2026-11",
+            "2026-12"
+          ],
+          "ok": true
+        },
+        {
+          "name": "dim",
+          "expect": null,
+          "got": null,
+          "ok": true
+        },
+        {
+          "name": "filters",
+          "expect": {},
+          "got": {},
+          "ok": true
+        },
+        {
+          "name": "type",
+          "expect": "aggregate",
+          "got": "aggregate",
+          "ok": true
+        }
+      ],
+      "num_checks": [
+        {
+          "name": "单均金额",
+          "expect": 18241.798346972177,
+          "got": 18241.798346972177,
+          "ok": true
+        }
+      ],
+      "passed": true,
+      "notes": []
+    },
+    {
+      "id": "G12",
+      "question": "今年目标达成率",
+      "expect_type": "ok",
+      "got_type": "aggregate",
+      "ready": true,
+      "headline": "2026年营收目标达成率 100.09%，同比 -1.53 pp",
+      "checks": [
+        {
+          "name": "intent",
+          "expect": "aggregate",
+          "got": "aggregate",
+          "ok": true
+        },
+        {
+          "name": "metric",
+          "expect": "budget_achievement",
+          "got": "budget_achievement",
+          "ok": true
+        },
+        {
+          "name": "months",
+          "expect": [
+            "2026-01",
+            "2026-02",
+            "2026-03",
+            "2026-04",
+            "2026-05",
+            "2026-06",
+            "2026-07",
+            "2026-08",
+            "2026-09",
+            "2026-10",
+            "2026-11",
+            "2026-12"
+          ],
+          "got": [
+            "2026-01",
+            "2026-02",
+            "2026-03",
+            "2026-04",
+            "2026-05",
+            "2026-06",
+            "2026-07",
+            "2026-08",
+            "2026-09",
+            "2026-10",
+            "2026-11",
+            "2026-12"
+          ],
+          "ok": true
+        },
+        {
+          "name": "dim",
+          "expect": null,
+          "got": null,
+          "ok": true
+        },
+        {
+          "name": "filters",
+          "expect": {},
+          "got": {},
+          "ok": true
+        },
+        {
+          "name": "type",
+          "expect": "aggregate",
+          "got": "aggregate",
+          "ok": true
+        }
+      ],
+      "num_checks": [
+        {
+          "name": "目标达成率",
+          "expect": 1.0008745321479884,
+          "got": 1.0008745321479884,
+          "ok": true
+        }
+      ],
+      "passed": true,
+      "notes": []
+    },
+    {
+      "id": "G13",
+      "question": "华中区域Q4毛利率",
+      "expect_type": "ok",
+      "got_type": "aggregate",
+      "ready": true,
+      "headline": "2026Q4毛利率 22.77%，同比 -5.30 pp",
+      "checks": [
+        {
+          "name": "intent",
+          "expect": "aggregate",
+          "got": "aggregate",
+          "ok": true
+        },
+        {
+          "name": "metric",
+          "expect": "gross_margin",
+          "got": "gross_margin",
+          "ok": true
+        },
+        {
+          "name": "months",
+          "expect": [
+            "2026-10",
+            "2026-11",
+            "2026-12"
+          ],
+          "got": [
+            "2026-10",
+            "2026-11",
+            "2026-12"
+          ],
+          "ok": true
+        },
+        {
+          "name": "dim",
+          "expect": null,
+          "got": null,
+          "ok": true
+        },
+        {
+          "name": "filters",
+          "expect": {
+            "region": [
+              "华中"
+            ]
+          },
+          "got": {
+            "region": [
+              "华中"
+            ]
+          },
+          "ok": true
+        },
+        {
+          "name": "type",
+          "expect": "aggregate",
+          "got": "aggregate",
+          "ok": true
+        }
+      ],
+      "num_checks": [
+        {
+          "name": "毛利率",
+          "expect": 0.2276929852362582,
+          "got": 0.2276929852362582,
+          "ok": true
+        }
+      ],
+      "passed": true,
+      "notes": []
+    },
+    {
+      "id": "G14",
+      "question": "各产品类别的毛利率",
+      "expect_type": "ok",
+      "got_type": "breakdown",
+      "ready": true,
+      "headline": "2026年 毛利率最高的产品类别是「面板铭牌」（34.22%），最低是「焊接结构件」（18.12%）。",
+      "checks": [
+        {
+          "name": "intent",
+          "expect": "breakdown",
+          "got": "breakdown",
+          "ok": true
+        },
+        {
+          "name": "metric",
+          "expect": "gross_margin",
+          "got": "gross_margin",
+          "ok": true
+        },
+        {
+          "name": "months",
+          "expect": [
+            "2026-01",
+            "2026-02",
+            "2026-03",
+            "2026-04",
+            "2026-05",
+            "2026-06",
+            "2026-07",
+            "2026-08",
+            "2026-09",
+            "2026-10",
+            "2026-11",
+            "2026-12"
+          ],
+          "got": [
+            "2026-01",
+            "2026-02",
+            "2026-03",
+            "2026-04",
+            "2026-05",
+            "2026-06",
+            "2026-07",
+            "2026-08",
+            "2026-09",
+            "2026-10",
+            "2026-11",
+            "2026-12"
+          ],
+          "ok": true
+        },
+        {
+          "name": "dim",
+          "expect": "product_category",
+          "got": "product_category",
+          "ok": true
+        },
+        {
+          "name": "filters",
+          "expect": {},
+          "got": {},
+          "ok": true
+        },
+        {
+          "name": "type",
+          "expect": "breakdown",
+          "got": "breakdown",
+          "ok": true
+        }
+      ],
+      "num_checks": [
+        {
+          "name": "支架连接件",
+          "expect": 0.22824869687514784,
+          "got": 0.22824869687514784,
+          "ok": true
+        },
+        {
+          "name": "机箱机柜",
+          "expect": 0.2894164124069249,
+          "got": 0.2894164124069249,
+          "ok": true
+        },
+        {
+          "name": "焊接结构件",
+          "expect": 0.18124046632444576,
+          "got": 0.18124046632444576,
+          "ok": true
+        },
+        {
+          "name": "精密钣金件",
+          "expect": 0.2160608022906517,
+          "got": 0.2160608022906517,
+          "ok": true
+        },
+        {
+          "name": "面板铭牌",
+          "expect": 0.3421919479653388,
+          "got": 0.3421919479653388,
+          "ok": true
+        }
+      ],
+      "passed": true,
+      "notes": []
+    },
+    {
+      "id": "G15",
+      "question": "各区域营收",
+      "expect_type": "ok",
+      "got_type": "breakdown",
+      "ready": true,
+      "headline": "2026年 营收（不含税）最高的区域是「华中」（300.11 万元），最低是「华东」（242.64 万元）。",
+      "checks": [
+        {
+          "name": "intent",
+          "expect": "breakdown",
+          "got": "breakdown",
+          "ok": true
+        },
+        {
+          "name": "metric",
+          "expect": "revenue",
+          "got": "revenue",
+          "ok": true
+        },
+        {
+          "name": "months",
+          "expect": [
+            "2026-01",
+            "2026-02",
+            "2026-03",
+            "2026-04",
+            "2026-05",
+            "2026-06",
+            "2026-07",
+            "2026-08",
+            "2026-09",
+            "2026-10",
+            "2026-11",
+            "2026-12"
+          ],
+          "got": [
+            "2026-01",
+            "2026-02",
+            "2026-03",
+            "2026-04",
+            "2026-05",
+            "2026-06",
+            "2026-07",
+            "2026-08",
+            "2026-09",
+            "2026-10",
+            "2026-11",
+            "2026-12"
+          ],
+          "ok": true
+        },
+        {
+          "name": "dim",
+          "expect": "region",
+          "got": "region",
+          "ok": true
+        },
+        {
+          "name": "filters",
+          "expect": {},
+          "got": {},
+          "ok": true
+        },
+        {
+          "name": "type",
+          "expect": "breakdown",
+          "got": "breakdown",
+          "ok": true
+        }
+      ],
+      "num_checks": [
+        {
+          "name": "华东",
+          "expect": 2426366.59,
+          "got": 2426366.59,
+          "ok": true
+        },
+        {
+          "name": "华中",
+          "expect": 3001082.38,
+          "got": 3001082.38,
+          "ok": true
+        },
+        {
+          "name": "华南",
+          "expect": 2723281.31,
+          "got": 2723281.31,
+          "ok": true
+        },
+        {
+          "name": "西南",
+          "expect": 2995008.51,
+          "got": 2995008.51,
+          "ok": true
+        }
+      ],
+      "passed": true,
+      "notes": []
+    },
+    {
+      "id": "G16",
+      "question": "各销售员的营收",
+      "expect_type": "ok",
+      "got_type": "breakdown",
+      "ready": true,
+      "headline": "2026年 营收（不含税）最高的销售员是「王强」（296.11 万元），最低是「李娜」（263.84 万元）。",
+      "checks": [
+        {
+          "name": "intent",
+          "expect": "breakdown",
+          "got": "breakdown",
+          "ok": true
+        },
+        {
+          "name": "metric",
+          "expect": "revenue",
+          "got": "revenue",
+          "ok": true
+        },
+        {
+          "name": "months",
+          "expect": [
+            "2026-01",
+            "2026-02",
+            "2026-03",
+            "2026-04",
+            "2026-05",
+            "2026-06",
+            "2026-07",
+            "2026-08",
+            "2026-09",
+            "2026-10",
+            "2026-11",
+            "2026-12"
+          ],
+          "got": [
+            "2026-01",
+            "2026-02",
+            "2026-03",
+            "2026-04",
+            "2026-05",
+            "2026-06",
+            "2026-07",
+            "2026-08",
+            "2026-09",
+            "2026-10",
+            "2026-11",
+            "2026-12"
+          ],
+          "ok": true
+        },
+        {
+          "name": "dim",
+          "expect": "salesperson",
+          "got": "salesperson",
+          "ok": true
+        },
+        {
+          "name": "filters",
+          "expect": {},
+          "got": {},
+          "ok": true
+        },
+        {
+          "name": "type",
+          "expect": "breakdown",
+          "got": "breakdown",
+          "ok": true
+        }
+      ],
+      "num_checks": [
+        {
+          "name": "张伟",
+          "expect": 2679049.71,
+          "got": 2679049.71,
+          "ok": true
+        },
+        {
+          "name": "李娜",
+          "expect": 2638376.46,
+          "got": 2638376.46,
+          "ok": true
+        },
+        {
+          "name": "王强",
+          "expect": 2961099.25,
+          "got": 2961099.25,
+          "ok": true
+        },
+        {
+          "name": "陈静",
+          "expect": 2867213.37,
+          "got": 2867213.37,
+          "ok": true
+        }
+      ],
+      "passed": true,
+      "notes": []
+    },
+    {
+      "id": "G17",
+      "question": "各月营收趋势",
+      "expect_type": "ok",
+      "got_type": "breakdown",
+      "ready": true,
+      "headline": "2026年 营收（不含税）峰值就在末期 2026-12（121.95 万元），较上期 +15.38 万元（+14.43%）。",
+      "checks": [
+        {
+          "name": "intent",
+          "expect": "breakdown",
+          "got": "breakdown",
+          "ok": true
+        },
+        {
+          "name": "metric",
+          "expect": "revenue",
+          "got": "revenue",
+          "ok": true
+        },
+        {
+          "name": "months",
+          "expect": [
+            "2026-01",
+            "2026-02",
+            "2026-03",
+            "2026-04",
+            "2026-05",
+            "2026-06",
+            "2026-07",
+            "2026-08",
+            "2026-09",
+            "2026-10",
+            "2026-11",
+            "2026-12"
+          ],
+          "got": [
+            "2026-01",
+            "2026-02",
+            "2026-03",
+            "2026-04",
+            "2026-05",
+            "2026-06",
+            "2026-07",
+            "2026-08",
+            "2026-09",
+            "2026-10",
+            "2026-11",
+            "2026-12"
+          ],
+          "ok": true
+        },
+        {
+          "name": "dim",
+          "expect": "month",
+          "got": "month",
+          "ok": true
+        },
+        {
+          "name": "filters",
+          "expect": {},
+          "got": {},
+          "ok": true
+        },
+        {
+          "name": "type",
+          "expect": "breakdown",
+          "got": "breakdown",
+          "ok": true
+        }
+      ],
+      "num_checks": [
+        {
+          "name": "2026-01",
+          "expect": 806170.08,
+          "got": 806170.08,
+          "ok": true
+        },
+        {
+          "name": "2026-02",
+          "expect": 599079.4,
+          "got": 599079.4,
+          "ok": true
+        },
+        {
+          "name": "2026-03",
+          "expect": 938006.32,
+          "got": 938006.32,
+          "ok": true
+        },
+        {
+          "name": "2026-04",
+          "expect": 976382.88,
+          "got": 976382.88,
+          "ok": true
+        },
+        {
+          "name": "2026-05",
+          "expect": 1005816.55,
+          "got": 1005816.55,
+          "ok": true
+        },
+        {
+          "name": "2026-06",
+          "expect": 931325.04,
+          "got": 931325.04,
+          "ok": true
+        },
+        {
+          "name": "2026-07",
+          "expect": 980698.67,
+          "got": 980698.67,
+          "ok": true
+        },
+        {
+          "name": "2026-08",
+          "expect": 731082.41,
+          "got": 731082.41,
+          "ok": true
+        },
+        {
+          "name": "2026-09",
+          "expect": 954669.0599999999,
+          "got": 954669.06,
+          "ok": true
+        },
+        {
+          "name": "2026-10",
+          "expect": 937299.02,
+          "got": 937299.02,
+          "ok": true
+        },
+        {
+          "name": "2026-11",
+          "expect": 1065727.02,
+          "got": 1065727.02,
+          "ok": true
+        },
+        {
+          "name": "2026-12",
+          "expect": 1219482.34,
+          "got": 1219482.34,
+          "ok": true
+        }
+      ],
+      "passed": true,
+      "notes": []
+    },
+    {
+      "id": "G18",
+      "question": "各季度毛利率",
+      "expect_type": "ok",
+      "got_type": "breakdown",
+      "ready": true,
+      "headline": "2026年 毛利率峰值在 2026Q1（27.05%），末期为 2026Q4（21.33%），较上期 -3.46 个百分点。",
+      "checks": [
+        {
+          "name": "intent",
+          "expect": "breakdown",
+          "got": "breakdown",
+          "ok": true
+        },
+        {
+          "name": "metric",
+          "expect": "gross_margin",
+          "got": "gross_margin",
+          "ok": true
+        },
+        {
+          "name": "months",
+          "expect": [
+            "2026-01",
+            "2026-02",
+            "2026-03",
+            "2026-04",
+            "2026-05",
+            "2026-06",
+            "2026-07",
+            "2026-08",
+            "2026-09",
+            "2026-10",
+            "2026-11",
+            "2026-12"
+          ],
+          "got": [
+            "2026-01",
+            "2026-02",
+            "2026-03",
+            "2026-04",
+            "2026-05",
+            "2026-06",
+            "2026-07",
+            "2026-08",
+            "2026-09",
+            "2026-10",
+            "2026-11",
+            "2026-12"
+          ],
+          "ok": true
+        },
+        {
+          "name": "dim",
+          "expect": "quarter",
+          "got": "quarter",
+          "ok": true
+        },
+        {
+          "name": "filters",
+          "expect": {},
+          "got": {},
+          "ok": true
+        },
+        {
+          "name": "type",
+          "expect": "breakdown",
+          "got": "breakdown",
+          "ok": true
+        }
+      ],
+      "num_checks": [
+        {
+          "name": "2026Q1",
+          "expect": 0.27050155172986234,
+          "got": 0.27050155172986234,
+          "ok": true
+        },
+        {
+          "name": "2026Q2",
+          "expect": 0.2594704687687075,
+          "got": 0.2594704687687075,
+          "ok": true
+        },
+        {
+          "name": "2026Q3",
+          "expect": 0.24788040476916623,
+          "got": 0.24788040476916623,
+          "ok": true
+        },
+        {
+          "name": "2026Q4",
+          "expect": 0.21328195894404472,
+          "got": 0.21328195894404472,
+          "ok": true
+        }
+      ],
+      "passed": true,
+      "notes": []
+    },
+    {
+      "id": "G19",
+      "question": "长期客户各产品类别的营收",
+      "expect_type": "ok",
+      "got_type": "breakdown",
+      "ready": true,
+      "headline": "2026年 营收（不含税）最高的产品类别是「精密钣金件」（223.07 万元），最低是「机箱机柜」（55.63 万元）。",
+      "checks": [
+        {
+          "name": "intent",
+          "expect": "breakdown",
+          "got": "breakdown",
+          "ok": true
+        },
+        {
+          "name": "metric",
+          "expect": "revenue",
+          "got": "revenue",
+          "ok": true
+        },
+        {
+          "name": "months",
+          "expect": [
+            "2026-01",
+            "2026-02",
+            "2026-03",
+            "2026-04",
+            "2026-05",
+            "2026-06",
+            "2026-07",
+            "2026-08",
+            "2026-09",
+            "2026-10",
+            "2026-11",
+            "2026-12"
+          ],
+          "got": [
+            "2026-01",
+            "2026-02",
+            "2026-03",
+            "2026-04",
+            "2026-05",
+            "2026-06",
+            "2026-07",
+            "2026-08",
+            "2026-09",
+            "2026-10",
+            "2026-11",
+            "2026-12"
+          ],
+          "ok": true
+        },
+        {
+          "name": "dim",
+          "expect": "product_category",
+          "got": "product_category",
+          "ok": true
+        },
+        {
+          "name": "filters",
+          "expect": {
+            "customer_type": [
+              "长期客户"
+            ]
+          },
+          "got": {
+            "customer_type": [
+              "长期客户"
+            ]
+          },
+          "ok": true
+        },
+        {
+          "name": "type",
+          "expect": "breakdown",
+          "got": "breakdown",
+          "ok": true
+        }
+      ],
+      "num_checks": [
+        {
+          "name": "支架连接件",
+          "expect": 1623937.19,
+          "got": 1623937.19,
+          "ok": true
+        },
+        {
+          "name": "机箱机柜",
+          "expect": 556290.36,
+          "got": 556290.36,
+          "ok": true
+        },
+        {
+          "name": "焊接结构件",
+          "expect": 1089391.62,
+          "got": 1089391.62,
+          "ok": true
+        },
+        {
+          "name": "精密钣金件",
+          "expect": 2230712.9,
+          "got": 2230712.9,
+          "ok": true
+        },
+        {
+          "name": "面板铭牌",
+          "expect": 1498556.11,
+          "got": 1498556.11,
+          "ok": true
+        }
+      ],
+      "passed": true,
+      "notes": []
+    },
+    {
+      "id": "G20",
+      "question": "各客户类型的营收",
+      "expect_type": "ok",
+      "got_type": "breakdown",
+      "ready": true,
+      "headline": "2026年 营收（不含税）最高的客户类型是「长期客户」（699.89 万元），最低是「新客户」（414.69 万元）。",
+      "checks": [
+        {
+          "name": "intent",
+          "expect": "breakdown",
+          "got": "breakdown",
+          "ok": true
+        },
+        {
+          "name": "metric",
+          "expect": "revenue",
+          "got": "revenue",
+          "ok": true
+        },
+        {
+          "name": "months",
+          "expect": [
+            "2026-01",
+            "2026-02",
+            "2026-03",
+            "2026-04",
+            "2026-05",
+            "2026-06",
+            "2026-07",
+            "2026-08",
+            "2026-09",
+            "2026-10",
+            "2026-11",
+            "2026-12"
+          ],
+          "got": [
+            "2026-01",
+            "2026-02",
+            "2026-03",
+            "2026-04",
+            "2026-05",
+            "2026-06",
+            "2026-07",
+            "2026-08",
+            "2026-09",
+            "2026-10",
+            "2026-11",
+            "2026-12"
+          ],
+          "ok": true
+        },
+        {
+          "name": "dim",
+          "expect": "customer_type",
+          "got": "customer_type",
+          "ok": true
+        },
+        {
+          "name": "filters",
+          "expect": {},
+          "got": {},
+          "ok": true
+        },
+        {
+          "name": "type",
+          "expect": "breakdown",
+          "got": "breakdown",
+          "ok": true
+        }
+      ],
+      "num_checks": [
+        {
+          "name": "新客户",
+          "expect": 4146850.61,
+          "got": 4146850.61,
+          "ok": true
+        },
+        {
+          "name": "长期客户",
+          "expect": 6998888.18,
+          "got": 6998888.18,
+          "ok": true
+        }
+      ],
+      "passed": true,
+      "notes": []
+    },
+    {
+      "id": "G21",
+      "question": "Top5 客户营收",
+      "expect_type": "ok",
+      "got_type": "rank",
+      "ready": true,
+      "headline": "2026年 营收（不含税）最高的 5 个客户：绵阳恒远数控（45.76 万元）、襄阳新科数控（42.20 万元）、成都华辰机电（41.49 万元）、郑州金鼎机电（39.34 万元）、中山天成机电（39.03 万元）。",
+      "checks": [
+        {
+          "name": "intent",
+          "expect": "rank",
+          "got": "rank",
+          "ok": true
+        },
+        {
+          "name": "metric",
+          "expect": "revenue",
+          "got": "revenue",
+          "ok": true
+        },
+        {
+          "name": "months",
+          "expect": [
+            "2026-01",
+            "2026-02",
+            "2026-03",
+            "2026-04",
+            "2026-05",
+            "2026-06",
+            "2026-07",
+            "2026-08",
+            "2026-09",
+            "2026-10",
+            "2026-11",
+            "2026-12"
+          ],
+          "got": [
+            "2026-01",
+            "2026-02",
+            "2026-03",
+            "2026-04",
+            "2026-05",
+            "2026-06",
+            "2026-07",
+            "2026-08",
+            "2026-09",
+            "2026-10",
+            "2026-11",
+            "2026-12"
+          ],
+          "ok": true
+        },
+        {
+          "name": "dim",
+          "expect": "customer",
+          "got": "customer",
+          "ok": true
+        },
+        {
+          "name": "filters",
+          "expect": {},
+          "got": {},
+          "ok": true
+        },
+        {
+          "name": "top_n",
+          "expect": 5,
+          "got": 5,
+          "ok": true
+        },
+        {
+          "name": "sort_asc",
+          "expect": false,
+          "got": false,
+          "ok": true
+        },
+        {
+          "name": "type",
+          "expect": "rank",
+          "got": "rank",
+          "ok": true
+        }
+      ],
+      "num_checks": [
+        {
+          "name": "top_n 数量",
+          "expect": 5.0,
+          "got": 5.0,
+          "ok": true
+        },
+        {
+          "name": "第1名·绵阳恒远数控",
+          "expect": 457557.71,
+          "got": 457557.71,
+          "ok": true
+        },
+        {
+          "name": "第2名·襄阳新科数控",
+          "expect": 421983.29,
+          "got": 421983.29,
+          "ok": true
+        },
+        {
+          "name": "第3名·成都华辰机电",
+          "expect": 414891.48,
+          "got": 414891.48,
+          "ok": true
+        },
+        {
+          "name": "第4名·郑州金鼎机电",
+          "expect": 393396.53,
+          "got": 393396.53,
+          "ok": true
+        },
+        {
+          "name": "第5名·中山天成机电",
+          "expect": 390298.94,
+          "got": 390298.94,
+          "ok": true
+        }
+      ],
+      "passed": true,
+      "notes": []
+    },
+    {
+      "id": "G22",
+      "question": "毛利率最低的3个产品类别",
+      "expect_type": "ok",
+      "got_type": "rank",
+      "ready": true,
+      "headline": "2026年 毛利率最低的 3 个产品类别：焊接结构件（18.12%）、精密钣金件（21.61%）、支架连接件（22.82%）。",
+      "checks": [
+        {
+          "name": "intent",
+          "expect": "rank",
+          "got": "rank",
+          "ok": true
+        },
+        {
+          "name": "metric",
+          "expect": "gross_margin",
+          "got": "gross_margin",
+          "ok": true
+        },
+        {
+          "name": "months",
+          "expect": [
+            "2026-01",
+            "2026-02",
+            "2026-03",
+            "2026-04",
+            "2026-05",
+            "2026-06",
+            "2026-07",
+            "2026-08",
+            "2026-09",
+            "2026-10",
+            "2026-11",
+            "2026-12"
+          ],
+          "got": [
+            "2026-01",
+            "2026-02",
+            "2026-03",
+            "2026-04",
+            "2026-05",
+            "2026-06",
+            "2026-07",
+            "2026-08",
+            "2026-09",
+            "2026-10",
+            "2026-11",
+            "2026-12"
+          ],
+          "ok": true
+        },
+        {
+          "name": "dim",
+          "expect": "product_category",
+          "got": "product_category",
+          "ok": true
+        },
+        {
+          "name": "filters",
+          "expect": {},
+          "got": {},
+          "ok": true
+        },
+        {
+          "name": "top_n",
+          "expect": 3,
+          "got": 3,
+          "ok": true
+        },
+        {
+          "name": "sort_asc",
+          "expect": true,
+          "got": true,
+          "ok": true
+        },
+        {
+          "name": "type",
+          "expect": "rank",
+          "got": "rank",
+          "ok": true
+        }
+      ],
+      "num_checks": [
+        {
+          "name": "top_n 数量",
+          "expect": 3.0,
+          "got": 3.0,
+          "ok": true
+        },
+        {
+          "name": "第1名·焊接结构件",
+          "expect": 0.18124046632444576,
+          "got": 0.18124046632444576,
+          "ok": true
+        },
+        {
+          "name": "第2名·精密钣金件",
+          "expect": 0.2160608022906517,
+          "got": 0.2160608022906517,
+          "ok": true
+        },
+        {
+          "name": "第3名·支架连接件",
+          "expect": 0.22824869687514784,
+          "got": 0.22824869687514784,
+          "ok": true
+        }
+      ],
+      "passed": true,
+      "notes": []
+    },
+    {
+      "id": "G23",
+      "question": "今年订单数最多的销售员",
+      "expect_type": "ok",
+      "got_type": "rank",
+      "ready": true,
+      "headline": "2026年 订单数最高的 1 个销售员：王强（163）。",
+      "checks": [
+        {
+          "name": "intent",
+          "expect": "rank",
+          "got": "rank",
+          "ok": true
+        },
+        {
+          "name": "metric",
+          "expect": "orders",
+          "got": "orders",
+          "ok": true
+        },
+        {
+          "name": "months",
+          "expect": [
+            "2026-01",
+            "2026-02",
+            "2026-03",
+            "2026-04",
+            "2026-05",
+            "2026-06",
+            "2026-07",
+            "2026-08",
+            "2026-09",
+            "2026-10",
+            "2026-11",
+            "2026-12"
+          ],
+          "got": [
+            "2026-01",
+            "2026-02",
+            "2026-03",
+            "2026-04",
+            "2026-05",
+            "2026-06",
+            "2026-07",
+            "2026-08",
+            "2026-09",
+            "2026-10",
+            "2026-11",
+            "2026-12"
+          ],
+          "ok": true
+        },
+        {
+          "name": "dim",
+          "expect": "salesperson",
+          "got": "salesperson",
+          "ok": true
+        },
+        {
+          "name": "filters",
+          "expect": {},
+          "got": {},
+          "ok": true
+        },
+        {
+          "name": "top_n",
+          "expect": 1,
+          "got": 1,
+          "ok": true
+        },
+        {
+          "name": "sort_asc",
+          "expect": false,
+          "got": false,
+          "ok": true
+        },
+        {
+          "name": "type",
+          "expect": "rank",
+          "got": "rank",
+          "ok": true
+        }
+      ],
+      "num_checks": [
+        {
+          "name": "top_n 数量",
+          "expect": 1.0,
+          "got": 1.0,
+          "ok": true
+        },
+        {
+          "name": "第1名·王强",
+          "expect": 163,
+          "got": 163,
+          "ok": true
+        }
+      ],
+      "passed": true,
+      "notes": []
+    },
+    {
+      "id": "G24",
+      "question": "营收前3的区域",
+      "expect_type": "ok",
+      "got_type": "rank",
+      "ready": true,
+      "headline": "2026年 营收（不含税）最高的 3 个区域：华中（300.11 万元）、西南（299.50 万元）、华南（272.33 万元）。",
+      "checks": [
+        {
+          "name": "intent",
+          "expect": "rank",
+          "got": "rank",
+          "ok": true
+        },
+        {
+          "name": "metric",
+          "expect": "revenue",
+          "got": "revenue",
+          "ok": true
+        },
+        {
+          "name": "months",
+          "expect": [
+            "2026-01",
+            "2026-02",
+            "2026-03",
+            "2026-04",
+            "2026-05",
+            "2026-06",
+            "2026-07",
+            "2026-08",
+            "2026-09",
+            "2026-10",
+            "2026-11",
+            "2026-12"
+          ],
+          "got": [
+            "2026-01",
+            "2026-02",
+            "2026-03",
+            "2026-04",
+            "2026-05",
+            "2026-06",
+            "2026-07",
+            "2026-08",
+            "2026-09",
+            "2026-10",
+            "2026-11",
+            "2026-12"
+          ],
+          "ok": true
+        },
+        {
+          "name": "dim",
+          "expect": "region",
+          "got": "region",
+          "ok": true
+        },
+        {
+          "name": "filters",
+          "expect": {},
+          "got": {},
+          "ok": true
+        },
+        {
+          "name": "top_n",
+          "expect": 3,
+          "got": 3,
+          "ok": true
+        },
+        {
+          "name": "sort_asc",
+          "expect": false,
+          "got": false,
+          "ok": true
+        },
+        {
+          "name": "type",
+          "expect": "rank",
+          "got": "rank",
+          "ok": true
+        }
+      ],
+      "num_checks": [
+        {
+          "name": "top_n 数量",
+          "expect": 3.0,
+          "got": 3.0,
+          "ok": true
+        },
+        {
+          "name": "第1名·华中",
+          "expect": 3001082.38,
+          "got": 3001082.38,
+          "ok": true
+        },
+        {
+          "name": "第2名·西南",
+          "expect": 2995008.51,
+          "got": 2995008.51,
+          "ok": true
+        },
+        {
+          "name": "第3名·华南",
+          "expect": 2723281.31,
+          "got": 2723281.31,
+          "ok": true
+        }
+      ],
+      "passed": true,
+      "notes": []
+    },
+    {
+      "id": "G25",
+      "question": "今年营收同比",
+      "expect_type": "ok",
+      "got_type": "compare",
+      "ready": true,
+      "headline": "2026年 营收（不含税） 1,114.57 万元，较2025年（980.39 万元）同比增长 +134.18 万元（+13.69%）。",
+      "checks": [
+        {
+          "name": "intent",
+          "expect": "compare",
+          "got": "compare",
+          "ok": true
+        },
+        {
+          "name": "metric",
+          "expect": "revenue",
+          "got": "revenue",
+          "ok": true
+        },
+        {
+          "name": "months",
+          "expect": [
+            "2026-01",
+            "2026-02",
+            "2026-03",
+            "2026-04",
+            "2026-05",
+            "2026-06",
+            "2026-07",
+            "2026-08",
+            "2026-09",
+            "2026-10",
+            "2026-11",
+            "2026-12"
+          ],
+          "got": [
+            "2026-01",
+            "2026-02",
+            "2026-03",
+            "2026-04",
+            "2026-05",
+            "2026-06",
+            "2026-07",
+            "2026-08",
+            "2026-09",
+            "2026-10",
+            "2026-11",
+            "2026-12"
+          ],
+          "ok": true
+        },
+        {
+          "name": "dim",
+          "expect": null,
+          "got": null,
+          "ok": true
+        },
+        {
+          "name": "filters",
+          "expect": {},
+          "got": {},
+          "ok": true
+        },
+        {
+          "name": "base_months",
+          "expect": [
+            "2025-01",
+            "2025-02",
+            "2025-03",
+            "2025-04",
+            "2025-05",
+            "2025-06",
+            "2025-07",
+            "2025-08",
+            "2025-09",
+            "2025-10",
+            "2025-11",
+            "2025-12"
+          ],
+          "got": [
+            "2025-01",
+            "2025-02",
+            "2025-03",
+            "2025-04",
+            "2025-05",
+            "2025-06",
+            "2025-07",
+            "2025-08",
+            "2025-09",
+            "2025-10",
+            "2025-11",
+            "2025-12"
+          ],
+          "ok": true
+        },
+        {
+          "name": "type",
+          "expect": "compare",
+          "got": "compare",
+          "ok": true
+        }
+      ],
+      "num_checks": [
+        {
+          "name": "本期 revenue",
+          "expect": 11145738.79,
+          "got": 11145738.79,
+          "ok": true
+        },
+        {
+          "name": "基期 revenue",
+          "expect": 9803947.62,
+          "got": 9803947.62,
+          "ok": true
+        }
+      ],
+      "passed": true,
+      "notes": []
+    },
+    {
+      "id": "G26",
+      "question": "Q4 毛利率同比",
+      "expect_type": "ok",
+      "got_type": "compare",
+      "ready": true,
+      "headline": "2026Q4 毛利率 21.33%，较2025Q4（27.23%）同比下降 5.91 个百分点。",
+      "checks": [
+        {
+          "name": "intent",
+          "expect": "compare",
+          "got": "compare",
+          "ok": true
+        },
+        {
+          "name": "metric",
+          "expect": "gross_margin",
+          "got": "gross_margin",
+          "ok": true
+        },
+        {
+          "name": "months",
+          "expect": [
+            "2026-10",
+            "2026-11",
+            "2026-12"
+          ],
+          "got": [
+            "2026-10",
+            "2026-11",
+            "2026-12"
+          ],
+          "ok": true
+        },
+        {
+          "name": "dim",
+          "expect": null,
+          "got": null,
+          "ok": true
+        },
+        {
+          "name": "filters",
+          "expect": {},
+          "got": {},
+          "ok": true
+        },
+        {
+          "name": "base_months",
+          "expect": [
+            "2025-10",
+            "2025-11",
+            "2025-12"
+          ],
+          "got": [
+            "2025-10",
+            "2025-11",
+            "2025-12"
+          ],
+          "ok": true
+        },
+        {
+          "name": "type",
+          "expect": "compare",
+          "got": "compare",
+          "ok": true
+        }
+      ],
+      "num_checks": [
+        {
+          "name": "本期 gross_margin",
+          "expect": 0.21328195894404472,
+          "got": 0.21328195894404472,
+          "ok": true
+        },
+        {
+          "name": "基期 gross_margin",
+          "expect": 0.27233205334013905,
+          "got": 0.27233205334013905,
+          "ok": true
+        }
+      ],
+      "passed": true,
+      "notes": []
+    },
+    {
+      "id": "G27",
+      "question": "12月营收环比",
+      "expect_type": "ok",
+      "got_type": "compare",
+      "ready": true,
+      "headline": "2026年12月 营收（不含税） 121.95 万元，较2026年11月（106.57 万元）环比增长 +15.38 万元（+14.43%）。",
+      "checks": [
+        {
+          "name": "intent",
+          "expect": "compare",
+          "got": "compare",
+          "ok": true
+        },
+        {
+          "name": "metric",
+          "expect": "revenue",
+          "got": "revenue",
+          "ok": true
+        },
+        {
+          "name": "months",
+          "expect": [
+            "2026-12"
+          ],
+          "got": [
+            "2026-12"
+          ],
+          "ok": true
+        },
+        {
+          "name": "dim",
+          "expect": null,
+          "got": null,
+          "ok": true
+        },
+        {
+          "name": "filters",
+          "expect": {},
+          "got": {},
+          "ok": true
+        },
+        {
+          "name": "base_months",
+          "expect": [
+            "2026-11"
+          ],
+          "got": [
+            "2026-11"
+          ],
+          "ok": true
+        },
+        {
+          "name": "type",
+          "expect": "compare",
+          "got": "compare",
+          "ok": true
+        }
+      ],
+      "num_checks": [
+        {
+          "name": "本期 revenue",
+          "expect": 1219482.34,
+          "got": 1219482.34,
+          "ok": true
+        },
+        {
+          "name": "基期 revenue",
+          "expect": 1065727.02,
+          "got": 1065727.02,
+          "ok": true
+        }
+      ],
+      "passed": true,
+      "notes": []
+    },
+    {
+      "id": "G28",
+      "question": "为什么12月毛利率比11月下降？",
+      "expect_type": "ok",
+      "got_type": "diagnose",
+      "ready": true,
+      "headline": "2026年12月 毛利率 18.62%，较2026年11月（22.54%）下降 3.92 个百分点。主因是「产品类别」中的 焊接结构件。",
+      "checks": [
+        {
+          "name": "intent",
+          "expect": "diagnose",
+          "got": "diagnose",
+          "ok": true
+        },
+        {
+          "name": "metric",
+          "expect": "gross_margin",
+          "got": "gross_margin",
+          "ok": true
+        },
+        {
+          "name": "months",
+          "expect": [
+            "2026-12"
+          ],
+          "got": [
+            "2026-12"
+          ],
+          "ok": true
+        },
+        {
+          "name": "dim",
+          "expect": null,
+          "got": null,
+          "ok": true
+        },
+        {
+          "name": "filters",
+          "expect": {},
+          "got": {},
+          "ok": true
+        },
+        {
+          "name": "base_months",
+          "expect": [
+            "2026-11"
+          ],
+          "got": [
+            "2026-11"
+          ],
+          "ok": true
+        },
+        {
+          "name": "主拖累成员",
+          "expect": "焊接结构件",
+          "got": "焊接结构件",
+          "ok": true
+        },
+        {
+          "name": "type",
+          "expect": "diagnose",
+          "got": "diagnose",
+          "ok": true
+        }
+      ],
+      "num_checks": [
+        {
+          "name": "整体变动",
+          "expect": -3.922211766443065,
+          "got": -3.922211766443065,
+          "ok": true
+        },
+        {
+          "name": "基期值",
+          "expect": 0.22543174329951773,
+          "got": 0.22543174329951773,
+          "ok": true
+        },
+        {
+          "name": "当期值",
+          "expect": 0.18620962563508708,
+          "got": 0.18620962563508708,
+          "ok": true
+        },
+        {
+          "name": "贡献·支架连接件",
+          "expect": -1.5914876821891606,
+          "got": -1.5914876821891606,
+          "ok": true
+        },
+        {
+          "name": "贡献·机箱机柜",
+          "expect": 0.7011004639480206,
+          "got": 0.7011004639480206,
+          "ok": true
+        },
+        {
+          "name": "贡献·焊接结构件",
+          "expect": -3.672264632878975,
+          "got": -3.672264632878975,
+          "ok": true
+        },
+        {
+          "name": "贡献·精密钣金件",
+          "expect": -0.30104340276068536,
+          "got": -0.30104340276068536,
+          "ok": true
+        },
+        {
+          "name": "贡献·面板铭牌",
+          "expect": 0.9414834874377359,
+          "got": 0.9414834874377359,
+          "ok": true
+        },
+        {
+          "name": "分解闭合(Σ贡献=整体变动)",
+          "expect": -3.9222117664430645,
+          "got": -3.922211766443065,
+          "ok": true
+        }
+      ],
+      "passed": true,
+      "notes": []
+    },
+    {
+      "id": "G29",
+      "question": "为什么今年毛利率比去年下降？",
+      "expect_type": "ok",
+      "got_type": "diagnose",
+      "ready": true,
+      "headline": "2026年 毛利率 24.57%，较2025年（27.73%）下降 3.17 个百分点。主因是「产品类别」中的 面板铭牌。",
+      "checks": [
+        {
+          "name": "intent",
+          "expect": "diagnose",
+          "got": "diagnose",
+          "ok": true
+        },
+        {
+          "name": "metric",
+          "expect": "gross_margin",
+          "got": "gross_margin",
+          "ok": true
+        },
+        {
+          "name": "months",
+          "expect": [
+            "2026-01",
+            "2026-02",
+            "2026-03",
+            "2026-04",
+            "2026-05",
+            "2026-06",
+            "2026-07",
+            "2026-08",
+            "2026-09",
+            "2026-10",
+            "2026-11",
+            "2026-12"
+          ],
+          "got": [
+            "2026-01",
+            "2026-02",
+            "2026-03",
+            "2026-04",
+            "2026-05",
+            "2026-06",
+            "2026-07",
+            "2026-08",
+            "2026-09",
+            "2026-10",
+            "2026-11",
+            "2026-12"
+          ],
+          "ok": true
+        },
+        {
+          "name": "dim",
+          "expect": null,
+          "got": null,
+          "ok": true
+        },
+        {
+          "name": "filters",
+          "expect": {},
+          "got": {},
+          "ok": true
+        },
+        {
+          "name": "base_months",
+          "expect": [
+            "2025-01",
+            "2025-02",
+            "2025-03",
+            "2025-04",
+            "2025-05",
+            "2025-06",
+            "2025-07",
+            "2025-08",
+            "2025-09",
+            "2025-10",
+            "2025-11",
+            "2025-12"
+          ],
+          "got": [
+            "2025-01",
+            "2025-02",
+            "2025-03",
+            "2025-04",
+            "2025-05",
+            "2025-06",
+            "2025-07",
+            "2025-08",
+            "2025-09",
+            "2025-10",
+            "2025-11",
+            "2025-12"
+          ],
+          "ok": true
+        },
+        {
+          "name": "主拖累成员",
+          "expect": "面板铭牌",
+          "got": "面板铭牌",
+          "ok": true
+        },
+        {
+          "name": "type",
+          "expect": "diagnose",
+          "got": "diagnose",
+          "ok": true
+        }
+      ],
+      "num_checks": [
+        {
+          "name": "整体变动",
+          "expect": -3.16671256154174,
+          "got": -3.16671256154174,
+          "ok": true
+        },
+        {
+          "name": "基期值",
+          "expect": 0.27732975790827413,
+          "got": 0.27732975790827413,
+          "ok": true
+        },
+        {
+          "name": "当期值",
+          "expect": 0.24566263229285673,
+          "got": 0.24566263229285673,
+          "ok": true
+        },
+        {
+          "name": "贡献·支架连接件",
+          "expect": 0.9583216798703831,
+          "got": 0.9583216798703831,
+          "ok": true
+        },
+        {
+          "name": "贡献·机箱机柜",
+          "expect": -0.7169849884187149,
+          "got": -0.7169849884187149,
+          "ok": true
+        },
+        {
+          "name": "贡献·焊接结构件",
+          "expect": -0.7265818954633061,
+          "got": -0.7265818954633061,
+          "ok": true
+        },
+        {
+          "name": "贡献·精密钣金件",
+          "expect": -0.8191183626113929,
+          "got": -0.8191183626113929,
+          "ok": true
+        },
+        {
+          "name": "贡献·面板铭牌",
+          "expect": -1.8623489949187029,
+          "got": -1.8623489949187029,
+          "ok": true
+        },
+        {
+          "name": "分解闭合(Σ贡献=整体变动)",
+          "expect": -3.1667125615417335,
+          "got": -3.16671256154174,
+          "ok": true
+        }
+      ],
+      "passed": true,
+      "notes": []
+    },
+    {
+      "id": "G30",
+      "question": "为什么今年营收比去年增加？",
+      "expect_type": "ok",
+      "got_type": "diagnose",
+      "ready": true,
+      "headline": "2026年 营收 1,114.57 万元，较2025年（980.39 万元）增加 134.18 万元（+13.69%），变化最大的是「产品类别」中的 面板铭牌（-137,455.06 元）。",
+      "checks": [
+        {
+          "name": "intent",
+          "expect": "diagnose",
+          "got": "diagnose",
+          "ok": true
+        },
+        {
+          "name": "metric",
+          "expect": "revenue",
+          "got": "revenue",
+          "ok": true
+        },
+        {
+          "name": "months",
+          "expect": [
+            "2026-01",
+            "2026-02",
+            "2026-03",
+            "2026-04",
+            "2026-05",
+            "2026-06",
+            "2026-07",
+            "2026-08",
+            "2026-09",
+            "2026-10",
+            "2026-11",
+            "2026-12"
+          ],
+          "got": [
+            "2026-01",
+            "2026-02",
+            "2026-03",
+            "2026-04",
+            "2026-05",
+            "2026-06",
+            "2026-07",
+            "2026-08",
+            "2026-09",
+            "2026-10",
+            "2026-11",
+            "2026-12"
+          ],
+          "ok": true
+        },
+        {
+          "name": "dim",
+          "expect": null,
+          "got": null,
+          "ok": true
+        },
+        {
+          "name": "filters",
+          "expect": {},
+          "got": {},
+          "ok": true
+        },
+        {
+          "name": "base_months",
+          "expect": [
+            "2025-01",
+            "2025-02",
+            "2025-03",
+            "2025-04",
+            "2025-05",
+            "2025-06",
+            "2025-07",
+            "2025-08",
+            "2025-09",
+            "2025-10",
+            "2025-11",
+            "2025-12"
+          ],
+          "got": [
+            "2025-01",
+            "2025-02",
+            "2025-03",
+            "2025-04",
+            "2025-05",
+            "2025-06",
+            "2025-07",
+            "2025-08",
+            "2025-09",
+            "2025-10",
+            "2025-11",
+            "2025-12"
+          ],
+          "ok": true
+        },
+        {
+          "name": "主拖累成员",
+          "expect": "面板铭牌",
+          "got": "面板铭牌",
+          "ok": true
+        },
+        {
+          "name": "type",
+          "expect": "diagnose",
+          "got": "diagnose",
+          "ok": true
+        }
+      ],
+      "num_checks": [
+        {
+          "name": "整体变动",
+          "expect": 1341791.17,
+          "got": 1341791.17,
+          "ok": true
+        },
+        {
+          "name": "基期值",
+          "expect": 9803947.62,
+          "got": 9803947.62,
+          "ok": true
+        },
+        {
+          "name": "当期值",
+          "expect": 11145738.79,
+          "got": 11145738.79,
+          "ok": true
+        },
+        {
+          "name": "贡献·支架连接件",
+          "expect": 884337.7299999997,
+          "got": 884337.73,
+          "ok": true
+        },
+        {
+          "name": "贡献·机箱机柜",
+          "expect": -33887.939999999944,
+          "got": -33887.94,
+          "ok": true
+        },
+        {
+          "name": "贡献·焊接结构件",
+          "expect": 264854.03,
+          "got": 264854.03,
+          "ok": true
+        },
+        {
+          "name": "贡献·精密钣金件",
+          "expect": 363942.41000000015,
+          "got": 363942.41,
+          "ok": true
+        },
+        {
+          "name": "贡献·面板铭牌",
+          "expect": -137455.06000000006,
+          "got": -137455.06,
+          "ok": true
+        },
+        {
+          "name": "分解闭合(Σ贡献=整体变动)",
+          "expect": 1341791.17,
+          "got": 1341791.17,
+          "ok": true
+        }
+      ],
+      "passed": true,
+      "notes": []
+    },
+    {
+      "id": "G31",
+      "question": "净利率最高的客户",
+      "expect_type": "clarify",
+      "got_type": "clarify",
+      "ready": false,
+      "headline": "净利率依赖按月记账的期间费用，只能按月份/季度/年份算，没法按「客户」拆。按客户看盈利请改用「毛利率」或「毛利」。",
+      "checks": [
+        {
+          "name": "type",
+          "expect": "clarify",
+          "got": "clarify",
+          "ok": true
+        },
+        {
+          "name": "ready",
+          "expect": false,
+          "got": false,
+          "ok": true
+        }
+      ],
+      "num_checks": [],
+      "passed": true,
+      "notes": [
+        "净利率依赖按月的期间费用，不能按客户拆，应追问并引导用毛利率"
+      ]
+    },
+    {
+      "id": "G32",
+      "question": "各区域的库存周转率",
+      "expect_type": "clarify",
+      "got_type": "clarify",
+      "ready": false,
+      "headline": "这个指标目前数据里没有（如库存、周转、转化率、人效等），算不出来。现有指标：营收、毛利、毛利率、净利润、净利率、订单数、出货数量、客户数、单均金额、按期交付率、回款率、材料/外协/人工/制造费用、期间费用、目标达成率。",
+      "checks": [
+        {
+          "name": "type",
+          "expect": "clarify",
+          "got": "clarify",
+          "ok": true
+        },
+        {
+          "name": "ready",
+          "expect": false,
+          "got": false,
+          "ok": true
+        }
+      ],
+      "num_checks": [],
+      "passed": true,
+      "notes": [
+        "库存周转率数据里没有，应追问不乱编"
+      ]
+    },
+    {
+      "id": "G33",
+      "question": "分区域的净利率",
+      "expect_type": "clarify",
+      "got_type": "clarify",
+      "ready": false,
+      "headline": "净利率依赖按月记账的期间费用，只能按月份/季度/年份算，没法按「区域」拆。按区域看盈利请改用「毛利率」或「毛利」。",
+      "checks": [
+        {
+          "name": "type",
+          "expect": "clarify",
+          "got": "clarify",
+          "ok": true
+        },
+        {
+          "name": "ready",
+          "expect": false,
+          "got": false,
+          "ok": true
+        }
+      ],
+      "num_checks": [],
+      "passed": true,
+      "notes": [
+        "净利率按区域拆属越权口径，应追问"
+      ]
+    },
+    {
+      "id": "G34",
+      "question": "今天的天气预报",
+      "expect_type": "unsupported",
+      "got_type": "unsupported",
+      "ready": false,
+      "headline": "这个问题不在经营数据范围内（本 Agent 只回答营收/成本/毛利/净利/交付/回款/目标这几类经营指标）。",
+      "checks": [
+        {
+          "name": "type",
+          "expect": "unsupported",
+          "got": "unsupported",
+          "ok": true
+        },
+        {
+          "name": "ready",
+          "expect": false,
+          "got": false,
+          "ok": true
+        }
+      ],
+      "num_checks": [],
+      "passed": true,
+      "notes": [
+        "域外问题，应拒答"
+      ]
+    },
+    {
+      "id": "G35",
+      "question": "你能做什么",
+      "expect_type": "help",
+      "got_type": "help",
+      "ready": false,
+      "headline": "我是知秋 · 经营分析 Agent，用大白话问数：说清楚「什么指标 + 什么时间 + 按什么拆 + 什么条件」就行。",
+      "checks": [
+        {
+          "name": "type",
+          "expect": "help",
+          "got": "help",
+          "ok": true
+        },
+        {
+          "name": "ready",
+          "expect": false,
+          "got": false,
+          "ok": true
+        }
+      ],
+      "num_checks": [],
+      "passed": true,
+      "notes": [
+        "能力介绍"
+      ]
+    }
+  ],
+  "heldout": {
+    "total": 12,
+    "ok": 12,
+    "rate": 100.0,
+    "cases": [
+      {
+        "id": "H01",
+        "question": "今年销售额是多少",
+        "passed": true,
+        "got_type": "aggregate",
+        "headline": "2026年营收（不含税） 1,114.57 万元，同比 +134.18 万元",
+        "checks": []
+      },
+      {
+        "id": "H02",
+        "question": "2026年前三季度营收",
+        "passed": true,
+        "got_type": "aggregate",
+        "headline": "2026年前三季度营收（不含税） 792.32 万元，同比 +96.19 万元",
+        "checks": []
+      },
+      {
+        "id": "H03",
+        "question": "最近6个月的营收",
+        "passed": true,
+        "got_type": "aggregate",
+        "headline": "最近6个月（2026-07~2026-12）营收（不含税） 588.90 万元，同比 +65.09 万元",
+        "checks": []
+      },
+      {
+        "id": "H04",
+        "question": "华南区域今年毛利率",
+        "passed": true,
+        "got_type": "aggregate",
+        "headline": "2026年毛利率 23.64%，同比 -3.39 pp",
+        "checks": []
+      },
+      {
+        "id": "H05",
+        "question": "2026年下半年营收",
+        "passed": true,
+        "got_type": "aggregate",
+        "headline": "2026年下半年营收（不含税） 588.90 万元，同比 +65.09 万元",
+        "checks": []
+      },
+      {
+        "id": "H06",
+        "question": "去年的按期交付率是多少",
+        "passed": true,
+        "got_type": "aggregate",
+        "headline": "2025年按期交付率 87.88%（2024年 及更早无数据，不做同比）",
+        "checks": []
+      },
+      {
+        "id": "H07",
+        "question": "Top3销售员毛利率",
+        "passed": true,
+        "got_type": "rank",
+        "headline": "2026年 毛利率最高的 3 个销售员：陈静（25.37%）、王强（24.52%）、李娜（24.21%）。",
+        "checks": []
+      },
+      {
+        "id": "H08",
+        "question": "为什么12月毛利率下降",
+        "passed": true,
+        "got_type": "diagnose",
+        "headline": "2026年12月 毛利率 18.62%，较2026年11月（22.54%）下降 3.92 个百分点。主因是「产品类别」中的 焊接结构件。",
+        "checks": []
+      },
+      {
+        "id": "H09",
+        "question": "毛利率环比",
+        "passed": true,
+        "got_type": "clarify",
+        "headline": "「环比」要指定到月或季度（例：『12月营收环比』『Q4 毛利率环比』）。2026年 这种整段期间跟上一段比属于同比，可以问『2026年营收同比』。",
+        "checks": []
+      },
+      {
+        "id": "H10",
+        "question": "今年外协成本",
+        "passed": true,
+        "got_type": "aggregate",
+        "headline": "2026年外协成本 41.31 万元，同比 +3.99 万元",
+        "checks": []
+      },
+      {
+        "id": "H11",
+        "question": "各产品类别毛利",
+        "passed": true,
+        "got_type": "breakdown",
+        "headline": "2026年 毛利最高的产品类别是「面板铭牌」（77.19 万元），最低是「机箱机柜」（31.22 万元）。",
+        "checks": []
+      },
+      {
+        "id": "H12",
+        "question": "各客户的回款率",
+        "passed": true,
+        "got_type": "breakdown",
+        "headline": "2026年 回款率最高的客户是「贵阳天成智能装备」（95.94%），最低是「宜昌顺达智能装备」（36.69%）。",
+        "checks": []
+      }
+    ]
+  }
+}

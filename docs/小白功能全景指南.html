@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>知秋 · 经营分析 Agent · 小白功能全景指南（v2.0）</title>
+<style>
+  :root{
+    --ink:#0f172a; --sub:#475569; --muted:#64748b; --line:#e2e8f0; --bg:#f4f7fb;
+    --card:#ffffff; --brand:#2563eb; --brand2:#0ea5e9; --indigo:#4f46e5;
+    --green:#059669; --green-bg:#ecfdf5; --amber:#b45309; --amber-bg:#fffbeb;
+    --purple:#7c3aed; --purple-bg:#f5f3ff; --radius:16px;
+    --shadow:0 1px 2px rgba(15,23,42,.04),0 10px 30px rgba(15,23,42,.06);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    line-height:1.75; -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--brand); text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1120px; margin:0 auto; padding:0 20px}
+  /* ---------- Hero ---------- */
+  .hero{
+    background:
+      radial-gradient(1200px 400px at 85% -20%, rgba(14,165,233,.45), transparent 60%),
+      radial-gradient(800px 300px at 10% 110%, rgba(79,70,229,.4), transparent 60%),
+      linear-gradient(135deg,#0b1e4a 0%,#12346b 55%,#0e4a7b 100%);
+    color:#fff; padding:44px 0 40px;
+  }
+  .hero .tag{display:inline-block; padding:5px 12px; border-radius:999px; background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.25); font-size:13px; letter-spacing:.02em}
+  .hero h1{margin:14px 0 10px; font-size:34px; line-height:1.3; letter-spacing:-.01em}
+  .hero p.lead{margin:0; max-width:780px; color:#dbeafe; font-size:16.5px}
+  .hero-actions{display:flex; flex-wrap:wrap; gap:12px; margin-top:22px}
+  .btn{display:inline-flex; align-items:center; gap:8px; padding:11px 20px; border-radius:12px; font-weight:700; font-size:15px; text-decoration:none !important}
+  .btn.primary{background:#fff; color:#0b3b8c}
+  .btn.ghost{background:rgba(255,255,255,.12); color:#fff; border:1px solid rgba(255,255,255,.35)}
+  .hero-meta{display:flex; flex-wrap:wrap; gap:8px 18px; margin-top:20px; color:#bfdbfe; font-size:13.5px}
+  /* ---------- Layout ---------- */
+  .layout{display:grid; grid-template-columns:230px minmax(0,1fr); gap:28px; align-items:start; padding:28px 0 50px}
+  .toc{
+    position:sticky; top:18px; background:var(--card); border:1px solid var(--line);
+    border-radius:var(--radius); padding:14px 12px; box-shadow:var(--shadow);
+  }
+  .toc b{display:block; font-size:13px; color:var(--muted); font-weight:600; padding:4px 10px 8px}
+  .toc a{display:block; padding:7px 10px; border-radius:9px; color:var(--sub); font-size:14px}
+  .toc a:hover{background:#eff6ff; color:#1d4ed8; text-decoration:none}
+  main{min-width:0}
+  section{margin-bottom:26px}
+  .sec-head{display:flex; align-items:center; gap:10px; margin:0 0 12px}
+  .sec-head .no{
+    width:34px; height:34px; border-radius:10px; display:grid; place-items:center;
+    font-weight:800; font-size:15px; color:#fff; flex:none;
+    background:linear-gradient(135deg,var(--brand),var(--brand2));
+  }
+  .sec-head h2{margin:0; font-size:22px; letter-spacing:-.01em}
+  .sec-head small{color:var(--muted); font-size:13px; margin-left:4px}
+  .card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:22px 22px 20px; box-shadow:var(--shadow)}
+  .card p{margin:0 0 10px; color:var(--sub)}
+  .card p:last-child{margin-bottom:0}
+  .grid2{display:grid; grid-template-columns:1fr 1fr; gap:18px}
+  .mini{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 16px 14px; box-shadow:var(--shadow)}
+  .mini h3{margin:0 0 6px; font-size:16.5px; display:flex; align-items:center; gap:8px}
+  .mini p{margin:4px 0 0; color:var(--sub); font-size:14.5px}
+  .pill{display:inline-block; padding:2px 9px; border-radius:999px; font-size:12px; font-weight:700; vertical-align:middle}
+  .pill.b{background:#eff6ff; color:#1d4ed8}
+  .pill.g{background:var(--green-bg); color:var(--green)}
+  .pill.a{background:var(--amber-bg); color:var(--amber)}
+  .pill.p{background:var(--purple-bg); color:var(--purple)}
+  /* ---------- Flow ---------- */
+  .flow{display:flex; flex-wrap:wrap; gap:10px; align-items:stretch; margin-top:6px}
+  .flow .step{
+    flex:1 1 150px; background:#f8fafc; border:1px dashed #cbd5e1; border-radius:13px;
+    padding:13px 14px; position:relative;
+  }
+  .flow .step b{display:block; font-size:15px}
+  .flow .step span{font-size:13px; color:var(--muted)}
+  .flow .step .n{font-size:12px; font-weight:800; color:#2563eb; letter-spacing:.06em}
+  /* ---------- Steps list ---------- */
+  ol.steps{margin:6px 0 0; padding-left:0; list-style:none; counter-reset:s}
+  ol.steps li{position:relative; padding:0 0 16px 42px; counter-increment:s; color:var(--sub)}
+  ol.steps li:before{
+    content:counter(s); position:absolute; left:0; top:1px; width:27px; height:27px;
+    border-radius:50%; background:#dbeafe; color:#1d4ed8; font-weight:800; font-size:13px;
+    display:grid; place-items:center;
+  }
+  ol.steps li b{color:var(--ink)}
+  ol.steps li:last-child{padding-bottom:0}
+  .kbd{display:inline-block; padding:1px 7px; border:1px solid #cbd5e1; border-bottom-width:2px; border-radius:6px; background:#fff; font-size:12px; font-family:Consolas,monospace}
+  /* ---------- Tables ---------- */
+  table{width:100%; border-collapse:collapse; font-size:14.5px; margin-top:6px}
+  th,td{padding:10px 12px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top}
+  th{background:#f8fafc; color:#334155; font-size:13.5px; white-space:nowrap}
+  tr:last-child td{border-bottom:none}
+  /* ---------- Scenario ---------- */
+  .scene{display:grid; grid-template-columns:repeat(3,1fr); gap:14px}
+  .scene .item{background:linear-gradient(180deg,#ffffff, #f8fbff); border:1px solid #dbeafe; border-radius:14px; padding:16px}
+  .scene .item b{display:block; margin-bottom:4px}
+  .scene .item span{color:var(--sub); font-size:14px}
+  /* ---------- FAQ ---------- */
+  details{background:#fff; border:1px solid var(--line); border-radius:12px; padding:13px 16px; margin-bottom:10px}
+  details summary{cursor:pointer; font-weight:700; color:var(--ink); list-style:none}
+  details summary::-webkit-details-marker{display:none}
+  details summary:before{content:"＋"; color:var(--brand); font-weight:800; margin-right:8px}
+  details[open] summary:before{content:"－"}
+  details p{margin:8px 0 0; color:var(--sub); font-size:14.5px}
+  /* ---------- Notice ---------- */
+  .tip{border-left:4px solid var(--brand); background:#eff6ff; border-radius:0 12px 12px 0; padding:12px 15px; color:#1e3a8a; font-size:14px; margin-top:12px}
+  .tip.warn{border-left-color:#f59e0b; background:#fffbeb; color:#78350f}
+  .foot{color:var(--muted); font-size:13px; text-align:center; padding:10px 0 34px}
+  @media (max-width:860px){
+    .layout{grid-template-columns:1fr}
+    .toc{position:static; display:flex; flex-wrap:wrap; gap:4px}
+    .toc b{width:100%}
+    .toc a{padding:6px 10px; background:#f8fafc}
+    .grid2,.scene{grid-template-columns:1fr}
+    .hero h1{font-size:26px}
+    .hero{padding:30px 0 28px}
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== 顶部 ===== -->
+<header class="hero">
+  <div class="wrap">
+    <span class="tag">小白也能一看就懂 · v2.0 功能全景</span>
+    <h1>知秋 · 经营分析 Agent：把表格拖进来，<br>就能问数、洗表、开驾驶舱</h1>
+    <p class="lead">不用装 Python（有免安装版）、不用联网、不用 API Key。把你手头的 Excel / CSV 拖进页面，它会自动认出表头、清理脏数据、生成画像，你用大白话问一句，它把结论、指标、图表、明细和口径一起给你。</p>
+    <div class="hero-actions">
+      <a class="btn primary" href="http://127.0.0.1:8767/" target="_blank" rel="noopener">🚀 打开经营分析（本机）</a>
+      <a class="btn ghost" href="http://127.0.0.1:8767/dash" target="_blank" rel="noopener">📊 直接看驾驶舱</a>
+      <a class="btn ghost" href="http://127.0.0.1:8767/report" target="_blank" rel="noopener">📋 看评测报告</a>
+    </div>
+    <div class="hero-meta">
+      <span>✅ 评测 35/35 全通过</span>
+      <span>✅ 支持 .xlsx / .xls / .xlsm / .csv</span>
+      <span>✅ 数据只留在本机</span>
+      <span>✅ 单机离线授权</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap layout">
+
+  <!-- ===== 目录 ===== -->
+  <nav class="toc">
+    <b>目录 · 按顺序看</b>
+    <a href="#s1">1. 它是什么 / 怎么用</a>
+    <a href="#s2">2. 两种分析模式</a>
+    <a href="#s3">3. 导入表格</a>
+    <a href="#s4">4. 大白话问答</a>
+    <a href="#s5">5. 脏表清洗</a>
+    <a href="#s6">6. 驾驶舱</a>
+    <a href="#s7">7. 数据设置 / 计算列</a>
+    <a href="#s8">8. 字段权限 / 导出</a>
+    <a href="#s9">9. 合并 / 追加表</a>
+    <a href="#s10">10. 管理表</a>
+    <a href="#s11">11. 社区版说明</a>
+    <a href="#s12">12. 两种运行方式</a>
+    <a href="#s13">13. 三个真实场景</a>
+    <a href="#s14">14. 常见问题</a>
+  </nav>
+
+  <main>
+
+    <!-- ===== 1 ===== -->
+    <section id="s1">
+      <div class="sec-head"><span class="no">1</span><h2>它是什么？30 秒看懂</h2></div>
+      <div class="card">
+        <p>把它当成一个<b>随叫随到的初级数据分析师</b>：你把表格丢给它，它帮你把表看明白、把脏数据清干净、把你想问的经营问题算出来，还能变成一张能筛选、能下钻的驾驶舱。</p>
+        <div class="flow">
+          <div class="step"><div class="n">STEP 1</div><b>📂 拖表</b><span>把 Excel / CSV 拖进页面，自动导入</span></div>
+          <div class="step"><div class="n">STEP 2</div><b>🧹 自动清洗 + 画像</b><span>去掉大标题、空行、合计行，认表头认类型</span></div>
+          <div class="step"><div class="n">STEP 3</div><b>💬 问一句</b><span>大白话提问：结论 + 指标 + 图表 + 明细 + 口径</span></div>
+          <div class="step"><div class="n">STEP 4</div><b>📊 驾 驶 舱</b><span>筛选、点图下钻、看排行、导出明细</span></div>
+        </div>
+        <div class="tip">👍 <b>第一次用，最省事的路径：</b>点上方「打开经营分析」→ 页面已经带着演示数据，直接点一个示例问题就能看到完整回答 → 再点右上角「📥 导入表格」或直接把你的表拖进去。</div>
+      </div>
+    </section>
+
+    <!-- ===== 2 ===== -->
+    <section id="s2">
+      <div class="sec-head"><span class="no">2</span><h2>两种分析模式，自动切换</h2><small>不用自己选模式，看你拖了什么表</small></div>
+      <div class="grid2">
+        <div class="mini">
+          <h3>🏢 标准经营分析模式 <span class="pill b">默认</span></h3>
+          <p>用三张标准表：<b>订单明细、月度费用、月度目标</b>。适合看毛利率、净利率、同比/环比、目标达成、利润归因（比如“为什么 12 月毛利率比 11 月下降？”）。</p>
+        </div>
+        <div class="mini">
+          <h3>📄 任意表格模式 <span class="pill g">拖表即用</span></h3>
+          <p>拖入任意 1 张、2 张或多张表，每张表都会单独出<b>画像</b>（行列数、字段类型、缺失情况、数值分布），点标签切换，用大白话问这张表里的任何数据问题。</p>
+        </div>
+      </div>
+      <div class="card" style="margin-top:14px">
+        <p><b>两种模式怎么切换？</b></p>
+        <ol class="steps">
+          <li>拖入标准三张表之一（文件名不用改，含“订单/费用/目标”或“order/expense/budget”就能认）→ 三张齐了自动回到<b>标准经营分析模式</b>；缺哪张页面会提示“还缺 XX 表”。</li>
+          <li>拖入其他任意表格 → 自动进入<b>任意表格模式</b>（单表或多表），只分析你拖入的表，不套用三表口径。</li>
+          <li>页面顶部横幅会一直告诉你当前在哪种模式、有几张表。</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===== 3 ===== -->
+    <section id="s3">
+      <div class="sec-head"><span class="no">3</span><h2>📥 导入表格：拖一下就行</h2></div>
+      <div class="card">
+        <ol class="steps">
+          <li><b>点右上角「📥 导入表格」</b>，或者直接把文件<b>拖到页面任意位置</b>。一次可以拖多个文件。</li>
+          <li>支持格式：<b>.xlsx、.xls（老版 Excel，多 sheet 会拆开）、.xlsm、.csv</b>。文件名随便起，表头写中文也认。</li>
+          <li>上传后会显示每张表的识别结果；如果一次拖了多张，每张都会出画像，顶部用<b>表名标签</b>切换当前分析哪张。</li>
+          <li>原始文件会自动归档到 <code>我的表格\archive_时间\</code>，重复导入不覆盖历史，也方便找回。</li>
+        </ol>
+        <div class="tip warn">⚠️ 拖入的表格就是“当前分析的表”，不会上传到云端。你的数据只保存在本机 <code>data\single\</code> 目录里。</div>
+      </div>
+    </section>
+
+    <!-- ===== 4 ===== -->
+    <section id="s4">
+      <div class="sec-head"><span class="no">4</span><h2>💬 大白话问答：问一句，出全套</h2><small>不用写公式、不用学 SQL</small></div>
+      <div class="card">
+        <p>在左侧输入框直接打大白话，比如：</p>
+        <table>
+          <tr><th>你想知道什么</th><th>可以这样问</th></tr>
+          <tr><td>总数 / 合计</td><td>“销售额总共多少？”、“各区域销售额合计”</td></tr>
+          <tr><td>拆分 / 对比</td><td>“按产品类别看销售额”、“按区域拆分费用”</td></tr>
+          <tr><td>排名</td><td>“销售额 Top 5 的客户是谁？”</td></tr>
+          <tr><td>趋势 / 环比</td><td>“按月看销售额趋势”、“这个月销售额环比上个月变化多少？”</td></tr>
+          <tr><td>原因 / 归因</td><td>“为什么 12 月毛利率比 11 月下降？”</td></tr>
+        </table>
+        <p style="margin-top:12px"><b>每条回答都固定给 6 样东西：</b></p>
+        <div class="grid2" style="margin-top:6px">
+          <div class="mini"><h3>① 一句话结论</h3><p>先告诉你结果，不绕弯。</p></div>
+          <div class="mini"><h3>② 关键指标</h3><p>核心数字卡片，一眼看到量级和变化。</p></div>
+          <div class="mini"><h3>③ 自动配图</h3><p>按问题类型选柱状 / 折线 / 环形 / 明细表。</p></div>
+          <div class="mini"><h3>④ 口径与说明</h3><p>用了哪些列、怎么算的，写得清清楚楚，方便核对。</p></div>
+          <div class="mini"><h3>⑤ 明细表</h3><p>每个数字背后的明细行都能对得上。</p></div>
+          <div class="mini"><h3>⑥ 可追问问题 + 反馈</h3><p>给下一句追问建议；答得对不对可以点反馈。</p></div>
+        </div>
+        <div class="tip">💡 页面左侧还有<b>示例问题</b>，点一下就能直接问；支持 <span class="kbd">Ctrl</span> + <span class="kbd">Enter</span> 快速发送。</div>
+      </div>
+    </section>
+
+    <!-- ===== 5 ===== -->
+    <section id="s5">
+      <div class="sec-head"><span class="no">5</span><h2>🧹 清洗数据：脏表格不用先手工整理</h2></div>
+      <div class="card">
+        <p>老板给的表格经常“不干净”，它会在拖入时<b>自动清洗</b>，并在顶部「🧹 清洗数据」里给你看清洗了哪些东西：</p>
+        <table>
+          <tr><th>脏数据情况</th><th>它自动怎么处理</th></tr>
+          <tr><td>表格最上面的大标题</td><td>自动跳过，识别真正的表头行</td></tr>
+          <tr><td>表头里的空行 / 断行</td><td>自动跳过空行</td></tr>
+          <tr><td>两级合并表头（如“销售额→金额/毛利”）</td><td>自动合并成“销售额_金额、销售额_毛利”</td></tr>
+          <tr><td>“合计 / 小计 / 总计”行</td><td>自动剔除，避免算重</td></tr>
+          <tr><td>底部备注 / 说明文字</td><td>自动剔除注释行</td></tr>
+          <tr><td>重复出现的表头行</td><td>自动剔除</td></tr>
+        </table>
+        <ol class="steps" style="margin-top:14px">
+          <li>拖入表格后，点右上角「🧹 清洗数据」→ 看到清洗前后的行数对比和每一类动作明细（例如“21 行 → 12 行，清理了 6 类问题”）。</li>
+          <li>确认无误，点<b>「确认应用清洗」</b>：重新执行清洗并保存一份清洗后的 CSV 快照。</li>
+          <li>需要留档可以点<b>导出清洗后 CSV</b>下载。</li>
+          <li>说明：拖入时清洗<b>已经自动生效</b>，画像和问答用的就是清洗后的数据；这个弹窗只是让你“看得见、可确认、可导出”。</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===== 6 ===== -->
+    <section id="s6">
+      <div class="sec-head"><span class="no">6</span><h2>📊 驾驶舱：能筛选、能下钻的经营看板</h2><small>入口：右上角「📊 驾驶舱」</small></div>
+      <div class="card">
+        <ol class="steps">
+          <li><b>选表：</b>顶栏有多个标签时点一下切换，每张表各有自己的筛选、指标和图表。</li>
+          <li><b>筛选：</b>上方选月份（止时间）；点维度下拉勾选取值（可多选、可搜索）；右上角实时显示“命中 X / Y 行”。</li>
+          <li><b>KPI 指标卡：</b>自动识别主指标（如销售额/金额），显示合计、最新月环比（▲/▼ 百分比）。</li>
+          <li><b>图表联动：</b>趋势图、构成占比环图、排行榜、明细表，全部跟着筛选条件一起变。</li>
+          <li><b>点一下下钻：</b>点柱子、点环图扇区、点排行榜任意一行 → 只看这一项；顶部面包屑点 × 逐级回退。</li>
+          <li><b>明细表：</b>可以搜索当前筛选结果里的任意关键词。</li>
+          <li><b>🔐 字段权限：</b>按列设置 可见 / 脱敏 / 隐藏，保存在本机、立即生效。</li>
+          <li><b>⚙ 数据设置：</b>改主指标、时间列、列类型，还能加计算列。</li>
+          <li><b>⬇ 导出 CSV：</b>把“当前筛选后的明细”一键导出。</li>
+          <li><b>💬 问一句：</b>右下角悬浮按钮，直接用大白话问整张表（合计、拆分、TopN、趋势）。</li>
+          <li><b>手机也能看：</b>PC + 手机自适应，发给老板在手机浏览器打开也能看；筛选/下钻状态会写进链接，复制链接就能分享当前视图。</li>
+        </ol>
+        <div class="tip">第一次进驾驶舱会自动弹一份「怎么用这个驾驶舱」的 7 步说明；点右上角问号随时能再看。</div>
+      </div>
+    </section>
+
+    <!-- ===== 7 ===== -->
+    <section id="s7">
+      <div class="sec-head"><span class="no">7</span><h2>⚙ 数据设置 & 计算列：算出口径自己的指标</h2></div>
+      <div class="card">
+        <p>如果自动识别把主指标/时间列/列类型认错了，或者你想自己组合一个指标（比如净毛利），在<b>驾驶舱右上角「⚙ 数据设置」</b>里改：</p>
+        <ol class="steps">
+          <li><b>主指标：</b>指定看板里最核心的那个金额/数量列。</li>
+          <li><b>时间列：</b>指定月份/日期列；有它才能画趋势、算环比。</li>
+          <li><b>列类型：</b>把被认成文本的数字列改回数值，或指定哪列是维度/度量。</li>
+          <li><b>计算列：</b>用已有数值列做加减乘除，支持 + - * / 和括号。例：已有“销售额_金额、成本_材料、成本_人工”，新建计算列 <b>净毛利</b>，公式写 <code>销售额_金额 - 成本_材料 - 成本_人工</code>。</li>
+          <li>所有设置<b>按表记住</b>，下次打开还在；列名要和表里完全一致（带下划线的也要写全）。</li>
+        </ol>
+        <div class="tip">🔎 设置完回到驾驶舱，主指标卡、趋势、环比、排行都会立刻按新口径重算，你也能在「💬 问一句」里直接问“按客户看净毛利”。</div>
+      </div>
+    </section>
+
+    <!-- ===== 8 ===== -->
+    <section id="s8">
+      <div class="sec-head"><span class="no">8</span><h2>🔐 字段权限与导出：敏感列能遮住</h2></div>
+      <div class="card">
+        <p>有些表里有成本、进价、客户电话、身份证号，不方便给店里其他人或发出去。在驾驶舱的<b>「🔐 字段权限」</b>里可以按列控制：</p>
+        <table>
+          <tr><th>设置</th><th>效果</th></tr>
+          <tr><td><span class="pill g">可见</span></td><td>正常显示原始数据</td></tr>
+          <tr><td><span class="pill a">脱敏</span></td><td>可见但打码/遮盖关键部分，比如手机号中间隐藏</td></tr>
+          <tr><td><span class="pill p">隐藏</span></td><td>在驾驶舱明细和导出里不出现这列</td></tr>
+        </table>
+        <p style="margin-top:12px">权限设置保存在本机，改完立即生效；「⬇ 导出 CSV」导出的明细会遵守你设的字段权限和当前筛选条件。</p>
+        <div class="tip warn">说明：这是<b>字段级</b>的可见性控制，适合单机/小团队把表给别人看时遮敏感列；当前版本不是多账号登录系统（没有账号分权/RBAC）。</div>
+      </div>
+    </section>
+
+    <!-- ===== 9 ===== -->
+    <section id="s9">
+      <div class="sec-head"><span class="no">9</span><h2>🔗 合并 / 追加表：把两张表拼成一张</h2><small>入口：顶部横幅「🔗 合并/追加表」</small></div>
+      <div class="card">
+        <p>比如你有一张订单表、一张费用表，想算每个客户的净利，就得先把它们按客户拼起来。支持两种拼法：</p>
+        <div class="grid2">
+          <div class="mini">
+            <h3>横向合并（按关联列并入）<span class="pill b">最常用</span></h3>
+            <p>选主表、副表 → 选各自的关联列（两边列名可以不同，如主表“客户”对副表“客户名称”）→ 勾选要带入的副表列 → 生成新表。</p>
+            <p style="margin-top:6px">规则：主表行数不变；副表同一个键有多行时，<b>数值列求和、文本取第一个非空值</b>，不会让行数爆炸；没匹配上的留空；重名列自动加副表前缀。生成后会告诉你“主表 N 行，关联命中 M 行（xx%）”。</p>
+          </div>
+          <div class="mini">
+            <h3>纵向追加（上下拼接）<span class="pill g">月度表常用</span></h3>
+            <p>勾选 ≥2 张同结构的表（如 1 月、2 月、3 月分表）→ 生成一张全年表。</p>
+            <p style="margin-top:6px">规则：列名取并集，缺列补空，行数相加（不去重）。适合把每月导出的明细拼成一张总表再看趋势。</p>
+          </div>
+        </div>
+        <ol class="steps" style="margin-top:14px">
+          <li>先把要合并的表（如订单、费用）都拖进页面，让它们出现在表列表里。</li>
+          <li>点「🔗 合并/追加表」→ 选「横向合并」页签 → 选主表；程序会自动帮你挑一张有共同列名的副表，也可手动改。</li>
+          <li>选好关联列、勾选要带入的列，新表名可留空自动起，点「开始合并」。</li>
+          <li>提示生成成功后，新表会出现在标签里；可以继续问“按客户看净毛利”，或去驾驶舱加计算列。</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===== 10 ===== -->
+    <section id="s10">
+      <div class="sec-head"><span class="no">10</span><h2>🗂 管理表：重命名 / 删除已导入的表</h2></div>
+      <div class="card">
+        <p>点顶部横幅「🗂 管理表」，可以看到当前所有已导入的表（行数、列数），做两件事：</p>
+        <ol class="steps">
+          <li><b>✏ 重命名：</b>只改显示名，画像、问答、驾驶舱里的表名同步更新；重名会被拒绝。</li>
+          <li><b>🗑 删除：</b>只是从当前分析列表里移除，<b>不会删你的原始文件</b>（原始文件仍留在 <code>我的表格\archive_时间\</code> 归档目录）；以后想用再拖一次即可。</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===== 11 ===== -->
+    <section id="s11">
+      <div class="sec-head"><span class="no">11</span><h2>🌱 社区版说明：免费、本地、无需激活</h2></div>
+      <div class="card">
+        <ol class="steps">
+          <li><b>免费使用：</b>本项目是开源社区版，不需要激活码、不联网、不限制提问次数。</li>
+          <li><b>数据在本机：</b>程序只在本机运行，上传的表保存在 <code>data\single\</code>，原始文件归档在 <code>我的表格\archive_时间\</code>。</li>
+          <li><b>自行部署：</b>可以双击 <code>启动经营分析.bat</code>，也可以运行 <code>python app.py</code>；需要 Python 3.9+，读取 .xlsx/.xls 另需 openpyxl、xlrd。</li>
+          <li><b>许可证：</b>代码按 Apache License 2.0 开源；二次开发、分发请保留许可证与版权声明，“知秋”名称与 Logo 不随代码授权。</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===== 12 ===== -->
+    <section id="s12">
+      <div class="sec-head"><span class="no">12</span><h2>两种运行方式</h2></div>
+      <div class="grid2">
+        <div class="mini">
+          <h3>📦 免安装 exe 版 <span class="pill g">发布包</span></h3>
+          <p>下载发布包后双击 <b>经营分析Agent.exe</b>，<b>不用装 Python</b>，黑色窗口别关，浏览器自动打开。首次运行会在 exe 旁自动生成 <code>data\</code>、<code>我的表格\</code>、<code>logs\</code>。约 30MB 单文件，已内置读 xlsx/xls 所需组件。</p>
+        </div>
+        <div class="mini">
+          <h3>🧰 源码运行 <span class="pill b">给会 Python 的人</span></h3>
+          <p>解压后双击 <b>启动经营分析.bat</b>（需本机 Python 3.10+；读 .xlsx/.xls 需 openpyxl、xlrd）。方便二次修改、集成到自己的系统里。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 13 ===== -->
+    <section id="s13">
+      <div class="sec-head"><span class="no">13</span><h2>三个真实场景：老板可以这样用</h2></div>
+      <div class="scene">
+        <div class="item"><b>① 看哪个客户最赚钱</b><span>拖入订单表 + 费用表 → 🔗 合并（按客户并入费用）→ ⚙ 新建计算列“净毛利 = 金额 - 费用” → 驾驶舱看客户排行与下钻。</span></div>
+        <div class="item"><b>② 查这个月利润为啥降</b><span>打开标准经营分析 → 直接问“为什么 12 月毛利率比 11 月下降？”→ 看结论、关键指标、归因图和明细口径。</span></div>
+        <div class="item"><b>③ 把三个月分表拼成年表</b><span>拖入 1/2/3 月三张同结构表 → 🔗 纵向追加 → 驾驶舱按月份看趋势、环比、找出异常月。</span></div>
+      </div>
+      <div class="card" style="margin-top:14px">
+        <p><b>一页工作流总结：</b>拖表 →（自动清洗 + 画像）→ 清洗弹窗确认 → 合并/追加（需要时）→ 大白话问一句 → 驾驶舱筛选下钻 → 数据设置/计算列定口径 → 字段权限遮敏感列 → 导出 CSV / 复制链接汇报。</p>
+      </div>
+    </section>
+
+    <!-- ===== 14 ===== -->
+    <section id="s14">
+      <div class="sec-head"><span class="no">14</span><h2>常见问题（小白版）</h2></div>
+      <details open>
+        <summary>打开页面后怎么开始？</summary>
+        <p>页面默认带一套演示数据，直接在左边点示例问题或输入问题就能看效果；想试自己的表，点右上角「📥 导入表格」，或者把文件拖到页面上任意位置。</p>
+      </details>
+      <details>
+        <summary>我的表格支持哪些格式？文件名有要求吗？</summary>
+        <p>支持 .xlsx、.xls（老版 Excel，多 sheet 会拆成多张表）、.xlsm、.csv。文件名没有要求；做标准三表经营分析时，文件名里带“订单/费用/目标”或“order/expense/budget”会被优先识别。</p>
+      </details>
+      <details>
+        <summary>表格识别错了（主指标/时间列认错）怎么办？</summary>
+        <p>进驾驶舱 → 右上角「⚙ 数据设置」，手动改主指标、时间列、列类型，还可以加计算列；设置按表保存，下次打开还在。</p>
+      </details>
+      <details>
+        <summary>数据会不会被传到网上？</summary>
+        <p>不会。程序完全在你本机运行，不需要 API Key、不联网；上传的表存在 <code>data\single\</code>，原始文件归档在 <code>我的表格\archive_时间\</code>，都在你自己电脑上。</p>
+      </details>
+      <details>
+        <summary>黑色窗口能关吗？关了怎么办？</summary>
+        <p>黑色窗口是程序本体，关掉服务就停了。重新双击 exe 或「启动经营分析.bat」即可；如果提示端口被占用，关掉旧窗口，或命令行设置 <code>set PORT=8768</code> 后重启。</p>
+      </details>
+      <details>
+        <summary>换电脑了怎么办？</summary>
+        <p>社区版不需要激活。把项目文件夹或你的表格拷到新电脑，重新启动程序并导入表格即可。</p>
+      </details>
+      <details>
+        <summary>能不能直接连我的 ERP / 财务软件 / 网店后台？</summary>
+        <p>当前版本不自动连外部系统，需要你从 ERP/后台导出 Excel 或 CSV，再拖进页面；这是为了保持“本地离线、不用配接口、开箱即用”。</p>
+      </details>
+      <details>
+        <summary>为什么问的问题它说“超出数据范围”？</summary>
+        <p>它只回答你表里有的数据，不会编造；换一种问法，或检查列名/时间列是否正确（可在「⚙ 数据设置」里调整）。</p>
+      </details>
+    </section>
+
+  </main>
+</div>
+
+<div class="foot">知秋 · 经营分析 Agent 社区版 · 小白功能全景指南 · 页面里的按钮可直接打开本机 127.0.0.1:8767 服务</div>
+</body>
+</html>

@@ -1,0 +1,1567 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>知秋 · 经营分析 Agent</title>
+<style>
+  :root{
+    --bg:#f3f6fb; --card:#ffffff; --ink:#0b1220; --ink2:#334155; --muted:#64748b; --soft:#94a3b8;
+    --line:#e6ecf4; --line2:#eef2f8;
+    --blue:#2563eb; --indigo:#4f46e5; --sky:#0ea5e9;
+    --green:#059669; --green-bg:#ecfdf5; --red:#e11d48; --red-bg:#fff1f2; --amber:#d97706; --amber-bg:#fffbeb;
+    --radius:18px; --shadow:0 1px 2px rgba(15,23,42,.03),0 10px 30px rgba(15,23,42,.05);
+    --shadow-hover:0 2px 4px rgba(15,23,42,.04),0 18px 44px rgba(37,99,235,.12);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:
+      radial-gradient(1200px 480px at 88% -180px, rgba(79,70,229,.08), transparent 60%),
+      radial-gradient(900px 420px at -10% 160px, rgba(14,165,233,.06), transparent 60%),
+      var(--bg);
+    color:var(--ink);
+    font-family:"PingFang SC","Microsoft YaHei","Segoe UI",system-ui,-apple-system,sans-serif;
+    font-size:14px; line-height:1.6; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1320px;margin:0 auto;padding:0 24px 44px}
+  .main > section{min-width:0}
+  .ov-charts .cbox{min-width:0}
+
+  /* ---------- 顶栏 ---------- */
+  .topbar{position:sticky;top:0;z-index:30;
+    background:rgba(255,255,255,.86);backdrop-filter:blur(16px) saturate(160%);-webkit-backdrop-filter:blur(16px) saturate(160%);
+    border-bottom:1px solid rgba(226,232,240,.85)}
+  .topbar-in{max-width:1320px;margin:0 auto;padding:11px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .brand{display:flex;align-items:center;gap:12px;min-width:0;flex:0 0 auto;max-width:270px}
+  .logo{width:40px;height:40px;border-radius:12px;flex:none;display:grid;place-items:center;
+    background:linear-gradient(135deg,#2563eb 0%,#4f46e5 58%,#7c3aed 100%);
+    box-shadow:0 8px 18px rgba(79,70,229,.28)}
+  .logo svg{width:21px;height:21px}
+  .brand > div:last-child{min-width:0}
+  .brand h1{margin:0;font-size:16.5px;font-weight:800;letter-spacing:.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:210px}
+  .brand .sub{margin:1px 0 0;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:210px}
+  .top-right{display:flex;align-items:center;gap:6px;flex:none;flex-wrap:wrap;justify-content:flex-end}
+  .tb-btn{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 11px;border-radius:11px;font-size:12.5px;font-weight:600;font-family:inherit;
+    cursor:pointer;text-decoration:none;white-space:nowrap;border:1px solid var(--line);background:#fff;color:var(--ink2);transition:all .16s}
+  .tb-btn:hover{border-color:#bfdbfe;color:var(--blue);box-shadow:0 6px 18px rgba(37,99,235,.08)}
+  .tb-btn.primary{border:0;color:#fff;background:linear-gradient(135deg,#2563eb,#4f46e5);box-shadow:0 8px 20px rgba(37,99,235,.28)}
+  .tb-btn.primary:hover{color:#fff;filter:brightness(1.05);transform:translateY(-1px)}
+  .tb-btn.text{border-color:transparent;background:transparent;color:var(--muted);padding:0 8px}
+  .tb-btn.text:hover{color:var(--blue);background:#eff6ff;box-shadow:none}
+  .pill-link{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 11px;border-radius:999px;font-size:12px;font-weight:600;
+    border:1px solid var(--line);background:#fff;color:var(--ink2);cursor:pointer;font-family:inherit;white-space:nowrap;transition:.16s}
+  .pill-link:hover{border-color:#bfdbfe;color:var(--blue)}
+  .pill-link.lic-on{color:#047857;border-color:#a7f3d0;background:#ecfdf5}
+  .pill-link.lic-trial{color:#b45309;border-color:#fde68a;background:#fffbeb}
+  .today{font-size:11.5px;color:var(--muted);background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 10px;white-space:nowrap}
+
+  /* ---------- 欢迎 / 上新手指引条 ---------- */
+  .welcome{position:relative;overflow:hidden;margin:22px 0 18px;padding:20px 24px;border-radius:20px;
+    border:1px solid #dbe7fb;background:linear-gradient(120deg,#eff6ff 0%,#f6f7ff 48%,#f0f9ff 100%);
+    display:flex;align-items:center;justify-content:space-between;gap:20px;box-shadow:0 10px 30px rgba(37,99,235,.06)}
+  .welcome::after{content:"";position:absolute;right:-50px;top:-70px;width:240px;height:240px;border-radius:50%;
+    background:radial-gradient(circle,rgba(79,70,229,.14),transparent 65%);pointer-events:none}
+  .w-left{min-width:0;position:relative;z-index:1}
+  .wel-tag{display:inline-block;font-size:11.5px;font-weight:800;color:#1d4ed8;background:#dbeafe;border-radius:999px;padding:3px 10px;letter-spacing:.4px}
+  .welcome h2{margin:8px 0 4px;font-size:20px;line-height:1.4;font-weight:800;letter-spacing:-.01em}
+  .welcome p{margin:0;color:var(--sub);font-size:13.5px;line-height:1.7}
+  .w-actions{display:flex;gap:8px;flex:none;flex-wrap:wrap;position:relative;z-index:1}
+  .btn-sm{display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 16px;border-radius:11px;font:inherit;font-weight:700;font-size:13.5px;cursor:pointer;text-decoration:none;border:0;transition:.16s}
+  .btn-blue{background:linear-gradient(135deg,#2563eb,#4f46e5);color:#fff;box-shadow:0 8px 18px rgba(37,99,235,.24)}
+  .btn-blue:hover{filter:brightness(1.05);transform:translateY(-1px)}
+  .btn-white{background:#fff;border:1px solid #cbd5e1;color:var(--ink2)}
+  .btn-white:hover{border-color:#93c5fd;color:var(--blue)}
+
+  /* ---------- 卡片通用 ---------- */
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+  .sec-title{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:13px}
+  .sec-title h2{margin:0;font-size:15.5px;font-weight:800;letter-spacing:.2px;display:flex;align-items:center;gap:8px}
+  .sec-title h2::before{content:"";width:4px;height:16px;border-radius:3px;background:linear-gradient(180deg,#2563eb,#7c3aed)}
+  .sec-title small{color:var(--muted);font-size:12px}
+
+  /* ---------- 经营概览 ---------- */
+  .ov{padding:20px 22px 18px;margin-bottom:18px}
+  .kpi-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+  .kpi{position:relative;border:1px solid var(--line);border-radius:14px;padding:13px 14px 11px;background:linear-gradient(180deg,#fff 0%,#f9fbff 100%);
+    transition:.2s;overflow:hidden}
+  .kpi:hover{transform:translateY(-2px);box-shadow:var(--shadow-hover);border-color:#dbe4f3}
+  .kpi::after{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(180deg,#2563eb,#7c3aed);opacity:.8}
+  .kpi .l{font-size:12px;color:var(--muted);display:flex;justify-content:space-between;align-items:center}
+  .kpi .l i{font-style:normal;font-size:11px;color:var(--soft)}
+  .kpi .v{font-size:23px;font-weight:800;letter-spacing:.2px;margin:5px 0 4px;font-variant-numeric:tabular-nums;line-height:1.2}
+  .kpi .row{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .delta{display:inline-flex;align-items:center;gap:3px;border-radius:999px;padding:1px 8px;font-size:11.5px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .delta.up{color:var(--green);background:var(--green-bg)}
+  .delta.down{color:var(--red);background:var(--red-bg)}
+  .delta.flat{color:var(--muted);background:#f1f5f9}
+  .kpi .base{font-size:11.5px;color:var(--soft);font-variant-numeric:tabular-nums}
+  .ov-charts{display:grid;grid-template-columns:1.18fr 1fr;gap:14px;margin-top:14px}
+  .cbox{border:1px solid var(--line);border-radius:14px;padding:10px 12px 4px;background:#fff}
+  .cbox .ct{font-size:12.5px;color:var(--ink2);font-weight:700;padding:2px 4px 0;display:flex;align-items:center;gap:6px}
+  .cbox .ct::before{content:"";width:6px;height:6px;border-radius:50%;background:#93c5fd}
+
+  /* ---------- 主体布局 ---------- */
+  .main{display:grid;grid-template-columns:380px minmax(0,1fr);gap:18px;align-items:start}
+  /* 左侧提问 */
+  .ask{padding:18px 18px 16px;position:sticky;top:82px}
+  .qwrap{position:relative}
+  textarea{width:100%;min-height:92px;max-height:200px;resize:vertical;border:1px solid #d5deec;border-radius:13px;padding:12px 13px 11px;
+    font:inherit;color:var(--ink);outline:none;background:#fbfcff;line-height:1.6;transition:.15s;display:block}
+  textarea::placeholder{color:var(--soft)}
+  textarea:focus{border-color:#93c5fd;background:#fff;box-shadow:0 0 0 4px rgba(37,99,235,.10)}
+  .qactions{display:flex;gap:8px;margin-top:10px}
+  button.primary{flex:1;height:44px;border:0;border-radius:12px;color:#fff;font:inherit;font-weight:700;font-size:14px;letter-spacing:.4px;cursor:pointer;
+    background:linear-gradient(135deg,#2563eb 0%,#4f46e5 100%);box-shadow:0 8px 20px rgba(37,99,235,.26);transition:.18s}
+  button.primary:hover{filter:brightness(1.06);transform:translateY(-1px)}
+  button.primary:active{transform:translateY(0)}
+  button.primary:disabled{opacity:.65;cursor:default;transform:none;box-shadow:none}
+  button.ghost{height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--ink2);font:inherit;cursor:pointer;transition:.15s}
+  button.ghost:hover{border-color:#bfdbfe;color:var(--blue)}
+  .qtip{font-size:11.5px;color:var(--soft);margin-top:8px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+  .kbd{font-family:Consolas,ui-monospace,monospace;font-size:11px;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:0 4px}
+  .chips{display:flex;flex-wrap:wrap;gap:7px}
+  .chip{border:1px solid #dbe3ef;background:#fff;color:#1e293b;border-radius:999px;padding:6px 12px;font-size:12.5px;cursor:pointer;transition:.15s;line-height:1.45;font-family:inherit}
+  .chip:hover{border-color:#93c5fd;color:var(--blue);background:#eff6ff;transform:translateY(-1px)}
+  .chip.guard{border-style:dashed;border-color:#fbbf24;background:#fffdf5;color:#92400e}
+  .chip.guard:hover{border-color:#f59e0b;color:#78350f;background:#fef3c7}
+  .group-label{font-size:11.5px;color:var(--soft);margin:15px 0 8px;letter-spacing:.4px;font-weight:700}
+  .howto{margin-top:14px;padding:12px 13px;border:1px solid var(--line);border-radius:12px;background:#f8fafc;font-size:12px;color:var(--muted);line-height:1.7}
+  .howto b{color:var(--ink2)}
+  .howto .row{display:flex;gap:6px;margin:3px 0}
+  .howto .k{flex:none;color:var(--ink2);font-weight:700;min-width:38px}
+
+  /* ---------- 右侧回答 ---------- */
+  .ans{padding:20px 22px 16px;min-height:560px;position:relative}
+  .empty{color:var(--muted);text-align:center;padding:64px 12px 54px}
+  .empty .ico{width:72px;height:72px;margin:0 auto 16px;border-radius:22px;display:grid;place-items:center;
+    background:linear-gradient(135deg,#eff6ff,#eef2ff);border:1px solid #dbeafe;box-shadow:0 12px 26px rgba(37,99,235,.08)}
+  .empty .ico svg{width:32px;height:32px}
+  .empty .t{font-size:17px;font-weight:800;color:var(--ink);margin-bottom:6px}
+  .empty .s{font-size:13px;color:var(--muted);line-height:1.8}
+  .empty .steps{display:flex;justify-content:center;gap:8px;margin-top:18px;flex-wrap:wrap}
+  .empty .steps span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:12px;color:var(--ink2);box-shadow:0 2px 8px rgba(15,23,42,.03)}
+
+  .ans-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:9px}
+  .tbadge{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;border-radius:8px;padding:4px 11px;letter-spacing:.2px}
+  .t-aggregate{background:#eff6ff;color:#1d4ed8}
+  .t-breakdown{background:#ecfeff;color:#0e7490}
+  .t-rank{background:#f5f3ff;color:#6d28d9}
+  .t-compare{background:#fff7ed;color:#c2410c}
+  .t-diagnose{background:#fdf2f8;color:#be185d}
+  .t-clarify,.t-unsupported{background:#fffbeb;color:#b45309}
+  .t-guardrail{background:#fffbeb;color:#b45309}
+  .t-help,.t-error{background:#f1f5f9;color:#475569}
+  .ans-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .minibtn{border:1px solid var(--line);background:#fff;color:var(--ink2);border-radius:9px;padding:5px 11px;font-size:12px;font-family:inherit;cursor:pointer;transition:.15s;display:inline-flex;align-items:center;gap:4px;text-decoration:none}
+  .minibtn:hover{border-color:#bfdbfe;color:var(--blue);background:#eff6ff}
+  .conf{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--muted)}
+  .badge{border-radius:999px;padding:1px 9px;font-weight:700;font-size:11.5px}
+  .badge.high{background:#dcfce7;color:#15803d}
+  .badge.mid{background:#fef3c7;color:#b45309}
+  .badge.low{background:#fee2e2;color:#b91c1c}
+  .u-chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+  .u{border-radius:8px;background:#f4f7fb;border:1px solid #e7edf6;color:var(--muted);font-size:12px;padding:3px 9px}
+  .u b{color:var(--ink);font-weight:700}
+  .headline{font-size:20px;font-weight:800;line-height:1.55;margin:4px 0 8px;letter-spacing:.1px}
+  .headline.soft{font-size:17px;font-weight:700;color:var(--ink2)}
+  .akpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:12px 0 4px}
+  .akpi .k{position:relative;border:1px solid var(--line);border-radius:13px;padding:11px 13px 10px;background:linear-gradient(180deg,#fff,#f8fbff);overflow:hidden;box-shadow:0 2px 10px rgba(15,23,42,.03)}
+  .akpi .k::before{content:"";position:absolute;left:0;top:0;right:0;height:2px;background:linear-gradient(90deg,#2563eb,#7c3aed)}
+  .akpi .k .l{font-size:12px;color:var(--muted)}
+  .akpi .k .v{font-size:19px;font-weight:800;font-variant-numeric:tabular-nums;margin:2px 0;line-height:1.35}
+  .akpi .k .s{font-size:11.5px;color:var(--soft);font-variant-numeric:tabular-nums}
+  .chartbox{margin-top:14px;border:1px solid var(--line);border-radius:14px;padding:8px 8px 4px;background:#fff}
+  .chartbox .ct{font-size:12.5px;color:var(--ink2);font-weight:700;padding:4px 8px 0}
+  .tblwrap{margin-top:14px;border:1px solid var(--line);border-radius:14px;overflow:auto;background:#fff}
+  table.tbl{width:100%;border-collapse:collapse;font-size:13px;min-width:420px}
+  table.tbl th{background:#f8fafc;color:#475569;font-weight:700;text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);white-space:nowrap;font-size:12.5px}
+  table.tbl td{padding:8px 12px;border-bottom:1px solid #f1f4f9;font-variant-numeric:tabular-nums}
+  table.tbl tbody tr:last-child td{border-bottom:0}
+  table.tbl tbody tr:hover td{background:#f8fbff}
+  table.tbl td:first-child{font-weight:700;color:var(--ink)}
+  ul.bul{margin:14px 0 0;padding:0;list-style:none}
+  ul.bul li{position:relative;padding:3px 0 3px 18px;margin:2px 0}
+  ul.bul li::before{content:"";position:absolute;left:2px;top:11px;width:6px;height:6px;border-radius:50%;background:linear-gradient(135deg,#2563eb,#7c3aed)}
+  .basis{margin-top:14px;font-size:12px;color:var(--muted);background:#f8fafc;border:1px solid #e8eef6;border-radius:12px;padding:10px 13px;line-height:1.7}
+  .basis b{color:var(--ink2)}
+  .fb{display:flex;align-items:center;gap:8px;margin-top:14px;font-size:12.5px;color:var(--muted);flex-wrap:wrap}
+  .fb button{border:1px solid var(--line);background:#fff;border-radius:9px;padding:5px 12px;cursor:pointer;font-size:13px;color:var(--ink2);transition:.15s;font-family:inherit}
+  .fb button:hover{border-color:#93c5fd;background:#eff6ff;color:var(--blue)}
+  .sugg{margin-top:14px;border-top:1px dashed var(--line);padding-top:12px}
+  .sugg .t{font-size:12px;color:var(--muted);margin-bottom:7px}
+  .meta{margin-top:12px;font-size:11.5px;color:#a3b0c2;display:flex;gap:12px;flex-wrap:wrap}
+  footer.pagefoot{margin-top:22px;text-align:center;font-size:12px;color:var(--soft)}
+
+  /* 载入 / 淡入 */
+  .fadeup{animation:fadeup .32s ease both}
+  @keyframes fadeup{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .skeleton{position:relative;overflow:hidden;background:#eef2f8;border-radius:10px}
+  .skeleton::after{content:"";position:absolute;inset:0;transform:translateX(-100%);
+    background:linear-gradient(90deg,transparent,rgba(255,255,255,.75),transparent);animation:sk 1.15s infinite}
+  @keyframes sk{to{transform:translateX(100%)}}
+
+  /* ---------- 单表 / 多表模式 ---------- */
+  .sg-banner{margin-top:12px;border:1px solid #dbe7fb;background:#fff;color:var(--ink2);border-radius:16px;padding:14px 16px;font-size:13px;line-height:1.7;box-shadow:var(--shadow)}
+  .sg-banner b{color:var(--ink)}
+  .sg-b-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+  .sg-mode{display:inline-flex;align-items:center;gap:5px;background:#eff6ff;color:#1d4ed8;border:1px solid #dbeafe;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700;white-space:nowrap}
+  .sg-b-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .sg-b-actions .minibtn{background:#fff;border-color:#dbe4f3;color:var(--ink2);font-weight:600}
+  .sg-b-actions .minibtn:hover{border-color:#93c5fd;color:var(--blue);background:#eff6ff}
+  .sg-b-actions .mini-primary{background:linear-gradient(135deg,#2563eb,#4f46e5) !important;border-color:transparent !important;color:#fff !important;box-shadow:0 6px 14px rgba(37,99,235,.22)}
+  .sg-ins{margin-top:12px;border:1px solid var(--line);border-radius:14px;padding:12px 15px;background:#fbfcff;font-size:12.5px;color:var(--ink2)}
+  .sg-ins b{display:block;margin-bottom:4px;color:var(--ink)}
+  .sg-ins ul{margin:0;padding-left:18px;line-height:1.85}
+  .mt-tabs{display:flex;gap:5px;flex-wrap:wrap;margin-top:14px;padding:5px;background:#edf1f8;border-radius:14px;width:fit-content;max-width:100%}
+  .mt-tab{border:1px solid transparent;background:transparent;border-radius:10px;padding:7px 13px;font:inherit;font-size:12.5px;color:var(--ink2);cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:.15s}
+  .mt-tab i{font-style:normal;font-size:11px;color:var(--soft)}
+  .mt-tab:hover{color:var(--blue)}
+  .mt-tab.on{background:#fff;border-color:#dbe4f3;color:#1d4ed8;font-weight:700;box-shadow:0 2px 8px rgba(15,23,42,.06)}
+  #mtDetail > .kpi-grid{margin-top:12px}
+  .mt-overview{margin-top:10px}
+  .mt-overview table.tbl td{font-size:12px;padding:7px 10px}
+  .mt-overview table.tbl th{font-size:12px;padding:7px 10px}
+  .sg-rel{margin-top:10px;font-size:12.5px;color:var(--ink2);display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+  .sg-rel b{color:var(--ink)}
+  .rel-chip{background:#eef6ff;border:1px solid #cfe3fb;color:#1d4ed8;border-radius:999px;padding:3px 10px}
+
+  /* ---------- 弹窗通用 ---------- */
+  .im-mask{position:fixed;inset:0;z-index:50;background:rgba(15,23,42,.42);backdrop-filter:blur(3px);display:none;align-items:center;justify-content:center;padding:18px}
+  .im-mask.on{display:flex}
+  .im-card{width:min(560px,100%);max-height:90vh;overflow:auto;background:#fff;border-radius:20px;border:1px solid rgba(226,232,240,.9);box-shadow:0 24px 70px rgba(15,23,42,.28);padding:20px 22px 18px}
+  .im-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+  .im-head h3{margin:0;font-size:17px;font-weight:800;letter-spacing:.1px}
+  .im-x{border:0;background:#f1f5f9;border-radius:10px;width:32px;height:32px;cursor:pointer;color:var(--ink2);font-size:15px;transition:.15s}
+  .im-x:hover{background:#e2e8f0;color:var(--ink)}
+  .im-tip{font-size:12.5px;color:var(--muted);margin:0 0 12px;line-height:1.7}
+  .im-tip b{color:var(--ink2)}
+  .im-drop{border:2px dashed #b9cdf3;border-radius:16px;background:linear-gradient(180deg,#f8fbff,#f3f8ff);padding:26px 14px;text-align:center;cursor:pointer;transition:.15s}
+  .im-drop:hover,.im-drop.over{border-color:var(--blue);background:#eff6ff}
+  .im-drop .big{font-size:15px;font-weight:800;color:var(--ink2);margin-bottom:3px}
+  .im-drop .sm{font-size:12px;color:var(--muted)}
+  .im-list{margin-top:12px;display:flex;flex-direction:column;gap:8px}
+  .im-item{border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:12.5px;background:#fff;line-height:1.65;word-break:break-all}
+  .im-item.ok{border-color:#a7f3d0;background:#f0fdf7}
+  .im-item.warn{border-color:#fde68a;background:#fffbeb}
+  .im-item.bad{border-color:#fecdd3;background:#fff5f6}
+  .im-item b{font-weight:700}
+  .im-item ul{margin:4px 0 0;padding-left:18px;color:var(--ink2)}
+  .im-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:14px;flex-wrap:wrap}
+  .im-actions .ghost{height:38px;padding:0 15px;border-radius:10px;font-size:13.5px}
+  .im-actions .primary{flex:none;height:38px;padding:0 16px;font-size:13.5px;border-radius:10px}
+  .im-ok-banner{border:1px solid #a7f3d0;background:#ecfdf5;color:#047857;border-radius:12px;padding:10px 13px;font-size:13px;font-weight:600;line-height:1.65}
+
+  /* ---------- 帮助弹窗 ---------- */
+  .help-hero{background:linear-gradient(120deg,#eff6ff,#f5f3ff);border:1px solid #dbe7fb;border-radius:14px;padding:13px 15px;margin-bottom:14px}
+  .help-hero b{display:block;font-size:14.5px;color:#1e3a8a;margin-bottom:3px}
+  .help-hero span{font-size:12.5px;color:#475569;line-height:1.7;display:block}
+  .help-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-bottom:16px}
+  .help-step{background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:11px 12px}
+  .help-step .n{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:7px;background:#dbeafe;color:#1d4ed8;font-size:12px;font-weight:800;margin-bottom:5px}
+  .help-step b{display:block;font-size:13px;color:var(--ink);margin-bottom:2px}
+  .help-step span{font-size:11.5px;color:var(--muted);line-height:1.6;display:block}
+  .help-sub{font-size:13px;font-weight:800;color:var(--ink);margin:2px 0 8px}
+  .help-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+  .help-item{border:1px solid var(--line);border-radius:11px;padding:9px 11px;background:#fff;display:flex;gap:8px;align-items:flex-start}
+  .help-item .hi{font-size:15px;line-height:1.5;flex:none}
+  .help-item b{display:block;font-size:12.5px;color:var(--ink);margin-bottom:1px}
+  .help-item span{font-size:11.5px;color:var(--muted);line-height:1.6;display:block}
+  .help-note{margin-top:12px;font-size:11.5px;color:var(--muted);line-height:1.75;background:#f8fafc;border-radius:10px;padding:9px 12px}
+
+  /* ---------- 响应式 ---------- */
+  @media (max-width:1320px){
+    .topbar-in{flex-wrap:wrap;row-gap:8px}
+    .top-right{flex:1 1 100%;justify-content:flex-start}
+  }
+  @media (max-width:1080px){
+    .main{grid-template-columns:minmax(0,1fr)}
+    .ask{position:static}
+    .kpi-grid{grid-template-columns:repeat(3,1fr)}
+    .ov-charts{grid-template-columns:minmax(0,1fr)}
+    .welcome{flex-direction:column;align-items:flex-start}
+    .w-actions{width:100%}
+  }
+  @media (max-width:680px){
+    .wrap{padding:0 14px 34px}
+    .topbar-in{padding:10px 14px;gap:8px;flex-wrap:wrap}
+    .brand h1{font-size:15px;max-width:200px}
+    .brand .sub{display:none}
+    .brand .logo{width:36px;height:36px;border-radius:11px}
+    .top-right{flex:1 1 100%;width:100%;gap:6px;flex-wrap:wrap;justify-content:flex-start}
+    .tb-btn{height:33px;padding:0 10px;font-size:12px;border-radius:10px;flex:0 0 auto}
+    .tb-btn.text,.today{display:none}
+    #cleanBtn span.tx,#helpBtn span.tx{display:none}
+    #cleanBtn,#helpBtn{padding:0;width:34px;justify-content:center}
+    .pill-link{height:33px;padding:0 9px;font-size:11.5px;max-width:112px;overflow:hidden;text-overflow:ellipsis;flex:0 0 auto}
+    .welcome{padding:16px 15px;margin:14px 0 14px;border-radius:16px}
+    .welcome h2{font-size:17px}
+    .welcome p{font-size:12.5px}
+    .btn-sm{height:36px;padding:0 13px;font-size:13px}
+    .kpi-grid{grid-template-columns:repeat(2,1fr);gap:9px}
+    .kpi{padding:11px 11px 10px}
+    .kpi .v{font-size:19px;letter-spacing:0}
+    .kpi .delta{white-space:normal;line-height:1.45}
+    .sec-title small{display:none}
+    .headline{font-size:17px}
+    .ans{padding:16px 14px 14px}
+    .help-steps{grid-template-columns:repeat(2,1fr)}
+    .help-grid{grid-template-columns:1fr}
+    .im-card{padding:16px 15px 14px;border-radius:16px}
+  }
+
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M4 19V9m5 10V5m5 14v-7m5 7V8" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>
+      </div>
+      <div>
+        <h1 id="brandTitle">知秋 · 经营分析 Agent</h1>
+        <p class="sub" id="subtitle">加载中…</p>
+      </div>
+    </div>
+    <div class="top-right">
+      <button class="tb-btn primary" id="importBtn" title="导入你自己的订单 / 费用 / 目标表（也可把文件直接拖到页面上）">📥 导入表格</button>
+      <button class="tb-btn" id="libTopBtn" title="以前导入过、但当前不想显示的表；勾选后可随时载入做季度/多月汇总">📚<span class="tx">表库</span></button>
+      <a class="tb-btn" href="/dash" title="任意表格的动态筛选 / 下钻驾驶舱">📊 驾驶舱</a>
+      <button class="tb-btn" id="reportBtn" title="一键生成老板周报/月报图片（PNG，可手机转发；也可打印存 PDF）">📤<span class="tx">导出简报</span></button>
+      <button class="tb-btn" id="cleanBtn" title="查看脏数据清洗结果（跳过标题/合并表头/剔除合计行），确认后重新应用并刷新画像">🧹<span class="tx">清洗数据</span></button>
+      <button class="tb-btn" id="helpBtn" title="4 步上手指引 / 全部功能简介">❓<span class="tx">使用说明</span></button>
+      <a class="tb-btn text" href="/report" target="_blank" rel="noopener">📋 评测报告</a>
+      <div class="today" id="today">—</div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- 小白 3 步上手条 -->
+  <section class="welcome">
+    <div class="w-left">
+      <span class="wel-tag">小白 3 步上手</span>
+      <h2>把表格拖进来，问一句就能看懂经营</h2>
+      <p>① 点「导入表格」或把 Excel / CSV 拖到页面 → ② 点左边示例问题（或自己打一句话）→ ③ 点「驾驶舱」筛选、点图下钻</p>
+    </div>
+    <div class="w-actions">
+      <button class="btn-sm btn-blue" id="welImport">＋ 导入我的表格</button>
+      <button class="btn-sm btn-white" id="welHelp">看看怎么用</button>
+    </div>
+  </section>
+
+  <!-- 经营概览 -->
+  <section class="card ov">
+    <div class="sec-title">
+      <h2 id="ovTitle">年度经营概览</h2>
+      <small id="ovSub">括号内为同比（对比上年）</small>
+    </div>
+    <div class="kpi-grid" id="ovBizKpis">
+      <div class="kpi"><div class="skeleton" style="height:56px"></div></div>
+      <div class="kpi"><div class="skeleton" style="height:56px"></div></div>
+      <div class="kpi"><div class="skeleton" style="height:56px"></div></div>
+      <div class="kpi"><div class="skeleton" style="height:56px"></div></div>
+      <div class="kpi"><div class="skeleton" style="height:56px"></div></div>
+    </div>
+    <div class="ov-charts" id="ovBizCharts">
+      <div class="cbox"><div class="ct" id="ovRevT">各月营收（万元）vs 月度目标</div><div id="ovRev"></div></div>
+      <div class="cbox"><div class="ct" id="ovGmT">各月毛利率（%）</div><div id="ovGm"></div></div>
+    </div>
+  </section>
+
+  <!-- 单表模式自动画像（拖一张任意表格时显示） -->
+  <div id="ovSingle" style="display:none"></div>
+
+  <!-- 提问 + 回答 -->
+  <div class="main">
+    <section class="card ask">
+      <div class="sec-title"><h2>用大白话问数</h2><small>自然语言 → 指标 + 归因</small></div>
+      <div class="qwrap">
+        <textarea id="q" placeholder="例：为什么12月毛利率比11月下降？"></textarea>
+      </div>
+      <div class="qactions">
+        <button class="primary" id="askBtn">开始分析</button>
+        <button class="ghost" id="clearBtn" title="清空">清空</button>
+      </div>
+      <div class="qtip"><span>支持：聚合 / 拆分 / 排名 / 同比环比 / 归因</span><span><span class="kbd">Ctrl</span>+<span class="kbd">Enter</span> 发送</span></div>
+
+      <div class="group-label" id="bossQuickLabel" style="display:none">老板三看 · 一键快问</div>
+      <div class="chips" id="bossQuick" style="display:none"></div>
+      <div class="group-label" id="periodQuickLabel" style="display:none">期间快问 · 季报 / 环比 / 近 3 月</div>
+      <div class="chips" id="periodQuick" style="display:none"></div>
+      <div class="group-label">试试这些 · 常用问题</div>
+      <div class="chips" id="samples"></div>
+
+      <div class="howto">
+        <div class="row"><span class="k">指标</span><span>营收 / 毛利率 / 净利率 / 订单数 / 客户数 / 按期交付率 / 回款率 / 目标达成率…</span></div>
+        <div class="row"><span class="k">时间</span><span>今年 / 去年 / Q4 / 12月 / 最近3个月 / 上半年 / 前三季度</span></div>
+        <div class="row"><span class="k">维度</span><span>各产品类别 / 各区域 / 各销售员 / 各月 / Top5 客户</span></div>
+        <div class="row"><span class="k">护栏</span><span>黄色虚线样例：数据里没有的指标会追问，不硬编数字</span></div>
+      </div>
+    </section>
+
+    <section class="card ans" id="ans">
+      <div class="empty">
+        <div class="ico">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8A2.5 2.5 0 0 1 17.5 16H12l-4.6 3.7c-.66.53-1.65.06-1.65-.78V16H6.5A2.5 2.5 0 0 1 4 13.5v-8Z" stroke="#2563eb" stroke-width="1.8"/><path d="M8 8.5h8M8 11.5h5" stroke="#2563eb" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </div>
+        <div class="t">在左侧输入问题，或点一个样例开始分析</div>
+        <div class="s">回答会给出：结论一句话 · 关键指标 · 图表 · 明细表 · 口径 · 可追问问题</div>
+        <div class="steps"><span>① 说清楚指标</span><span>② 加时间</span><span>③ 说按什么拆</span><span>④ 回车</span></div>
+      </div>
+    </section>
+  </div>
+
+  <footer class="pagefoot">知秋 · 经营分析 Agent v2.0 · 规则解析 + 确定性计算引擎 · 所有数字可复算 · 数据只保存在本机</footer>
+</div>
+
+<!-- 使用说明弹窗（小白版） -->
+<div class="im-mask" id="helpMask" aria-hidden="true">
+  <div class="im-card" role="dialog" aria-modal="true" aria-label="使用说明" style="max-width:780px;width:min(780px,94vw)">
+    <div class="im-head"><h3>❓ 使用说明 · 4 步上手</h3><button class="im-x" id="helpClose" title="关闭">✕</button></div>
+    <div class="help-hero">
+      <b>知秋 · 一句话：把表格拖进来，用大白话问一句，它帮你把结论、指标、图表、明细和口径一起算出来。</b>
+      <span>全程不用装软件、不用联网；你的数据只存在这台电脑上。</span>
+    </div>
+    <div class="help-steps">
+      <div class="help-step"><span class="n">1</span><b>导入表格</b><span>点右上角「📥 导入表格」，或把 .xlsx / .xls / .xlsm / .csv 直接拖到页面上。文件名随意，表头写中文也认。</span></div>
+      <div class="help-step"><span class="n">2</span><b>自动清洗 + 画像</b><span>自动跳过标题、空行、合计行，合并两级表头；每张表自动出画像。点「🧹 清洗数据」能看清洗明细。</span></div>
+      <div class="help-step"><span class="n">3</span><b>问一句</b><span>点左侧示例问题，或自己输入：合计、按区域拆分、Top5、按月趋势、同比环比、利润归因。</span></div>
+      <div class="help-step"><span class="n">4</span><b>进驾驶舱</b><span>点「📊 驾驶舱」：筛选月份/维度、点柱子/扇区/排行下钻、看环比、导出明细 CSV。</span></div>
+    </div>
+    <div class="help-sub">全部功能一览</div>
+    <div class="help-grid">
+      <div class="help-item"><span class="hi">📄</span><div><b>任意表格画像</b><span>单表或多表都能单独画像：行列数、主指标、时间列、可分组维度、缺失情况、趋势与 Top 排行。</span></div></div>
+      <div class="help-item"><span class="hi">🧹</span><div><b>脏表清洗</b><span>大标题、空行、两级表头、合计/小计行、注释行、重复表头自动清洗；可预览、确认应用、下载清洗后 CSV。</span></div></div>
+      <div class="help-item"><span class="hi">💬</span><div><b>大白话问答</b><span>每条回答固定给：一句话结论、关键指标、图表、明细表、口径说明、可追问问题，还能点👍/👎反馈。</span></div></div>
+      <div class="help-item"><span class="hi">📊</span><div><b>经营驾驶舱</b><span>动态筛选、图表联动、点一下下钻、面包屑回退、手机自适应、复制链接分享当前视图、右下角直接问整张表。</span></div></div>
+      <div class="help-item"><span class="hi">⚙️</span><div><b>数据设置 / 计算列</b><span>驾驶舱右上角可改主指标、时间列、列类型；还能加计算列（如 销售额 − 成本 算毛利），按表记住。</span></div></div>
+      <div class="help-item"><span class="hi">🔐</span><div><b>字段权限 / 导出</b><span>按列设 可见 / 脱敏 / 隐藏；「⬇ 导出 CSV」只导出当前筛选后的明细，并遵守字段权限。</span></div></div>
+      <div class="help-item"><span class="hi">🔗</span><div><b>合并 / 追加表</b><span>横向按客户/订单号等关联列把两张表并成一张（金额自动汇总）；纵向把多月同结构表拼成年表。</span></div></div>
+      <div class="help-item"><span class="hi">🗂</span><div><b>管理表 / 表库 / 切换模式</b><span>「🗑 管理 / 删除表」重命名或移除当前表；表不会丢，自动存进「📚 表库」。以后想做季度/多月汇总：点「📚 表库」勾选 1月、2月、3月 → 载入当前分析 → 「🔗 合并/追加表 → 纵向追加」合成季度表；「↩ 切回经营分析」回到三张标准表模式。</span></div></div>
+      <div class="help-item"><span class="hi">🏢</span><div><b>标准经营分析</b><span>拖入订单明细 + 月度费用 + 月度目标三张标准表，自动看毛利率、净利率、同比、目标达成、利润归因。</span></div></div>
+      <div class="help-item"><span class="hi">🌱</span><div><b>开源社区版</b><span>免费使用，不需要激活码、不限制提问次数；不联网、数据只保存在本机。二次开发请遵守 Apache-2.0 许可证。</span></div></div>
+    </div>
+    <div class="help-note">💡 小提示：数据只保存在本机 <code>data\single\</code> 与 <code>我的表格\archive_时间\</code>；详细图文版见项目 <code>docs\小白功能全景指南.html</code>。当前版本是字段级权限，不含多账号登录。</div>
+    <div class="im-actions">
+      <button class="ghost" id="helpDone">关闭</button>
+      <button class="primary" id="helpImport">＋ 去导入表格</button>
+    </div>
+  </div>
+</div>
+
+<!-- 导入表格弹窗 -->
+<div class="im-mask" id="imMask" aria-hidden="true">
+  <div class="im-card" role="dialog" aria-modal="true" aria-label="导入表格">
+    <div class="im-head"><h3>导入你自己的表格</h3><button class="im-x" id="imClose" title="关闭">✕</button></div>
+    <p class="im-tip">把 <b>订单明细</b>、<b>月度费用</b>、<b>月度目标</b> 三张 Excel / CSV 拖到下面（或点击选择，可一次选三个）。<br>文件名不用改，表头写中文也认；三张齐了自动校验、自动备份并替换当前数据，<b>校验不过会保留原数据</b>。</p>
+    <div class="im-drop" id="imDrop">
+      <div class="big">📂 把表格拖到这里，或点这里选择文件</div>
+      <div class="sm">支持 .xlsx / .xls / .xlsm / .csv · 单个不超过 20 MB · 字段说明见 docs/使用手册.md</div>
+    </div>
+    <input type="file" id="imFile" accept=".csv,.xlsx,.xlsm,.xls" multiple hidden>
+    <div class="im-list" id="imList"></div>
+    <div class="im-actions">
+      <button class="ghost" id="imDone">关闭</button>
+    </div>
+  </div>
+</div>
+
+<!-- 数据清洗弹窗：先看清清洗了什么，再确认应用并联动刷新 -->
+<div class="im-mask" id="clMask" aria-hidden="true">
+  <div class="im-card" role="dialog" aria-modal="true" aria-label="数据清洗" style="max-width:900px;width:min(900px,94vw)">
+    <div class="im-head"><h3>🧹 数据清洗</h3><button class="im-x" id="clClose" title="关闭">✕</button></div>
+    <div id="clBody" style="max-height:62vh;overflow:auto;padding:2px 2px 6px"></div>
+    <div class="im-actions" style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap">
+      <button class="ghost" id="clExport" style="margin-right:auto">⬇ 下载清洗后的 CSV</button>
+      <button class="ghost" id="clCancel">关闭</button>
+      <button class="primary" id="clApply">✅ 一键清洗并刷新分析（整理多余空格）</button>
+    </div>
+  </div>
+</div>
+
+<!-- 老板简报弹窗：一键生成 1080px 竖版图片 -->
+<div class="im-mask" id="rpMask" aria-hidden="true">
+  <div class="im-card" role="dialog" aria-modal="true" aria-label="导出老板简报" style="max-width:900px;width:min(900px,94vw)">
+    <div class="im-head"><h3>📤 导出老板简报</h3><button class="im-x" id="rpClose" title="关闭">✕</button></div>
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px">
+      <button class="minibtn" id="rpWeek">📅 周报</button>
+      <button class="minibtn mini-primary" id="rpMonth">🗓 月报</button>
+      <span id="rpTip" style="font-size:12px;color:#64748b">生成一张 1080px 竖版图片，可直接发微信/手机；也可打印存 PDF</span>
+    </div>
+    <div id="rpBody" style="max-height:60vh;overflow:auto;background:#f1f5f9;border-radius:12px;padding:10px;text-align:center;color:#64748b">正在准备…</div>
+    <div class="im-actions" style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap">
+      <button class="ghost" id="rpCopy" disabled>⧉ 复制文字版</button>
+      <button class="ghost" id="rpPrint" disabled>🖨 打印 / 存 PDF</button>
+      <button class="primary" id="rpDownload" disabled>⬇ 下载图片 PNG</button>
+      <button class="ghost" id="rpDone">关闭</button>
+    </div>
+  </div>
+</div>
+
+<!-- 表管理 / 跨表合并弹窗 -->
+<div class="im-mask" id="mgMask" aria-hidden="true">
+  <div class="im-card" role="dialog" aria-modal="true" aria-label="表管理" style="max-width:840px;width:min(840px,94vw)">
+    <div class="im-head"><h3 id="mgTitle">🗂 表管理</h3><button class="im-x" id="mgClose" title="关闭">✕</button></div>
+    <div id="mgBody" style="max-height:66vh;overflow:auto;padding:2px 2px 6px"></div>
+    <div class="im-actions"><button class="ghost" id="mgDone">关闭</button></div>
+  </div>
+</div>
+
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+
+/* ================= 概览 ================= */
+let BIZ_SAMPLES = [];
+let SINGLE_SAMPLES = [];
+let MODE_IS_SINGLE = false;
+let CUR_TID = 't1';
+let CL_INFO = null;
+const GUARD_SAMPLES = new Set(['净利率最高的客户', '各区域的库存周转率']);
+function setSamples(list){
+  $('#samples').innerHTML = (list || []).map(s =>
+    `<button class="chip ${(!MODE_IS_SINGLE && GUARD_SAMPLES.has(s)) ? 'guard' : ''}" onclick="ask(this.textContent)">${esc(s)}</button>`).join('');
+}
+function showBizLayout(){
+  MODE_IS_SINGLE = false;
+  const mainEl = document.querySelector('.main'), ovS = $('#ovSingle');
+  if(mainEl && ovS && mainEl.previousElementSibling === ovS) ovS.parentNode.insertBefore(mainEl, ovS.nextSibling);
+  const ovEl0 = document.querySelector('.ov'); if(ovEl0) ovEl0.style.display = '';
+  $('#ovBizKpis').style.display = '';
+  $('#ovBizCharts').style.display = '';
+  $('#ovSingle').style.display = 'none';
+  $('#today').style.display = '';
+  $('#q').placeholder = '例：为什么12月毛利率比11月下降？';
+  document.querySelectorAll('.howto').forEach(el => { el.style.display = ''; });
+  ['#bossQuickLabel','#bossQuick','#periodQuickLabel','#periodQuick'].forEach(sel => { const e = $(sel); if(e){ e.style.display = 'none'; e.innerHTML = ''; } });
+}
+
+/* ================= 老板三看 / 期间快问（按当前表自动生成） ================= */
+function pickBestDim(dims){
+  const pats = [/客户|customer|client/i, /产品|商品|product|item|sku|goods/i, /类别|分类|category/i, /区域|地区|region|area|city/i, /渠道|channel|source|platform/i];
+  for(const p of pats){ const h = (dims || []).find(d => p.test(String(d))); if(h) return h; }
+  return (dims || [])[0] || null;
+}
+function renderQuick(t, many){
+  const m = t && t.measure, dims = (t && t.dims) || [], tc = t && t.time_col;
+  const setRow = (lab, row, items) => {
+    const L = $(lab), R = $(row); if(!L || !R) return;
+    if(!items.length){ L.style.display = 'none'; R.style.display = 'none'; R.innerHTML = ''; return; }
+    L.style.display = ''; R.style.display = '';
+    R.innerHTML = items.map(([label, q]) => `<button class="chip" onclick="ask(this.dataset.q)" data-q="${esc(q)}">${esc(label)}</button>`).join('');
+  };
+  if(!m){ setRow('#bossQuickLabel','#bossQuick',[]); setRow('#periodQuickLabel','#periodQuick',[]); return; }
+  const pre = many ? ((t.stem || t.name || '') + '：') : '';
+  const dim = pickBestDim(dims);
+  const stCol = (t.columns || []).find(c => /status|状态/i.test(c.name || ''));
+  const dimLab = dim && /客户|customer|client/i.test(dim) ? '哪个客户最赚' : (dim && /产品|商品|product|item/i.test(dim) ? '哪个产品最赚' : '哪项最赚');
+  const boss = [];
+  if(tc) boss.push(['💰 本月卖了多少', `${pre}最新月份${m}合计多少`]);
+  if(dim) boss.push([`🏆 ${dimLab}`, `${pre}Top3 ${dim}看${m}`]);
+  if(tc && dim) boss.push(['📉 哪项在下滑', `${pre}下滑最多的是哪项`]);
+  if(stCol) boss.push(['🧾 状态分布', `${pre}按${stCol.name}看${m}`]);
+  boss.push(['📈 各月趋势', tc ? `${pre}各月${m}趋势` : `${pre}${m}合计多少`]);
+  setRow('#bossQuickLabel','#bossQuick', boss.slice(0, 5));
+  const period = [];
+  if(tc){
+    period.push(['📅 本季度合计', `${pre}本季度${m}合计多少`]);
+    period.push(['🔁 上月 vs 本月', `${pre}上月和本月${m}对比`]);
+    period.push(['📈 近3个月趋势', `${pre}近3个月${m}趋势`]);
+  }
+  setRow('#periodQuickLabel','#periodQuick', period);
+}
+function renderSingle(p){  // 任意表格模式渲染器：1 张表 = 单表；多张表 = 带表标签和关联发现的多表模式
+  const tables = p.tables || [];
+  if(!tables.length) return;
+  MODE_IS_SINGLE = true;
+  const ovEl1 = document.querySelector('.ov'); if(ovEl1) ovEl1.style.display = 'none';
+  $('#ovBizKpis').style.display = 'none';
+  $('#ovBizCharts').style.display = 'none';
+  $('#today').style.display = 'none';
+  const box = $('#ovSingle'); box.style.display = '';
+  const mainEl = document.querySelector('.main');
+  if(mainEl && box.previousElementSibling !== mainEl) box.parentNode.insertBefore(mainEl, box);
+  const many = tables.length > 1;
+  CUR_TID = tables[0].id || 't1';
+  const totalRows = tables.reduce((s, t) => s + (t.rows || 0), 0);
+  $('#brandTitle').textContent = '知秋 · 经营分析 Agent';
+  $('#subtitle').textContent = `任意表格分析模式 · ${tables.length} 张表 · 合计 ${totalRows.toLocaleString()} 行`
+    + (many ? '' : ((tables[0].time_col ? ` · 时间列「${tables[0].time_col}」` : '') + (tables[0].measure ? ` · 主指标「${tables[0].measure}」` : '')));
+  $('#ovTitle').textContent = many ? '多表自动画像' : '自动数据画像';
+  $('#ovSub').textContent = '按表内数值确定性计算 · 未套用三张标准表口径';
+  const ss = p.samples || [];
+  SINGLE_SAMPLES = ss;
+  $('#q').placeholder = '例：' + (ss.slice(0, 2).join(' / ') || '这张表有多少行');
+  document.querySelectorAll('.howto').forEach(el => { el.style.display = 'none'; });
+  const emp = $('#ans .empty');
+  if(emp){
+    emp.innerHTML = `<div class="t">${many ? '多表分析模式已就绪' : '单表分析模式已就绪'}</div><div class="s">在左侧用大白话问：合计 / 平均 / 按某列拆 / Top5 / 各月趋势${many ? '（带上表名或列名，如「' + esc(tables[0].stem) + '：' + esc((tables[0].samples || ['合计多少'])[0]) + '」）' : ''}；问表里没有的列会直接说答不了</div>`;
+  }
+  let h = '';
+  const hw = tables.flatMap(t => ((((t.health || {}).warnings) || []).map(w => `「${t.name}」${w}`)));
+  if(hw.length){
+    h += `<div class="sg-banner" style="background:#fffbeb;border-color:#fde68a;color:#92400e;line-height:1.75"><div><b>⚠ 数据体检</b><div>${hw.map(esc).join('<br>')}</div><div style="margin-top:6px"><button class="minibtn" onclick="document.querySelector('#cleanBtn').click()">🧹 去清洗数据（一键整理，不改原文件）</button></div></div></div>`;
+  }
+  h += `<div class="sg-banner"><div class="sg-b-top"><span class="sg-mode">📄 ${many ? '多表分析 · ' + tables.length + ' 张表' : '单表分析'}</span><span>只分析你拖入的表${many ? '，点下面标签切换' : ''}；想要毛利率 / 净利率 / 同比 / 归因 / 目标达成 → 把<b>订单明细、月度费用、月度目标</b>三张标准表一起拖进来，会自动切回经营分析。</span></div><div class="sg-b-actions"><a class="minibtn mini-primary" href="/dash" style="text-decoration:none">📊 打开驾驶舱</a><button class="minibtn" id="mgMergeBtn">🔗 合并/追加表</button><button class="minibtn" id="mgBtn" title="重命名或删除已导入的表">🗑 管理 / 删除表</button><button class="minibtn" id="libBtn" title="以前导入过、平时不显示的表都在这里">📚 表库</button><button class="minibtn" id="backBizBtn">↩ 切回经营分析</button></div></div>`;
+  if(many){
+    h += `<div class="mt-tabs">` + tables.map((t, i) =>
+      `<button class="mt-tab ${i === 0 ? 'on' : ''}" data-i="${i}">${esc(t.name)} <i>${(t.rows || 0).toLocaleString()} 行</i></button>`).join('') + `</div>`;
+    if((p.relations || []).length){
+      h += `<div class="sg-rel"><b>🔗 自动发现的表间关联</b>` + p.relations.map(r =>
+        `<span class="rel-chip">「${esc(r.a)}」↔「${esc(r.b)}」：${esc(r.text)}</span>`).join('') + `</div>`;
+    }
+    // 全部表速览：几张表一眼看全（表名 / 行数 / 列数 / 主指标 / 维度 / 时间列）
+    h += `<div class="tblwrap mt-overview"><table class="tbl"><thead><tr><th>#</th><th>表名</th><th>行数</th><th>列数</th><th>主指标</th><th>可分组维度</th><th>时间列</th></tr></thead><tbody>` +
+      tables.map((t, i) => `<tr><td>${i + 1}</td><td>${esc(t.name)}</td><td>${(t.rows || 0).toLocaleString()}</td><td>${t.cols || 0}</td><td>${esc(t.measure || '—')}</td><td>${esc((t.dims || []).slice(0, 4).join('、') || '—')}</td><td>${esc(t.time_col || '—')}</td></tr>`).join('') +
+      `</tbody></table></div>`;
+  }
+  h += `<div id="mtDetail"></div>`;
+  box.innerHTML = h;
+  const renderDetail = (t) => {
+    if(t && t.id) CUR_TID = t.id;
+    renderQuick(t, many);
+    const st = t.stats_table || { columns: [], rows: [] };
+    const cols = t.columns || [];
+    const miss = cols.reduce((s, c) => s + (c.missing || 0), 0);
+    const mcol = cols.find(c => c.name === t.measure);
+    const kpis = [
+      { l: '数据行数', v: (t.rows || 0).toLocaleString(), s: '不含表头' },
+      { l: '列数', v: String(t.cols || 0), s: (t.dims || []).length ? ('可分组维度 ' + t.dims.length + ' 个') : '未识别到可分组维度' },
+      { l: '主指标', v: t.measure || '未识别', s: (mcol && mcol.stats) ? ('合计 ' + Number(mcol.stats.sum).toLocaleString()) : '表里没有数值列' },
+      { l: '时间列', v: t.time_col || '未识别', s: t.trend ? (t.trend.labels.length + ' 个月') : '有日期列才能画趋势' },
+      { l: '缺失单元格', v: miss.toLocaleString(), s: '空值格数' }
+    ];
+    let d = `<div class="kpi-grid">` + kpis.map(k =>
+      `<div class="kpi"><div class="l">${esc(k.l)}</div><div class="v" style="font-size:19px" title="${esc(k.v)}">${esc(k.v)}</div><div class="base">${esc(k.s)}</div></div>`).join('') + `</div>`;
+    if((t.insights || []).length){
+      d += `<div class="sg-ins"><b>自动看出来的几点（${esc(t.name)}）</b><ul>` + t.insights.map(x => `<li>${esc(x)}</li>`).join('') + `</ul></div>`;
+    }
+    const charts = [];
+    if(t.trend){
+      charts.push(`<div class="cbox"><div class="ct">${esc(t.trend.title)}</div>${chartSVG({ type: 'line', labels: t.trend.labels, values: t.trend.values, unit: t.trend.unit }, { W: 620, H: 208, labelEvery: Math.max(1, Math.ceil(t.trend.labels.length / 8)), showVals: false })}</div>`);
+    }
+    if(t.top){
+      charts.push(`<div class="cbox"><div class="ct">${esc(t.top.title)}</div>${chartSVG({ type: 'bar', labels: t.top.labels, values: t.top.values, unit: t.top.unit }, { W: 620, H: 208, showVals: false })}</div>`);
+    }
+    if(charts.length) d += `<div class="ov-charts">` + charts.join('') + `</div>`;
+    if(st.rows && st.rows.length){
+      d += `<div class="tblwrap"><table class="tbl"><thead><tr>${st.columns.map(c => `<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>` +
+        st.rows.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('') + `</tbody></table></div>`;
+    }
+    $('#mtDetail').innerHTML = d;
+  };
+  renderDetail(tables[0]);
+  renderQuick(tables[0], many);
+  if(many){
+    box.querySelectorAll('.mt-tab').forEach(btn => {
+      btn.onclick = () => {
+        box.querySelectorAll('.mt-tab').forEach(b => b.classList.remove('on'));
+        btn.classList.add('on');
+        renderDetail(tables[+btn.dataset.i]);
+      };
+    });
+  }
+  $('#backBizBtn').onclick = async () => {
+    try{ await fetch('/api/table/clear', { method: 'POST' }); }catch(e){}
+    lastQuestion = '';
+    $('#ans').innerHTML = '<div class="empty"><div class="t">已切回经营分析模式</div><div class="s">在左侧输入问题，或再拖入表格重新分析</div></div>';
+    await loadOverview();
+  };
+  const mgb = $('#mgBtn'), mmb = $('#mgMergeBtn'), lbb = $('#libBtn');
+  if(mgb) mgb.onclick = () => mgOpen('manage');
+  if(mmb) mmb.onclick = () => mgOpen('merge');
+  if(lbb) lbb.onclick = () => mgOpen('library');
+  setSamples(p.samples || []);
+}
+async function loadOverview(){
+  try{
+    const tr = await fetch('/api/table'); const tj = await tr.json();
+    if(tj.ok && tj.data && tj.data.active){ renderSingle(tj.data); return; }
+  }catch(e){}
+  showBizLayout();
+  if(BIZ_SAMPLES.length) setSamples(BIZ_SAMPLES);
+  try{
+    const r = await fetch('/api/overview'); const j = await r.json();
+    if(!j.ok) throw new Error(j.error||'加载失败');
+    const d = j.data;
+    const yCur = (d.period && d.period.year) || '2026';
+    const yPrev = (d.period && d.period.prev_year) || '2025';
+    if(d.title){ $('#brandTitle').textContent = d.title; document.title = d.title; }
+    $('#subtitle').textContent = d.subtitle;
+    $('#today').textContent = '数据截至 ' + d.today;
+    $('#ovTitle').textContent = `${yCur} 年度经营概览`;
+    $('#ovSub').textContent = `括号内为同比（对比 ${yPrev} 年）`;
+    $('#ovRevT').textContent = `${yCur} 各月营收（万元）vs 月度目标`;
+    $('#ovGmT').textContent = `${yCur} 各月毛利率（%）`;
+    $('#ovBizKpis').innerHTML = d.kpis.map(k=>{
+      let cls = 'flat', arrow = '';
+      const raw = String(k.delta||'');
+      const num = parseFloat(raw.replace(/[^-+0-9.]/g,''));
+      if(!isNaN(num)){ cls = num > 0 ? 'up' : (num < 0 ? 'down' : 'flat'); arrow = num > 0 ? '▲' : (num < 0 ? '▼' : '–'); }
+      let deltaTxt = raw.replace('个百分点',' pp');
+      return `<div class="kpi">
+        <div class="l">${esc(k.label)}<i>${esc(yCur)}</i></div>
+        <div class="v">${esc(k.value)}</div>
+        <div class="row"><span class="delta ${cls}">${arrow} ${esc(deltaTxt)}</span></div>
+        <div class="base">${esc(yPrev)} 同期：${esc(k.base)}</div>
+      </div>`;
+    }).join('');
+    const months = d.monthly.map(m=>m.month.slice(5)+'月');
+    const revs = d.monthly.map(m=>+(m.revenue/10000).toFixed(2));
+    const tgts = d.monthly.map(m=>+(m.target/10000).toFixed(2));
+    $('#ovRev').innerHTML = chartSVG({type:'bar', labels:months, values:revs, unit:'万元', ref:tgts, refLabel:'目标'}, {W:640,H:208,labelEvery:2, showVals:false});
+    const gms = d.monthly.map(m=>m.gross_margin);
+    $('#ovGm').innerHTML = chartSVG({type:'line', labels:months, values:gms, unit:'%'}, {W:540,H:208,labelEvery:2, showVals:false});
+  }catch(e){
+    $('#subtitle').textContent = '概览加载失败：' + e.message;
+  }
+}
+
+/* ================= SVG 图表 ================= */
+function niceStep(raw){
+  if(!(raw>0)) return 1;
+  const p = Math.pow(10, Math.floor(Math.log10(raw)));
+  const f = raw / p;
+  const n = f <= 1 ? 1 : f <= 2 ? 2 : f <= 5 ? 5 : 10;
+  return n * p;
+}
+let _cid = 0;
+function chartSVG(c, opt={}){
+  if(!c || !c.labels || !c.labels.length) return '';
+  const W = opt.W || 680, H = opt.H || 250;
+  const isLine = c.type === 'line';
+  const mL = 50, mR = 16, mT = 22;
+  const longLab = c.labels.some(l => String(l).length > 5);
+  const vals = c.values.map(v => Number(v) || 0), n = vals.length;
+  const mB = isLine ? 28 : ((longLab ? 60 : 34) + (vals.some(v => v < 0) ? 16 : 0));
+  let maxV = Math.max(...vals, 0), minV = Math.min(...vals, 0);
+  if(c.ref){ maxV = Math.max(maxV, ...c.ref.map(v=>Number(v)||0)); }
+  if(isLine){ minV = Math.min(...vals); }
+  const span = (maxV - minV) || 1;
+  const step = niceStep(span / 4);
+  let top = Math.ceil(maxV / step) * step, bot = Math.floor(minV / step) * step;
+  if(top === bot) top = bot + step;
+  const pw = W - mL - mR, ph = H - mT - mB;
+  const y = v => mT + (top - v) / (top - bot) * ph;
+  const band = pw / n;
+  const cx = i => isLine ? (mL + (n === 1 ? pw/2 : i * pw / (n - 1))) : (mL + band * (i + 0.5));
+  const bw = Math.min(40, band * 0.56);
+  const gid = 'g' + (++_cid);
+  const hasNeg = vals.some(v => v < 0);
+  let s = `<svg viewBox="0 0 ${W} ${H}" width="100%" style="display:block" role="img">`;
+  s += `<defs>
+    <linearGradient id="${gid}b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b82f6"/><stop offset="1" stop-color="#60a5fa"/></linearGradient>
+    <linearGradient id="${gid}r" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#fb7185"/><stop offset="1" stop-color="#e11d48"/></linearGradient>
+    <linearGradient id="${gid}l" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="rgba(37,99,235,.20)"/><stop offset="1" stop-color="rgba(37,99,235,0)"/></linearGradient>
+  </defs>`;
+  // 网格 + y 轴刻度
+  for(let v = bot; v <= top + 1e-9; v += step){
+    const yy = y(v);
+    const zero = Math.abs(v) < 1e-9 && hasNeg;
+    s += `<line x1="${mL}" x2="${W-mR}" y1="${yy}" y2="${yy}" stroke="${zero ? '#94a3b8' : '#e9eef6'}" stroke-width="1" ${zero ? '' : 'stroke-dasharray="3 4"'}/>`;
+    s += `<text x="${mL-8}" y="${yy+4}" font-size="10.5" fill="#94a3b8" text-anchor="end">${(+v.toFixed(2))}</text>`;
+  }
+  if(!isLine){
+    vals.forEach((v,i)=>{
+      const x = cx(i), y0 = y(0), y1 = y(v);
+      const h = Math.max(Math.abs(y1 - y0), 1.2);
+      const col = v < 0 ? `url(#${gid}r)` : `url(#${gid}b)`;
+      s += `<rect x="${x-bw/2}" y="${Math.min(y0,y1)}" width="${bw}" height="${h}" rx="4" fill="${col}"><title>${esc(c.labels[i])}：${v}${esc(c.unit||'')}</title></rect>`;
+      if(opt.showVals !== false && n <= 8){
+        s += `<text x="${x}" y="${v>=0 ? y1-6 : y1+13}" font-size="10.5" font-weight="600" fill="${v<0 ? '#be123c' : '#334155'}" text-anchor="middle">${v}${esc(c.unit||'')}</text>`;
+      }
+    });
+    if(c.ref){
+      let d = '';
+      c.ref.forEach((v,i)=>{ const x = cx(i), yy = y(v); d += (i? ' L':'M') + x.toFixed(1) + ' ' + yy.toFixed(1); });
+      s += `<path d="${d}" fill="none" stroke="#f59e0b" stroke-width="1.8" stroke-dasharray="6 4" stroke-linecap="round"/>`;
+      s += `<g transform="translate(${W-mR-122}, 9)"><rect x="-8" y="-9" width="130" height="20" rx="10" fill="#fff" opacity=".85"/><line x1="0" y1="1" x2="16" y2="1" stroke="#3b82f6" stroke-width="6" stroke-linecap="round"/><text x="21" y="4.5" font-size="10.5" fill="#64748b">实际</text><line x1="52" y1="1" x2="72" y2="1" stroke="#f59e0b" stroke-width="2" stroke-dasharray="4 3"/><text x="77" y="4.5" font-size="10.5" fill="#64748b">${esc(c.refLabel||'参考')}</text></g>`;
+    }
+  } else {
+    let lp = '', ap = '';
+    vals.forEach((v,i)=>{
+      const x = cx(i), yy = y(v);
+      lp += (i ? ' L' : 'M') + x.toFixed(1) + ' ' + yy.toFixed(1);
+      ap += (i ? ' L' : 'M') + x.toFixed(1) + ' ' + yy.toFixed(1);
+    });
+    const baseY = y(Math.min(0, bot)) - (bot < 0 ? 0 : 0);
+    const floor = y(bot);
+    ap = ap + ` L${cx(n-1).toFixed(1)} ${floor} L${cx(0).toFixed(1)} ${floor} Z`;
+    void baseY;
+    s += `<path d="${ap}" fill="url(#${gid}l)"/>`;
+    s += `<path d="${lp}" fill="none" stroke="#2563eb" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>`;
+    vals.forEach((v,i)=>{
+      s += `<circle cx="${cx(i)}" cy="${y(v)}" r="3.4" fill="#fff" stroke="#2563eb" stroke-width="2.2"><title>${esc(c.labels[i])}：${v}${esc(c.unit||'')}</title></circle>`;
+    });
+    if(opt.showVals !== false && n <= 8){
+      vals.forEach((v,i)=>{ s += `<text x="${cx(i)}" y="${y(v)-9}" font-size="10.5" font-weight="600" fill="#334155" text-anchor="middle">${v}${esc(c.unit||'')}</text>`; });
+    }
+  }
+  // x 轴标签
+  const every = opt.labelEvery || 1;
+  c.labels.forEach((l,i)=>{
+    const last = i === n - 1;
+    if(i % every !== 0 && !last) return;
+    if(last && i % every !== 0 && (i % every) < every/2) { /* 避免末位和邻近标签挤 */ }
+    const x = cx(i);
+    if(!isLine && longLab){
+      s += `<text x="${x}" y="${H-mB+15}" font-size="10.5" fill="#64748b" text-anchor="end" transform="rotate(-24 ${x} ${H-mB+15})">${esc(l)}</text>`;
+    } else {
+      s += `<text x="${x}" y="${H-mB+16}" font-size="10.5" fill="#64748b" text-anchor="middle">${esc(l)}</text>`;
+    }
+  });
+  s += '</svg>';
+  return s;
+}
+
+/* ================= 提问 ================= */
+let lastQuestion = '';
+const TYPE_CN = {aggregate:'指标查询', breakdown:'拆分分析', rank:'排名', compare:'同比 / 环比', diagnose:'归因分析', clarify:'需要补充信息', unsupported:'超出数据范围', help:'使用说明', error:'出错了'};
+
+function showLoading(q){
+  $('#ans').innerHTML = `
+    <div class="ans-head"><span class="tbadge t-aggregate">解析中…</span></div>
+    <div class="headline soft">"${esc(q)}"</div>
+    <div class="skeleton" style="height:16px;width:62%;margin:10px 0 6px"></div>
+    <div class="skeleton" style="height:16px;width:38%;margin-bottom:16px"></div>
+    <div class="akpi">
+      <div class="k"><div class="skeleton" style="height:44px"></div></div>
+      <div class="k"><div class="skeleton" style="height:44px"></div></div>
+      <div class="k"><div class="skeleton" style="height:44px"></div></div>
+    </div>
+    <div class="chartbox"><div class="skeleton" style="height:150px;margin:6px"></div></div>`;
+}
+
+async function ask(q){
+  q = (q || '').trim();
+  if(!q) return;
+  $('#q').value = q;
+  lastQuestion = q;
+  const btn = $('#askBtn'); btn.disabled = true; btn.textContent = '分析中…';
+  showLoading(q);
+  try{
+    const r = await fetch('/api/ask', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({question:q})});
+    const j = await r.json();
+    if(!j.ok){
+      throw new Error(j.error || '请求失败');
+    }
+    renderAnswer(j.data);
+  }catch(e){
+    $('#ans').innerHTML = `<div class="headline">出错了：${esc(e.message)}</div>`;
+  }finally{
+    btn.disabled = false; btn.textContent = '开始分析';
+  }
+}
+
+function renderAnswer(a){
+  const el = $('#ans');
+  const type = a.type || 'aggregate';
+  let h = `<div class="fadeup">`;
+  // 顶行：意图标签 + 可信度 + 复制
+  const lv = a.confidence ? (a.confidence.level === '高' ? 'high' : (a.confidence.level === '中' ? 'mid' : 'low')) : '';
+  h += `<div class="ans-head">
+      <span class="tbadge t-${esc(type)}">${esc(TYPE_CN[type] || type)}</span>
+      <div class="ans-tools">
+        ${a.confidence ? `<span class="conf">可信度 <span class="badge ${lv}">${esc(a.confidence.level)} · ${a.confidence.score}</span></span>` : ''}
+        <button class="minibtn" id="copyBtn" title="复制结论">⧉ 复制结论</button>
+      </div>
+    </div>`;
+  // 理解
+  const u = a.understanding || {}; const uk = Object.keys(u);
+  if(uk.length){
+    h += `<div class="u-chips">${uk.map(k=>`<span class="u">${esc(k)}：<b>${esc(u[k])}</b></span>`).join('')}</div>`;
+  }
+  // 结论
+  h += `<div class="headline ${a.ready ? '' : 'soft'}">${esc(a.headline)}</div>`;
+  if(a.ready && a.confidence && a.confidence.note){
+    h += `<div class="conf" style="margin:-2px 0 6px">${esc(a.confidence.note)}</div>`;
+  }
+  // KPI
+  if(a.ready && a.kpis && a.kpis.length){
+    h += `<div class="akpi">${a.kpis.map(k=>`<div class="k"><div class="l">${esc(k.label)}</div><div class="v">${esc(k.value)}</div><div class="s">${esc(k.sub||'')}</div></div>`).join('')}</div>`;
+  }
+  // 图表
+  if(a.ready && a.chart){
+    h += `<div class="chartbox"><div class="ct">${esc(a.chart.title||'')}</div>${chartSVG(a.chart, {W: 700, H: 248})}</div>`;
+  }
+  // 表格
+  if(a.ready && a.table && a.table.rows && a.table.rows.length){
+    h += `<div class="tblwrap"><table class="tbl"><thead><tr>${a.table.columns.map(c=>`<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>` +
+      a.table.rows.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('') + `</tbody></table></div>`;
+  }
+  // 要点
+  if(a.ready && a.bullets && a.bullets.length){
+    h += `<ul class="bul">${a.bullets.map(b=>`<li>${esc(b)}</li>`).join('')}</ul>`;
+  }
+  // 口径
+  if(a.basis){
+    h += `<div class="basis"><b>口径与数据说明</b>　${esc(a.basis)}</div>`;
+  }
+  // 反馈
+  if(a.ready){
+    h += `<div class="fb" id="fbBar">这个回答有帮助吗？
+        <button onclick="sendFeedback(true)">👍 有用</button>
+        <button onclick="sendFeedback(false)">👎 不准确</button>
+        <span id="fbMsg"></span></div>`;
+  }
+  // 追问
+  if(a.suggestions && a.suggestions.length){
+    h += `<div class="sugg"><div class="t">可以接着问：</div><div class="chips">${a.suggestions.map(s=>`<button class="chip" onclick="ask(this.textContent)">${esc(s)}</button>`).join('')}</div></div>`;
+  }
+  h += `<div class="meta"><span>类型：${esc(type)}</span><span>耗时 ${a.elapsed_ms ?? '—'} ms</span><span>引擎：规则解析 + 确定性计算</span></div>`;
+  h += `</div>`;
+  el.innerHTML = h;
+  const cb = $('#copyBtn');
+  if(cb) cb.onclick = async () => {
+    try{ await navigator.clipboard.writeText(a.headline || ''); cb.textContent = '✓ 已复制'; setTimeout(()=>cb.textContent='⧉ 复制结论', 1400); }
+    catch(e){ cb.textContent = '复制失败'; }
+  };
+}
+
+async function sendFeedback(helpful){
+  try{
+    await fetch('/api/feedback', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({question:lastQuestion, helpful, note:''})});
+    const bar = $('#fbBar'); if(bar){ bar.innerHTML = helpful ? '已记录：👍 有用，谢谢' : '已记录：👎 不准确，这条会进质检清单'; }
+  }catch(e){}
+}
+
+/* ================= 网页拖拽导入表格 ================= */
+let imBusy = false;
+function openImport(){
+  const m = $('#imMask'); m.classList.add('on'); m.setAttribute('aria-hidden','false');
+}
+function closeImport(){
+  if(imBusy) return;
+  const m = $('#imMask'); m.classList.remove('on'); m.setAttribute('aria-hidden','true');
+}
+function imItem(html, cls=''){
+  const d = document.createElement('div'); d.className = 'im-item ' + cls; d.innerHTML = html;
+  $('#imList').appendChild(d); return d;
+}
+async function uploadFiles(fileList){
+  const files = Array.from(fileList || []);
+  if(!files.length || imBusy) return;
+  openImport();
+  imBusy = true;
+  if(!$('#imList').children.length) $('#imList').innerHTML = '';
+  const MISS = {orders:'订单明细', expenses:'月度费用', budget:'月度目标'};
+  let last = null;
+  for(const f of files){
+    const li = imItem(`⏳ <b>${esc(f.name)}</b>（${(f.size/1024).toFixed(0)} KB）上传校验中…`);
+    try{
+      const r = await fetch('/api/upload?name=' + encodeURIComponent(f.name), {method:'POST', headers:{'Content-Type':'application/octet-stream'}, body: f});
+      const j = await r.json();
+      if(!j.ok){
+        li.className = 'im-item bad';
+        li.innerHTML = `✗ <b>${esc(f.name)}</b>：${esc(j.error || '上传失败')}`;
+        continue;
+      }
+      const d = j.data || {};
+      last = d;
+      if(d.state === 'imported'){
+        li.className = 'im-item ok';
+        li.innerHTML = `✓ <b>${esc(f.name)}</b>：三张表齐了，导入成功（订单 ${d.orders} 行 / 费用 ${d.expenses} 月 / 目标 ${d.budget} 月）`
+          + (d.warnings ? `<br>提醒 ${d.warnings} 条，明细见 data/import_report.md` : '');
+      } else if(d.state === 'incomplete'){
+        const miss = (d.missing || []).map(k => MISS[k] || k).join('、');
+        li.className = 'im-item warn';
+        if(d.multi && d.multi.count){
+          const ts = d.multi.tables || [];
+          const n = d.multi.count;
+          const brief = ts.map(t => `「${esc(t.name)}」${t.rows} 行 × ${t.cols} 列` + (t.measure ? `（主指标 ${esc(t.measure)}）` : '')).join('、');
+          const hw = ts.flatMap(x => ((((x.health || {}).warnings) || []).map(w => `「${x.name}」${w}`)));
+          li.innerHTML = `✓ <b>${esc(f.name)}</b> 已收到，当前共 <b>${n} 张表</b> 进入<b>${n > 1 ? '多表' : '单表'}分析模式</b>：${brief}`
+            + (hw.length ? `<br><span style="color:#92400e">⚠ 数据体检：${hw.map(esc).join('；')}</span>` : '')
+            + ((d.multi.relations && d.multi.relations.length) ? `<br>🔗 发现关联：${d.multi.relations.map(r => `「${esc(r.a)}」↔「${esc(r.b)}」按「${esc(r.key)}」（${r.shared} 个相同取值）`).join('；')}` : '')
+            + `<br>经营分析还缺：<b>${esc(miss)}</b>；把缺的表继续拖进来，三张标准表齐了会自动切回经营分析。`
+            + ((d.multi.errors && d.multi.errors.length) ? `<br>有文件没读进去：${esc(d.multi.errors.join('；'))}` : '')
+            + (d.multi_error ? `<br>画像失败：${esc(d.multi_error)}` : '')
+            + ((d.unknown && d.unknown.length) ? `<br>没认出来的文件（也会按普通表分析）：${esc(d.unknown.join('、'))}` : '');
+        }else{
+          li.innerHTML = `• <b>${esc(f.name)}</b> 已收到（已识别 ${(d.files || []).length} 个文件）<br>还缺：<b>${esc(miss)}</b>，继续拖缺少的表即可，三张齐了自动导入。`
+            + ((d.unknown && d.unknown.length) ? `<br>没认出来的文件：${esc(d.unknown.join('、'))}` : '');
+        }
+      } else if(d.state === 'error'){
+        li.className = 'im-item bad';
+        const errs = (d.error_samples || []).map(x => `<li>${esc(x)}</li>`).join('');
+        li.innerHTML = `✗ <b>${esc(f.name)}</b>：${esc(d.message || '校验没通过，未导入')}` + (errs ? `<ul>${errs}</ul>` : '')
+          + ((d.multi && d.multi.count) ? `<br>不过表已经先按<b>${d.multi.count > 1 ? '多表' : '单表'}分析模式</b>出了画像（见页面上方）；把表改好后重新拖入即可升级为经营分析。` : '');
+      } else {
+        li.className = 'im-item warn';
+        li.innerHTML = `• <b>${esc(f.name)}</b>：${esc(d.message || '已收到')}`;
+      }
+    }catch(e){
+      li.className = 'im-item bad';
+      li.innerHTML = `✗ <b>${esc(f.name)}</b>：${esc(e.message)}`;
+    }
+  }
+  imBusy = false;
+  const becameSingle = last && !!(last.multi && last.multi.count) && (last.state === 'incomplete' || last.state === 'error');
+  if(last && (last.state === 'imported' || becameSingle)){
+    const many = becameSingle && last.multi.count > 1;
+    const isErr = becameSingle && last.state === 'error';
+    const ban = document.createElement('div'); ban.className = 'im-ok-banner';
+    ban.textContent = becameSingle
+      ? (isErr
+        ? `⚠ 三张标准表校验没通过（未导入经营分析），但已按${many ? '多表' : '单表'}分析模式给 ${last.multi.count} 张表出了画像；改好再重拖即可。`
+        : `✓ 已切到${many ? '多表' : '单表'}分析模式（${last.multi.count} 张表），页面概览和左侧常用问题已按表刷新。`)
+      : '✓ 数据已换成你的表，已切回经营分析模式，概览和问答已刷新。';
+    $('#imList').appendChild(ban);
+    lastQuestion = '';
+    $('#ans').innerHTML = becameSingle
+      ? `<div class="empty"><div class="t">${many ? '多表' : '单表'}分析模式已就绪</div><div class="s">上方已按每张表出画像；在左侧输入问题（带上表名或列名即可），或点下面的常用问题</div></div>`
+      : '<div class="empty"><div class="t">数据已更新为你的表</div><div class="s">在左侧输入问题，或点一个样例开始分析</div></div>';
+    await loadOverview();
+  }
+}
+
+
+/* ================= 老板简报：Canvas 直接画 1080px 竖版 PNG，可下载/打印/复制 ================= */
+let RP_DATA = null, RP_CANVAS = null;
+function bindReportModal(){
+  const m = $('#rpMask');
+  const open = () => { m.classList.add('on'); m.setAttribute('aria-hidden', 'false'); };
+  const close = () => { m.classList.remove('on'); m.setAttribute('aria-hidden', 'true'); };
+  const setActive = (t) => {
+    ['#rpWeek','#rpMonth'].forEach(sel => { const b = $(sel); if(b){ b.classList.remove('mini-primary'); } });
+    if(t === 'week') $('#rpWeek').classList.add('mini-primary'); else $('#rpMonth').classList.add('mini-primary');
+  };
+  const cvRound = (x, X, Y, W, H, R) => { x.beginPath(); x.moveTo(X+R,Y); x.arcTo(X+W,Y,X+W,Y+H,R); x.arcTo(X+W,Y+H,X,Y+H,R); x.arcTo(X,Y+H,X,Y,R); x.arcTo(X,Y,X+W,Y,R); x.closePath(); };
+  const wrapLines = (ctx, text, maxW) => {
+    const out = []; let line = '';
+    const toks = String(text || '').match(/[A-Za-z0-9.,%+\-–—→~¥]+|\s+|./gu) || [];
+    for(const tk of toks){
+      if(ctx.measureText(line + tk).width > maxW && line.trim()){ out.push(line.trimEnd()); line = tk.trimStart(); }
+      else line += tk;
+    }
+    if(line.trim()) out.push(line.trimEnd());
+    return out;
+  };
+  function drawReport(rep){
+    const W = 1080;
+    const F = '"Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif';
+    const kpis = (rep.kpis || []).slice(0, 4);
+    const oneRow = kpis.length === 3;
+    const cols = oneRow ? 3 : 2;
+    const cw = oneRow ? 301 : 464, ch = 126;
+    const kpiRows = Math.max(1, Math.ceil(kpis.length / cols));
+    const items = (rep.top && rep.top.items) || [];
+    const tr = rep.trend || {};
+    const labels = tr.labels || [], vals = tr.values || [];
+    const bulletsAll = (rep.bullets || []).slice(0, 4);
+    const mc = document.createElement('canvas').getContext('2d');
+    mc.font = `500 25px ${F}`;
+    const blines = bulletsAll.map(b => wrapLines(mc, b, 850).slice(0, 2));
+    const headH = 232;
+    const kpiH = kpiRows * (ch + 18) + 8;
+    const topH = items.length ? 96 + items.length * 60 + 22 : 0;
+    const trendH = labels.length ? 330 + 22 : 0;
+    const bulletH = bulletsAll.length ? 116 + bulletsAll.length * 78 + 22 : 0;
+    const H = Math.round(headH + 34 + kpiH + topH + trendH + bulletH + 92);
+    const c = document.createElement('canvas'); c.width = W; c.height = H;
+    const g = c.getContext('2d');
+    g.fillStyle = '#f1f5f9'; g.fillRect(0, 0, W, H);
+    const hg = g.createLinearGradient(0, 0, W, headH);
+    hg.addColorStop(0, '#0b254f'); hg.addColorStop(1, '#2563eb');
+    g.fillStyle = hg; g.fillRect(0, 0, W, headH);
+    g.fillStyle = '#ffffff'; g.font = `700 48px ${F}`; g.fillText(rep.title || '知秋 · 老板经营简报', 64, 92);
+    g.font = `600 30px ${F}`; g.fillStyle = 'rgba(255,255,255,.95)';
+    g.fillText(`${rep.report_type || '月报'}  ·  ${rep.period_label || ''}`, 64, 148);
+    g.font = `400 22px ${F}`; g.fillStyle = 'rgba(255,255,255,.78)';
+    let srcTxt = `数据源：${rep.source || ''}`;
+    if(g.measureText(srcTxt).width > 660) srcTxt = srcTxt.slice(0, 32) + '…';
+    g.fillText(srcTxt, 64, 194);
+    g.textAlign = 'right'; g.fillText(rep.generated_at || '', W - 64, 194); g.textAlign = 'left';
+    let y = 266;
+    kpis.forEach((k, i) => {
+      const col = i % cols, row = Math.floor(i / cols);
+      const X = 64 + col * (cw + 24.5), Y = y + row * (ch + 18);
+      g.fillStyle = '#ffffff'; cvRound(g, X, Y, cw, ch, 20); g.fill();
+      g.fillStyle = '#64748b'; g.font = `500 24px ${F}`; g.fillText(k.label || '', X + 28, Y + 42);
+      g.fillStyle = '#0f172a'; g.font = `700 40px ${F}`;
+      let val = String(k.value || '—'); if(g.measureText(val).width > cw - 56) g.font = `700 30px ${F}`;
+      g.fillText(val, X + 28, Y + 88);
+      g.fillStyle = '#64748b'; g.font = `400 20px ${F}`;
+      let sub = String(k.sub || ''); if(g.measureText(sub).width > cw - 56) sub = sub.slice(0, 24) + '…';
+      g.fillText(sub, X + 28, Y + 114);
+    });
+    y += kpiH;
+    if(items.length){
+      const th = 96 + items.length * 60;
+      g.fillStyle = '#ffffff'; cvRound(g, 64, y, 952, th, 22); g.fill();
+      g.fillStyle = '#0f172a'; g.font = `700 30px ${F}`;
+      const DIM_CN = { customer: '客户', product: '产品', category: '类别', channel: '渠道', status: '状态', region: '区域', city: '城市' };
+      const td = String((rep.top && rep.top.dim) || '');
+      g.fillText(`核心排行 · ${DIM_CN[td.toLowerCase()] || td}（Top ${items.length}）`, 92, y + 50);
+      const maxV = Math.max(...items.map(it => Math.abs(it.raw || 0)), 1e-9);
+      items.forEach((it, i) => {
+        const Y = y + 78 + i * 60;
+        g.fillStyle = i === 0 ? '#2563eb' : '#94a3b8'; g.beginPath(); g.arc(110, Y + 18, 15, 0, Math.PI * 2); g.fill();
+        g.fillStyle = '#ffffff'; g.font = `700 18px ${F}`; g.textAlign = 'center'; g.fillText(String(i + 1), 110, Y + 25); g.textAlign = 'left';
+        g.fillStyle = '#0f172a'; g.font = `600 25px ${F}`;
+        let nm = String(it.name || ''); if(g.measureText(nm).width > 230) nm = nm.slice(0, 12) + '…';
+        g.fillText(nm, 140, Y + 27);
+        const bx = 390, bw = 430, bh = 18;
+        g.fillStyle = '#e2e8f0'; cvRound(g, bx, Y + 10, bw, bh, 9); g.fill();
+        const w = Math.max(6, bw * Math.abs(it.raw || 0) / maxV);
+        g.fillStyle = i === 0 ? '#2563eb' : '#60a5fa'; cvRound(g, bx, Y + 10, w, bh, 9); g.fill();
+        g.fillStyle = '#0f172a'; g.font = `700 23px ${F}`; g.textAlign = 'right';
+        g.fillText(`${it.value}  ${it.pct != null ? it.pct + '%' : ''}`, 988, Y + 28); g.textAlign = 'left';
+      });
+      y += th + 22;
+    }
+    if(labels.length){
+      const tH = 330;
+      g.fillStyle = '#ffffff'; cvRound(g, 64, y, 952, tH, 22); g.fill();
+      g.fillStyle = '#0f172a'; g.font = `700 30px ${F}`;
+      g.fillText(`近 ${labels.length} 个月趋势${tr.unit ? '（单位：' + tr.unit + '）' : ''}`, 92, y + 50);
+      const mx = Math.max(...vals.map(v => Math.abs(v)), 1e-9);
+      const n = labels.length, baseY = y + 268, chartH = 170, slot = 860 / n;
+      labels.forEach((lb, i) => {
+        const v = vals[i] || 0, bh = Math.max(4, Math.abs(v) / mx * chartH);
+        const bx = 108 + i * slot + slot * 0.22, bw = slot * 0.56;
+        g.fillStyle = i === n - 1 ? '#2563eb' : '#60a5fa'; cvRound(g, bx, baseY - bh, bw, bh, 8); g.fill();
+        g.fillStyle = '#334155'; g.font = `600 18px ${F}`; g.textAlign = 'center';
+        g.fillText(String(v), bx + bw / 2, baseY - bh - 8);
+        g.fillStyle = '#64748b'; g.font = `500 20px ${F}`;
+        g.fillText(String(lb).slice(-5), bx + bw / 2, baseY + 30);
+      });
+      g.strokeStyle = '#e2e8f0'; g.lineWidth = 1;
+      g.beginPath(); g.moveTo(100, baseY + 0.5); g.lineTo(1000, baseY + 0.5); g.stroke();
+      g.textAlign = 'left'; y += tH + 22;
+    }
+    if(bulletsAll.length){
+      g.fillStyle = '#ffffff'; cvRound(g, 64, y, 952, 116 + bulletsAll.length * 78, 22); g.fill();
+      g.fillStyle = '#0f172a'; g.font = `700 30px ${F}`;
+      g.fillText('老板要看的几件事', 92, y + 52);
+      let by = y + 104;
+      bulletsAll.forEach((b, i) => {
+        g.fillStyle = '#2563eb'; g.beginPath(); g.arc(106, by - 8, 6, 0, Math.PI * 2); g.fill();
+        g.fillStyle = '#334155'; g.font = `500 25px ${F}`;
+        (blines[i] || []).forEach((ln, j) => { g.fillText(ln, 128, by + j * 32); });
+        by += 78;
+      });
+    }
+    g.fillStyle = '#94a3b8'; g.font = `400 19px ${F}`; g.textAlign = 'center';
+    g.fillText('知秋 · 规则解析 + 确定性计算 · 数据只保存在本机 · 所有数字可复算', W / 2, H - 34);
+    g.textAlign = 'left';
+    return c;
+  }
+  async function loadReport(type){
+    setActive(type);
+    $('#rpBody').innerHTML = '<div style="padding:30px;color:#64748b">正在生成简报…</div>';
+    ['#rpDownload','#rpPrint','#rpCopy'].forEach(sel => { const b = $(sel); if(b) b.disabled = true; });
+    try{
+      let url = '/api/boss_report?type=' + encodeURIComponent(type);
+      if(MODE_IS_SINGLE && CUR_TID) url += '&table_id=' + encodeURIComponent(CUR_TID);
+      const r = await fetch(url); const j = await r.json();
+      if(!j.ok) throw new Error(j.error || '生成失败');
+      RP_DATA = j.data;
+      RP_CANVAS = drawReport(RP_DATA);
+      const img = new Image(); img.src = RP_CANVAS.toDataURL('image/png');
+      img.style.cssText = 'max-width:100%;height:auto;border-radius:10px;box-shadow:0 6px 18px rgba(15,23,42,.16);background:#fff';
+      $('#rpBody').innerHTML = ''; $('#rpBody').appendChild(img);
+      ['#rpDownload','#rpPrint','#rpCopy'].forEach(sel => { const b = $(sel); if(b) b.disabled = false; });
+    }catch(e){
+      $('#rpBody').innerHTML = `<div style="padding:24px;color:#b91c1c">生成失败：${esc(e.message || e)}</div>`;
+    }
+  }
+  $('#reportBtn').onclick = () => { open(); loadReport('month'); };
+  $('#rpWeek').onclick = () => loadReport('week');
+  $('#rpMonth').onclick = () => loadReport('month');
+  $('#rpClose').onclick = close; $('#rpDone').onclick = close;
+  m.addEventListener('click', e => { if(e.target === m) close(); });
+  $('#rpCopy').onclick = async () => {
+    if(!RP_DATA) return;
+    try{ await navigator.clipboard.writeText(RP_DATA.text_summary || ''); const b = $('#rpCopy'); b.textContent = '✓ 已复制'; setTimeout(() => b.textContent = '⧉ 复制文字版', 1400); }
+    catch(e){ alert(RP_DATA.text_summary || ''); }
+  };
+  $('#rpPrint').onclick = () => {
+    if(!RP_CANVAS) return;
+    const w = window.open('', '_blank');
+    if(!w){ alert('浏览器拦截了新窗口，请允许弹窗后再试'); return; }
+    const dataUrl = RP_CANVAS.toDataURL('image/png');
+    w.document.write(`<!doctype html><html><head><title>${esc(RP_DATA.title || '老板简报')}</title><style>@page{margin:0}html,body{margin:0;padding:0;background:#fff}img{width:100%;max-width:1080px;display:block;margin:0 auto}</style></head><body><img src="${dataUrl}"></body></html>`);
+    w.document.close(); w.focus(); setTimeout(() => { try{ w.print(); }catch(e){} }, 350);
+  };
+  $('#rpDownload').onclick = () => {
+    if(!RP_CANVAS || !RP_DATA) return;
+    RP_CANVAS.toBlob(blob => {
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+      const dt = String(RP_DATA.generated_at || '').slice(0, 10).replace(/-/g, '');
+      a.download = `知秋_${RP_DATA.report_type || '简报'}_${dt}.png`;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+    }, 'image/png');
+  };
+}
+
+/* ================= 初始化 ================= */
+async function init(){
+  loadOverview();
+  // 小白使用说明弹窗 + 顶部欢迎条按钮
+  const helpMask = $('#helpMask');
+  const openHelp = () => { helpMask.classList.add('on'); helpMask.setAttribute('aria-hidden','false'); };
+  const closeHelp = () => { helpMask.classList.remove('on'); helpMask.setAttribute('aria-hidden','true'); };
+  $('#helpBtn').onclick = openHelp;
+  $('#welHelp').onclick = openHelp;
+  $('#helpClose').onclick = closeHelp;
+  $('#helpDone').onclick = closeHelp;
+  helpMask.addEventListener('click', e => { if(e.target === helpMask) closeHelp(); });
+  $('#helpImport').onclick = () => { closeHelp(); openImport(); };
+  $('#welImport').onclick = openImport;
+  // 导入表格：按钮 / 弹窗内拖拽 / 直接拖到页面任意位置
+  $('#importBtn').onclick = openImport;
+  $('#imClose').onclick = closeImport;
+  $('#imDone').onclick = closeImport;
+  $('#imMask').addEventListener('click', e => { if(e.target === $('#imMask')) closeImport(); });
+  $('#imDrop').onclick = () => $('#imFile').click();
+  $('#imFile').addEventListener('change', e => { uploadFiles(e.target.files); e.target.value = ''; });
+  $('#imDrop').addEventListener('dragover', e => { e.preventDefault(); e.stopPropagation(); $('#imDrop').classList.add('over'); });
+  $('#imDrop').addEventListener('dragleave', e => { e.preventDefault(); $('#imDrop').classList.remove('over'); });
+  $('#imDrop').addEventListener('drop', e => {
+    e.preventDefault(); e.stopPropagation(); $('#imDrop').classList.remove('over');
+    uploadFiles(e.dataTransfer.files);
+  });
+  window.addEventListener('dragover', e => {
+    if(e.dataTransfer && Array.from(e.dataTransfer.types || []).includes('Files')){
+      e.preventDefault();
+      if(!$('#imMask').classList.contains('on')) openImport();
+    }
+  });
+  window.addEventListener('drop', e => {
+    if(e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length){
+      e.preventDefault();
+      uploadFiles(e.dataTransfer.files);
+    }
+  });
+  try{
+    const r = await fetch('/api/samples'); const j = await r.json();
+    BIZ_SAMPLES = j.data || [];
+    if(!MODE_IS_SINGLE) setSamples(BIZ_SAMPLES);
+  }catch(e){}
+  bindCleanModal();
+  bindManageModal();
+  bindReportModal();
+  $('#askBtn').onclick = () => ask($('#q').value);
+  $('#clearBtn').onclick = () => { $('#q').value = ''; $('#q').focus(); };
+  $('#q').addEventListener('keydown', e=>{ if(e.key==='Enter' && (e.ctrlKey||e.metaKey)) ask($('#q').value); });
+  // 首屏自动跑一条“归因”示例，展示完整能力
+  if(location.search.indexOf('import=1') >= 0){ setTimeout(openImport, 350); }
+  if(MODE_IS_SINGLE){
+    const s0 = (SINGLE_SAMPLES && SINGLE_SAMPLES[0]) || '';
+    if(s0) setTimeout(()=>ask(s0), 350);
+  } else {
+    setTimeout(()=>ask('为什么12月毛利率比11月下降？'), 350);
+  }
+}
+/* ================= 数据清洗弹窗（先看清洗明细，再确认应用并联动刷新） ================= */
+function bindCleanModal(){
+  const m = $('#clMask');
+  const open = () => { m.classList.add('on'); m.setAttribute('aria-hidden','false'); };
+  const close = () => { m.classList.remove('on'); m.setAttribute('aria-hidden','true'); };
+  async function load(tid){
+    open();
+    $('#clBody').innerHTML = '<div style="padding:28px;text-align:center;color:#64748b">正在检查数据…</div>';
+    $('#clApply').disabled = true; $('#clExport').disabled = true;
+    try{
+      const tr = await fetch('/api/table'); const tj = await tr.json();
+      const p = (tj.ok && tj.data) || {};
+      if(!p.active || !(p.tables || []).length){
+        $('#clBody').innerHTML = '<div style="padding:22px 6px;color:#64748b;font-size:13.5px;line-height:1.9">当前是<b>标准三表经营分析模式</b>，用的是固定字段口径（订单 / 费用 / 目标），不需要脏表清洗。<br>把任意 Excel / CSV 拖进来会进入单表 / 多表分析模式，那时点这里就能看到清洗明细。</div>';
+        return;
+      }
+      const tabs = p.tables;
+      let selHtml = '';
+      if(tabs.length > 1){
+        selHtml = '<div style="display:flex;align-items:center;gap:8px;margin:2px 0 10px;font-size:13px;color:#475569">选择要查看的表：<select id="clSel" style="padding:6px 10px;border:1px solid #cbd5e1;border-radius:8px;font-size:13px">'
+          + tabs.map(t => `<option value="${esc(t.id)}" ${t.id === tid ? 'selected' : ''}>${esc(t.name)}</option>`).join('') + '</select></div>';
+      }
+      const target = tabs.find(t => t.id === tid) ? tid : tabs[0].id;
+      CUR_TID = target;
+      const r = await fetch('/api/table/clean?id=' + encodeURIComponent(target)); const j = await r.json();
+      if(!j.ok){ $('#clBody').innerHTML = `<div style="padding:20px;color:#b91c1c">${esc(j.error || '读取失败')}</div>`; return; }
+      const d = j.data; CL_INFO = d;
+      let h = selHtml;
+      h += `<div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:11px 14px;font-size:13px;color:#334155;line-height:1.8;margin-bottom:10px">
+        <b>${esc(d.name)}</b><br>原始 <b>${d.raw_rows}</b> 行 × ${d.raw_cols} 列 → 清洗后 <b style="color:#2563eb">${d.final_rows}</b> 行 × <b style="color:#2563eb">${d.final_cols}</b> 列（第 ${d.header_row} 行识别为表头）
+        ${d.cleaned_at ? `<span style="color:#059669;margin-left:8px">· 上次应用：${esc(d.cleaned_at)}</span>` : ''}</div>`;
+      h += '<div style="display:flex;flex-direction:column;gap:6px;margin-bottom:10px">' + (d.issues || []).map(x =>
+        `<div style="display:flex;gap:8px;align-items:flex-start;background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:8px 11px;font-size:13px;line-height:1.65">
+          <span style="font-size:15px">${x.icon || '•'}</span><div><b style="color:#1e293b">${esc(x.title)}</b>${x.detail ? `<div style="color:#64748b;font-size:12px;margin-top:2px;word-break:break-all">${esc(x.detail)}</div>` : ''}</div></div>`).join('') + '</div>';
+      if((d.warnings || []).length){
+        h += `<div style="background:#fffbeb;border:1px solid #fde68a;color:#92400e;border-radius:10px;padding:8px 11px;font-size:12.5px;line-height:1.8;margin-bottom:10px">⚠ ` + d.warnings.map(esc).join('<br>⚠ ') + '</div>';
+      }
+      if((d.preview || []).length){
+        h += `<div style="font-size:12.5px;color:#475569;margin:4px 0 6px">清洗后预览（前 ${d.preview.length} 行）</div>
+        <div class="tblwrap" style="max-height:210px;overflow:auto"><table class="tbl"><thead><tr>${d.preview_headers.map(c => `<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${d.preview.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+      }
+      h += `<div style="font-size:12px;color:#64748b;line-height:1.8;margin-top:10px">说明：表头/合计行等结构清洗在拖入时已自动生效；点「一键清洗并刷新分析」会把<b>多余空格整理</b>（去首尾空格、连续空格合一、编号列去空格）写回当前分析副本并保存快照，<b>原始上传文件不动</b>。想核对可下载 CSV 自行检查。</div>`;
+      $('#clBody').innerHTML = h;
+      const sel = $('#clSel'); if(sel) sel.onchange = () => load(sel.value);
+      $('#clApply').disabled = false; $('#clExport').disabled = false;
+    }catch(e){
+      $('#clBody').innerHTML = `<div style="padding:20px;color:#b91c1c">加载失败：${esc(e.message || e)}</div>`;
+    }
+  }
+  $('#cleanBtn').onclick = () => load(CUR_TID || 't1');
+  $('#clClose').onclick = close; $('#clCancel').onclick = close;
+  m.addEventListener('click', e => { if(e.target === m) close(); });
+  $('#clExport').onclick = async () => {
+    const tid = CUR_TID || 't1';
+    try{
+      const r = await fetch('/api/table/clean/export?id=' + encodeURIComponent(tid));
+      if(!r.ok) throw new Error('下载失败');
+      const blob = await r.blob();
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+      a.download = ((CL_INFO && CL_INFO.stem) || '表格') + '_清洗后.csv';
+      document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+    }catch(e){ $('#clBody').insertAdjacentHTML('afterbegin', `<div style="color:#b91c1c;font-size:13px;margin-bottom:8px">导出失败：${esc(e.message || e)}</div>`); }
+  };
+  $('#clApply').onclick = async () => {
+    const tid = CUR_TID || 't1';
+    const btn = $('#clApply'); btn.disabled = true; const old = btn.textContent; btn.textContent = '清洗并刷新中…';
+    try{
+      const r = await fetch('/api/table/clean', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({id: tid, trim_spaces: true})});
+      const j = await r.json();
+      if(!j.ok) throw new Error(j.error || '应用失败');
+      const d = j.data;
+      close();
+      await loadOverview();
+      const box = $('#ovSingle');
+      if(box){ box.insertAdjacentHTML('afterbegin', `<div class="sg-banner" style="background:#ecfdf5;border-color:#a7f3d0;color:#047857;font-weight:600">✅ 已应用清洗：<b>${esc(d.name)}</b> → ${d.final_rows} 行 × ${d.final_cols} 列${d.space_fixed ? `，整理空格 ${d.space_fixed} 格` : ''}（快照已存 ${esc(d.saved_as || '')}），画像和问答已按清洗后的数据刷新</div>`); }
+    }catch(e){
+      alert('应用清洗失败：' + (e.message || e));
+    }finally{ btn.disabled = false; btn.textContent = old; }
+  };
+}
+
+/* ================= 表管理 / 跨表合并追加弹窗 ================= */
+let MG_TAB = 'manage';
+let MG_ST = null;
+function bindManageModal(){
+  const m = $('#mgMask');
+  const open = () => { m.classList.add('on'); m.setAttribute('aria-hidden', 'false'); };
+  const close = () => { m.classList.remove('on'); m.setAttribute('aria-hidden', 'true'); };
+  async function postJson(url, data){
+    const r = await fetch(url, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(data)});
+    return r.json();
+  }
+  async function fetchProf(){
+    try{ const r = await fetch('/api/table'); const j = await r.json(); return (j.ok && j.data) || {}; }catch(e){ return {}; }
+  }
+  async function fetchLib(){
+    try{ const r = await fetch('/api/library'); const j = await r.json(); return (j.ok && j.data) || {tables: []}; }catch(e){ return {tables: []}; }
+  }
+  const tabsHtml = (p) => `<div style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap">
+    <button class="minibtn" id="mgTabA" style="${MG_TAB === 'manage' ? 'background:#eef2ff;border-color:#c7d2fe;color:#3730a3;font-weight:700' : ''}">🗂 管理 / 删除表</button>
+    <button class="minibtn" id="mgTabB" style="${MG_TAB === 'merge' ? 'background:#eef2ff;border-color:#c7d2fe;color:#3730a3;font-weight:700' : ''}">🔗 合并 / 追加表</button>
+    <button class="minibtn" id="mgTabL" style="${MG_TAB === 'library' ? 'background:#eef2ff;border-color:#c7d2fe;color:#3730a3;font-weight:700' : ''}">📚 表库</button></div>`;
+  const selStyle = 'padding:7px 9px;border:1px solid #cbd5e1;border-radius:8px;font-size:13px;max-width:100%';
+
+  function renderManage(p){
+    const tabs = p.tables || [];
+    if(!tabs.length){
+      $('#mgTitle').textContent = '🗂 表管理';
+      $('#mgBody').innerHTML = '<div style="padding:20px;color:#64748b">当前没有已导入的分析表。</div>';
+      return;
+    }
+    $('#mgTitle').textContent = '🗂 表管理（共 ' + tabs.length + ' 张）';
+    let h = tabsHtml(p);
+    h += '<div style="font-size:12.5px;color:#64748b;line-height:1.8;margin-bottom:10px">重命名只改显示名（画像 / 问答 / 驾驶舱里的表名同步变）；删除只从当前分析列表移除，原始文件仍保留在本地归档目录（data\\single\\archive_时间），不会丢；删掉后不会再混进下次导入。</div>';
+    h += tabs.map(t => `<div style="display:flex;align-items:center;gap:8px;border:1px solid #e2e8f0;border-radius:10px;padding:10px 12px;margin-bottom:8px">
+      <div style="flex:1;min-width:0"><b style="font-size:13.5px">${esc(t.name)}</b><div style="font-size:12px;color:#64748b;margin-top:2px">${(t.rows || 0).toLocaleString()} 行 · ${(t.columns || []).length} 列</div></div>
+      <button class="minibtn" data-ren="${esc(t.id)}" data-name="${esc(t.name)}">✏ 重命名</button>
+      <button class="minibtn" data-del="${esc(t.id)}" data-name="${esc(t.name)}" style="color:#b91c1c;border-color:#fecaca">🗑 删除</button></div>`).join('');
+    h += '<div id="mgMsg" style="font-size:12.5px;color:#b91c1c;min-height:18px"></div>';
+    $('#mgBody').innerHTML = h;
+    $('#mgTabA').onclick = () => { MG_TAB = 'manage'; renderManage(p); };
+    $('#mgTabB').onclick = () => { MG_TAB = 'merge'; MG_ST = null; renderMerge(p); };
+    $('#mgTabL').onclick = () => { mgOpen('library'); };
+    $('#mgBody').querySelectorAll('[data-ren]').forEach(b => b.onclick = async () => {
+      const nn = window.prompt('给这张表起个新名字：', b.dataset.name);
+      if(nn === null) return;
+      const j = await postJson('/api/table/manage', {id: b.dataset.ren, action: 'rename', name: nn});
+      if(!j.ok){ $('#mgMsg').textContent = j.error || '重命名失败'; return; }
+      await loadOverview();
+      renderManage((j.data && j.data.active) ? j.data : await fetchProf());
+    });
+    $('#mgBody').querySelectorAll('[data-del]').forEach(b => b.onclick = async () => {
+      if(!window.confirm('从当前分析列表移除「' + b.dataset.name + '」？\n（原始文件会保留在本地归档目录，不会丢）')) return;
+      const j = await postJson('/api/table/manage', {id: b.dataset.del, action: 'remove'});
+      if(!j.ok){ $('#mgMsg').textContent = j.error || '删除失败'; return; }
+      close();
+      await loadOverview();
+    });
+  }
+
+  function renderMerge(p){
+    const tabs = p.tables || [];
+    $('#mgTitle').textContent = '🔗 合并 / 追加表';
+    let h = tabsHtml(p);
+    if(tabs.length < 2){
+      $('#mgBody').innerHTML = h + '<div style="padding:18px 4px;color:#64748b;font-size:13.5px;line-height:1.9">合并 / 追加至少需要 <b>2 张表</b>。把另一张表（比如费用表、回款表）拖进页面，再回来点这里。<br>有 2 张表后可做：<br>· <b>横向合并（按关联键）</b>：把副表的数值列按客户 / 订单号等并入主表，得到一张可继续问答、画驾驶舱的新表；<br>· <b>纵向追加</b>：把几张同结构表（如 1 月、2 月、3 月）上下拼成一张。</div>';
+      $('#mgTabA').onclick = () => { MG_TAB = 'manage'; renderManage(p); };
+      $('#mgTabB').onclick = () => { MG_TAB = 'merge'; renderMerge(p); };
+      $('#mgTabL').onclick = () => { mgOpen('library'); };
+      return;
+    }
+    const sig = tabs.map(t => t.id + ':' + t.name).join('|');
+    const pickOther = (baseId, prefer) => {
+      const bcols = new Set(((tabs.find(t => t.id === baseId) || {}).columns || []).map(c => c.name));
+      const cands = tabs.filter(t => t.id !== baseId);
+      if(prefer && prefer !== baseId && cands.some(t => t.id === prefer)){
+        const pref = cands.find(t => t.id === prefer);
+        if((pref.columns || []).some(c => bcols.has(c.name))) return prefer;
+      }
+      let best = null, bestScore = 0;
+      for(const t of cands){
+        const sc = (t.columns || []).filter(c => bcols.has(c.name)).length;
+        if(sc > bestScore){ best = t; bestScore = sc; }
+      }
+      return (best || cands[0] || {}).id;
+    };
+    if(!MG_ST || MG_ST._sig !== sig){
+      MG_ST = {_sig: sig, mode: 'left', base: tabs[0].id, other: pickOther(tabs[0].id), key_base: '', key_other: '',
+               cols: [], name: '', ids: tabs.slice(0, 2).map(t => t.id)};
+    }
+    h += `<div style="display:flex;gap:8px;margin-bottom:12px">
+      <button class="minibtn" id="mmLeft" style="${MG_ST.mode === 'left' ? 'background:#eef2ff;border-color:#c7d2fe;color:#3730a3;font-weight:700' : ''}">横向合并（按关联列存入主表）</button>
+      <button class="minibtn" id="mmAppend" style="${MG_ST.mode === 'append' ? 'background:#eef2ff;border-color:#c7d2fe;color:#3730a3;font-weight:700' : ''}">纵向追加（同结构表上下拼）</button></div>`;
+    const tabById = id => tabs.find(t => t.id === id) || tabs[0];
+    if(MG_ST.mode === 'left'){
+      if(!MG_ST.other || MG_ST.base === MG_ST.other) MG_ST.other = pickOther(MG_ST.base);
+      const bt = tabById(MG_ST.base), ot = tabById(MG_ST.other);
+      const bcols = (bt.columns || []).map(c => c.name), ocols = (ot.columns || []).map(c => c.name);
+      if(!bcols.includes(MG_ST.key_base)) MG_ST.key_base = bcols[0] || '';
+      if(!ocols.includes(MG_ST.key_other)) MG_ST.key_other = ocols[0] || '';
+      MG_ST.cols = (MG_ST.cols || []).filter(c => ocols.includes(c));
+      h += `<div style="border:1px solid #e2e8f0;border-radius:12px;padding:12px 14px;background:#f8fafc;font-size:13px;line-height:1.9">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px">
+          <span>主表</span><select id="mmBase" style="${selStyle}">${tabs.map(t => `<option value="${t.id}" ${t.id === MG_ST.base ? 'selected' : ''}>${esc(t.name)}（${t.rows}行）</option>`).join('')}</select>
+          <span>按</span><select id="mmKeyBase" style="${selStyle}">${bcols.map(c => `<option ${c === MG_ST.key_base ? 'selected' : ''}>${esc(c)}</option>`).join('')}</select>
+          <span style="font-weight:700">⟵ 关联 ⟶</span>
+          <span>副表</span><select id="mmOther" style="${selStyle}">${tabs.filter(t => t.id !== MG_ST.base).map(t => `<option value="${t.id}" ${t.id === MG_ST.other ? 'selected' : ''}>${esc(t.name)}（${t.rows}行）</option>`).join('')}</select>
+          <span>按</span><select id="mmKeyOther" style="${selStyle}">${ocols.map(c => `<option ${c === MG_ST.key_other ? 'selected' : ''}>${esc(c)}</option>`).join('')}</select>
+        </div>
+        <div style="font-weight:600;margin:6px 0 4px">把副表的哪些列带入主表（可多选）：</div>
+        <div id="mmCols" style="display:flex;flex-wrap:wrap;gap:6px 14px;max-height:150px;overflow:auto;background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:8px 10px">${ocols.filter(c => c !== MG_ST.key_other).map(c => `<label style="display:flex;align-items:center;gap:4px;white-space:nowrap"><input type="checkbox" value="${esc(c)}" ${MG_ST.cols.includes(c) ? 'checked' : ''}>${esc(c)}</label>`).join('') || '<span style="color:#94a3b8">副表除了关联列没有别的列</span>'}</div>
+        <div style="color:#64748b;font-size:12px;margin-top:6px">规则：主表行数不变；副表同一个键有多行时，数值列按<b>求和</b>、文本列取第一个非空值，再并进主表；没匹配上的行留空；列重名自动加副表名前缀。</div>
+        <div style="display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap"><span>新表名（可不填）</span><input id="mmName" value="${esc(MG_ST.name || '')}" placeholder="合并_订单+费用" style="${selStyle};min-width:200px;flex:1"><button class="primary" id="mmGo">🔗 生成合并表</button></div>
+      </div>`;
+    } else {
+      const idSet = new Set(MG_ST.ids || []);
+      h += `<div style="border:1px solid #e2e8f0;border-radius:12px;padding:12px 14px;background:#f8fafc;font-size:13px;line-height:1.9">
+        <div style="font-weight:600;margin-bottom:6px">勾选要上下拼接的同类表（至少 2 张）：</div>
+        ${tabs.map(t => `<label style="display:flex;align-items:center;gap:6px;margin-bottom:4px"><input type="checkbox" class="mmAppendChk" value="${t.id}" ${idSet.has(t.id) ? 'checked' : ''}> <b>${esc(t.name)}</b> <span style="color:#64748b">（${(t.rows || 0).toLocaleString()} 行 · ${(t.columns || []).map(c => esc(c.name)).slice(0, 6).join('、')}${(t.columns || []).length > 6 ? '…' : ''}）</span></label>`).join('')}
+        <div style="color:#64748b;font-size:12px;margin-top:6px">规则：列名取所有勾选表的并集，某张表缺的列补空；行数 = 各表行数之和（不做去重）。例如 1~12 月分表拼成全年表。</div>
+        <div style="display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap"><span>新表名（可不填）</span><input id="mmName" value="${esc(MG_ST.name || '')}" placeholder="追加_全年表" style="${selStyle};min-width:200px;flex:1"><button class="primary" id="mmGo">➕ 生成追加表</button></div>
+      </div>`;
+    }
+    h += '<div id="mgMsg" style="font-size:12.5px;color:#b91c1c;min-height:18px;margin-top:8px"></div>';
+    $('#mgBody').innerHTML = h;
+    const sync = () => {
+      const n = $('#mmName'); if(n) MG_ST.name = n.value;
+      const kb = $('#mmKeyBase'); if(kb) MG_ST.key_base = kb.value;
+      const ko = $('#mmKeyOther'); if(ko) MG_ST.key_other = ko.value;
+    };
+    $('#mgTabA').onclick = () => { MG_TAB = 'manage'; sync(); renderManage(p); };
+    $('#mgTabB').onclick = () => { MG_TAB = 'merge'; renderMerge(p); };
+    $('#mgTabL').onclick = () => { sync(); mgOpen('library'); };
+    $('#mmLeft').onclick = () => { sync(); MG_ST.mode = 'left'; renderMerge(p); };
+    $('#mmAppend').onclick = () => { sync(); MG_ST.mode = 'append'; renderMerge(p); };
+    if($('#mmBase')) $('#mmBase').onchange = e => { MG_ST.base = e.target.value; MG_ST.other = pickOther(MG_ST.base); MG_ST.cols = []; MG_ST.key_base = ''; MG_ST.key_other = ''; renderMerge(p); };
+    if($('#mmOther')) $('#mmOther').onchange = e => { MG_ST.other = e.target.value; MG_ST.cols = []; MG_ST.key_other = ''; renderMerge(p); };
+    if($('#mmKeyBase')) $('#mmKeyBase').onchange = e => { MG_ST.key_base = e.target.value; };
+    if($('#mmKeyOther')) $('#mmKeyOther').onchange = e => { MG_ST.key_other = e.target.value; MG_ST.cols = (MG_ST.cols || []).filter(c => c !== e.target.value); renderMerge(p); };
+    if($('#mmCols')) $('#mmCols').onchange = () => { MG_ST.cols = [...document.querySelectorAll('#mmCols input:checked')].map(x => x.value); };
+    if($('#mmName')) $('#mmName').oninput = e => { MG_ST.name = e.target.value; };
+    document.querySelectorAll('.mmAppendChk').forEach(chk => chk.onchange = () => { MG_ST.ids = [...document.querySelectorAll('.mmAppendChk:checked')].map(x => x.value); });
+    $('#mmGo').onclick = async () => {
+      sync();
+      const btn = $('#mmGo'), old = btn.textContent; btn.disabled = true; btn.textContent = '合并中…';
+      const msg = $('#mgMsg'); if(msg) msg.textContent = '';
+      let body = {mode: MG_ST.mode, name: (MG_ST.name || '').trim()};
+      if(MG_ST.mode === 'left'){ body.base_id = MG_ST.base; body.other_id = MG_ST.other; body.key_base = MG_ST.key_base; body.key_other = MG_ST.key_other; body.cols = MG_ST.cols; }
+      else { body.ids = MG_ST.ids; }
+      try{
+        const j = await postJson('/api/table/merge', body);
+        if(!j.ok){ if(msg) msg.textContent = j.error || '合并失败'; btn.disabled = false; btn.textContent = old; return; }
+        const inf = j.merged || {};
+        close();
+        await loadOverview();
+        const box = $('#ovSingle');
+        const txt = inf.mode === 'left'
+          ? `✅ 已生成合并表 <b>${esc(inf.name)}</b>：主表 ${inf.rows} 行，关联命中 ${inf.matched} 行（${inf.matched_pct}%），带入列：${(inf.added_cols || []).map(x => esc(x.as)).join('、')}`
+          : `✅ 已生成追加表 <b>${esc(inf.name)}</b>：${inf.sources} 张表合成 ${inf.rows} 行 × ${(inf.cols || []).length} 列，点上方标签「${esc(inf.name)}」查看`;
+        if(box) box.insertAdjacentHTML('afterbegin', `<div class="sg-banner" style="background:#ecfdf5;border-color:#a7f3d0;color:#047857;font-weight:600">${txt}</div>`);
+      }catch(e){ if(msg) msg.textContent = '合并失败：' + (e.message || e); btn.disabled = false; btn.textContent = old; }
+    };
+  }
+
+  function renderLibrary(p, lib){
+    const items = (lib && lib.tables) || [];
+    $('#mgTitle').textContent = '📚 表库（共 ' + items.length + ' 张）';
+    let h = tabsHtml(p);
+    h += '<div style="font-size:12.5px;color:#64748b;line-height:1.85;margin-bottom:10px">这里存着你<b>以前导入过的表</b>（原文件不删）——平时不参与当前分析，也不会出现在首页。<br>想做 <b>季度 / 多月汇总</b>：勾选同结构的几张小表（比如 1月、2月、3月）→ 点下面「载入勾选表到当前分析」→ 再点「🔗 合并 / 追加表 → 纵向追加」生成一张季度表，之后就能问合计 / 按客户 / 按月趋势。</div>';
+    if(!items.length){
+      h += '<div style="padding:18px 4px;color:#64748b;line-height:1.9">表库还是空的：导入过的表会自动存一份到这里，删掉/切回经营分析后也能从这里找回来。</div>';
+    } else {
+      h += items.map(it => `<label style="display:flex;align-items:center;gap:10px;border:1px solid #e2e8f0;border-radius:10px;padding:10px 12px;margin-bottom:8px;cursor:pointer;background:#fff">
+        <input type="checkbox" class="libChk" value="${esc(it.id)}" style="width:16px;height:16px;flex:none">
+        <div style="flex:1;min-width:0"><b style="font-size:13.5px">${esc(it.name)}</b><div style="font-size:12px;color:#64748b;margin-top:2px">${(it.rows || 0).toLocaleString()} 行 · ${it.cols || 0} 列 · 存入时间 ${esc(it.created_at || '—')}</div></div></label>`).join('');
+    }
+    h += '<div id="mgMsg" style="font-size:12.5px;color:#b91c1c;min-height:18px;margin-top:6px"></div>';
+    if(items.length) h += '<div style="display:flex;justify-content:flex-end;margin-top:6px"><button class="minibtn mini-primary" id="libLoadBtn">⬇ 载入勾选表到当前分析</button></div>';
+    $('#mgBody').innerHTML = h;
+    $('#mgTabA').onclick = () => { mgOpen('manage'); };
+    $('#mgTabB').onclick = () => { mgOpen('merge'); };
+    $('#mgTabL').onclick = () => { renderLibrary(p, lib); };
+    const btn = $('#libLoadBtn');
+    if(btn) btn.onclick = async () => {
+      const ids = [...document.querySelectorAll('.libChk:checked')].map(x => x.value);
+      if(!ids.length){ $('#mgMsg').textContent = '请先勾选要载入的历史表'; return; }
+      btn.disabled = true; btn.textContent = '载入中…';
+      try{
+        const j = await postJson('/api/library/load', {ids});
+        if(!j.ok){ $('#mgMsg').textContent = j.error || '载入失败'; btn.disabled = false; btn.textContent = '⬇ 载入勾选表到当前分析'; return; }
+        close();
+        await loadOverview();
+        const box = $('#ovSingle');
+        if(box) box.insertAdjacentHTML('afterbegin', `<div class="sg-banner" style="background:#ecfdf5;border-color:#a7f3d0;color:#047857;font-weight:600">✅ 已把 ${ids.length} 张历史表载入当前分析；想做季度汇总：点「🔗 合并/追加表」→「纵向追加」→ 勾选它们 → 生成季度表。</div>`);
+      }catch(e){ $('#mgMsg').textContent = '载入失败：' + (e.message || e); btn.disabled = false; btn.textContent = '⬇ 载入勾选表到当前分析'; }
+    };
+  }
+
+  async function mgOpen(tab){
+    MG_TAB = tab || 'manage';
+    open();
+    $('#mgBody').innerHTML = '<div style="padding:26px;text-align:center;color:#64748b">加载中…</div>';
+    const p = await fetchProf();
+    if(MG_TAB === 'library'){
+      const lib = await fetchLib();
+      renderLibrary(p, lib);
+      return;
+    }
+    if(!p.active || !(p.tables || []).length){
+      $('#mgTitle').textContent = '🗂 表管理';
+      $('#mgBody').innerHTML = '<div style="padding:20px;color:#64748b;line-height:1.9">当前没有已导入的分析表。先把 Excel / CSV 拖进页面，或点右上角「📚 表库」把以前导入的表载回来。</div>';
+      return;
+    }
+    if(MG_TAB === 'merge') renderMerge(p); else renderManage(p);
+  }
+  // 暴露给 renderSingle 里的按钮
+  window.mgOpen = mgOpen;
+  $('#mgClose').onclick = close; $('#mgDone').onclick = close;
+  const ltb = $('#libTopBtn'); if(ltb) ltb.onclick = () => mgOpen('library');
+  m.addEventListener('click', e => { if(e.target === m) close(); });
+}
+
+init();
+</script>
+</body>
+</html>
